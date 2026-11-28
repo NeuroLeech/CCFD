@@ -507,7 +507,8 @@ def main():
     ap.add_argument("--seconds", type=float, default=300.0)
     ap.add_argument("--iters", type=int, default=200)
     ap.add_argument("--init", default="warm",
-                    help="warm (the convex solve's own factor), cold (random at the same "
+                    help="warm (the convex solve's own factor), diag (its per-input power "
+                         "only, all coherence removed: a minimal warm start), cold (random at the same "
                          "scale), or from:<tag> to continue results/torchfit_<tag>.npz - "
                          "the objective does not converge on any budget chosen in "
                          "advance, so a run that is still climbing should be extended "
@@ -643,12 +644,20 @@ def main():
         G = torch.tensor(prev["G"], dtype=cdt, device=fit.cdev, requires_grad=True)
         print(f"  continuing {a.init[5:]}: best sim {float(prev['best_sim']):+.4f} "
               f"at its iteration {int(prev['best_iter'])}")
+    elif a.init == "diag":
+        # a minimal warm start: each input keeps the power the convex solve gave it, and
+        # every coherence between inputs - all their relative timing - is removed, as the
+        # 'independent' control does. Where the input arrives is kept; how the inputs are
+        # coordinated is left for the fit to find in this medium.
+        pw = np.stack([np.sqrt(np.clip(np.real(np.diag(Sf)), 0, None)) for Sf in ref["S"]])
+        G = torch.tensor(np.stack([np.diag(v) for v in pw]).astype(np.complex64 if fit.dtype == torch.float32 else np.complex128),
+                         device=fit.cdev, requires_grad=True)
     elif a.init == "cold":
         g0 = warm_start(ref["S"], fit.dtype, fit.cdev)
         sc = float(g0.detach().abs().pow(2).sum().sqrt()) / np.sqrt(g0.numel())
         G = (sc * torch.randn_like(g0.detach())).clone().requires_grad_(True)
     else:
-        raise SystemExit(f"  --init {a.init}: expected warm, cold or from:<tag>")
+        raise SystemExit(f"  --init {a.init}: expected warm, diag, cold or from:<tag>")
     rms = float(G.detach().abs().pow(2).mean().sqrt())
     lr = a.lr * rms
     print(f"  init {a.init}: |G|_F {float(G.detach().abs().pow(2).sum().sqrt()):.4g}, "
