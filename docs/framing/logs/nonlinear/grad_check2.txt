@@ -1,0 +1,1 @@
+diag x35 30 s: obj +0.1419, predicted slope 31.6; h 0.003: +0.1514 / +0.2471, slope +16; h 0.01: +0.2165 / +0.3090, slope +4.62; h 0.03: +nan / +nan, slope +nan  [245s]
