@@ -804,3 +804,22 @@ sensitivities like those seen over 150 s, and they dominate it. Gradient-based r
 the drive does not work in the nonlinear rotating medium at this drive strength with this
 setup.
 
+### From the minimal warm start: the full drive memorises fixed draws
+
+`torch_fit --init diag` (each input's power from the convex solve, every coherence removed),
+plain gradient ascent with backtracking, 4 fixed draws of 30 s, evaluated on four 150 s draws
+([logs](logs/nonlinear/fit_rot10_diag_fixed.txt)).
+
+| | start | fixed-draw objective | held-out, 4 x 150 s |
+|---|---|---|---|
+| 35x | 0.151 | 0.337 by step 9, then stalled (backtracked at steps 5, 7, 10) | 0.133 at the start; stopped at step 10 |
+| 25x | 0.143 | 0.561 at step 25 | 0.126 at the start, 0.139 at step 25 |
+
+The gradient from this start is clearly usable (a step along it lifts the objective 0.14 to
+0.25; [grad_check2.txt](logs/nonlinear/grad_check2.txt)), and the objective climbed fast. But
+with the draws held fixed, the full drive (about 1.35 million numbers, 10,000 per frequency
+against 4 draws) can shape each fixed draw's realised input directly: it fitted those four
+realisations, not a cross-spectrum, and nothing carried to draws it had not seen. Fixed draws
+are safe only for a low-dimensional drive (the 200-number timing fit); a full drive needs a
+fresh draw every step.
+

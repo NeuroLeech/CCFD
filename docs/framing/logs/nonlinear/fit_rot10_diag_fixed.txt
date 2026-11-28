@@ -1,0 +1,47 @@
+== 35x
+  iteration 0 realised: sim +0.1334 +- 0.0157
+  fixed draw 1 (seed 20000): objective at the start +0.1472
+  fixed draw 2 (seed 20001): objective at the start +0.1365
+  fixed draw 3 (seed 20002): objective at the start +0.1867
+  fixed draw 4 (seed 20003): objective at the start +0.1326
+     1  surrogate +0.1507  [178.0s]
+     2  surrogate +0.2030  [182.8s]
+     3  surrogate +0.2768  [181.7s]
+     4  surrogate +0.3276  [174.9s]
+     5  NON-FINITE: last update undone, step sizes halved to 5.16e-05 (1 so far)
+     6  surrogate +0.3276  [190.5s]
+     7  NON-FINITE: last update undone, step sizes halved to 2.58e-05 (2 so far)
+     8  surrogate +0.3276  [198.9s]
+     9  surrogate +0.3372  [191.9s]
+    10  NON-FINITE: last update undone, step sizes halved to 1.29e-05 (3 so far)
+== 25x
+  iteration 0 realised: sim +0.1262 +- 0.0191
+  fixed draw 1 (seed 20000): objective at the start +0.1378
+  fixed draw 2 (seed 20001): objective at the start +0.1282
+  fixed draw 3 (seed 20002): objective at the start +0.1772
+  fixed draw 4 (seed 20003): objective at the start +0.1296
+     1  surrogate +0.1432  [178.2s]
+     2  surrogate +0.1933  [183.5s]
+     3  surrogate +0.2702  [181.7s]
+     4  surrogate +0.3158  [178.5s]
+     5  surrogate +0.3448  [188.0s]
+     6  surrogate +0.3687  [195.6s]
+     7  surrogate +0.3892  [197.3s]
+     8  surrogate +0.4065  [190.8s]
+     9  surrogate +0.4217  [185.2s]
+    10  surrogate +0.4353  [188.3s]
+    11  surrogate +0.4482  [189.6s]
+    12  surrogate +0.4600  [183.3s]
+    13  surrogate +0.4714  [188.1s]
+    14  surrogate +0.4819  [188.9s]
+    15  surrogate +0.4918  [194.7s]
+    16  surrogate +0.5009  [193.3s]
+    17  surrogate +0.5095  [195.1s]
+    18  surrogate +0.5174  [187.4s]
+    19  surrogate +0.5249  [191.7s]
+    20  surrogate +0.5319  [202.3s]
+    21  surrogate +0.5385  [205.5s]
+    22  surrogate +0.5447  [204.6s]
+    23  surrogate +0.5506  [190.0s]
+    24  surrogate +0.5561  [185.3s]
+    25  surrogate +0.5613  [187.4s]   realised sim +0.1389 +- 0.0218  *
