@@ -915,7 +915,7 @@ unscrambled drive.
 drive:
 - the scores are 0.319 and 0.442;
 - the change is 27% of the fluid's rms and 68% of the observable's;
-- 57% of the change's power lies below 0.08 Hz, against 4% for the field itself.
+- 51% of the change's power is in 0.01–0.08 Hz, against 1% for the starting field and 5% for the fitted one.
 
 The 7–8% change in the drive becomes a much larger change in what is scored. Two causes are
 possible: the change sits at the slow frequencies the observable keeps, or the nonlinear
