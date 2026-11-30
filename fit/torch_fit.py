@@ -524,6 +524,13 @@ def main():
                          "a gain per input on top of it: 2K numbers instead of nfreq*K*K, so "
                          "the gradient from one draw is far less noisy and the answer reads "
                          "directly as which inputs arrive earlier or later, harder or softer")
+    ap.add_argument("--scramble-s", type=float, default=0.0, dest="scramble_s",
+                    help="after --init, delay each input by its own random amount, normal with "
+                         "this sd in seconds (seeded by --seed): a delay multiplies input a's "
+                         "row of G by exp(-2 pi i f tau_a), as rescore --jitter-s does to the "
+                         "drive. A partly scrambled start: the inputs keep their power and "
+                         "coherence magnitudes, their relative timing is disturbed. The delays "
+                         "are saved, so whether the fit undoes them can be checked")
     ap.add_argument("--fixed-draws", type=int, default=0, dest="fixed_draws",
                     help="score every step on the SAME N draws (common random numbers) and "
                          "sum their gradients, instead of a fresh draw per step. The objective "
@@ -658,6 +665,16 @@ def main():
         G = (sc * torch.randn_like(g0.detach())).clone().requires_grad_(True)
     else:
         raise SystemExit(f"  --init {a.init}: expected warm, diag, cold or from:<tag>")
+    scramble = {}
+    if a.scramble_s > 0:
+        tau_s = np.random.default_rng(a.seed).normal(0.0, a.scramble_s, fit.K)
+        f_hz = np.asarray(ref["idx"], float) / (ref["ref_frames"] * ref["frame_s"])
+        ph = np.exp(-2j * np.pi * f_hz[:, None] * tau_s[None, :])          # (nf, K)
+        with torch.no_grad():
+            G.mul_(torch.as_tensor(ph[:, :, None], dtype=G.dtype))
+        scramble = dict(scramble_tau=tau_s)
+        print(f"  scrambled: each input delayed by N(0, {a.scramble_s:g} s) (seed {a.seed}; "
+              f"realised sd {tau_s.std():.3f} s)", flush=True)
     rms = float(G.detach().abs().pow(2).mean().sqrt())
     lr = a.lr * rms
     print(f"  init {a.init}: |G|_F {float(G.detach().abs().pow(2).sum().sqrt()):.4g}, "
@@ -778,7 +795,7 @@ def main():
                  S=np.einsum("fab,fcb->fac", Gd, Gd.conj()), best_iter=it, ref=a.ref,
                  best_sim=np.nan, seconds=a.seconds, init=a.init, nl_flux=a.nl_flux,
                  nl_adv=a.nl_adv, Ld=fit.p["Ld"], maps_scale=a.maps_scale, speed=fit.speed,
-                 amp=a.amp, hist=np.asarray(hist), **timing_state(),
+                 amp=a.amp, hist=np.asarray(hist), **timing_state(), **scramble,
                  **_medium_state(fit, a), **provenance.stamp(a))
         print(f"        dumped G at iteration {it}", flush=True)
 
@@ -890,7 +907,8 @@ def main():
                  hist=np.asarray(hist), best_sim=best[0], best_iter=best[2],
                  ref=a.ref, seconds=a.seconds, init=a.init, nl_flux=a.nl_flux,
                  nl_adv=a.nl_adv, Ld=fit.p["Ld"], maps_scale=a.maps_scale, speed=fit.speed,
-                 amp=a.amp, **best[3], **_medium_state(fit, a), **provenance.stamp(a))
+                 amp=a.amp, **best[3], **scramble, **_medium_state(fit, a),
+                 **provenance.stamp(a))
         print(f"  wrote results/torchfit_{a.tag}.npz")
 
 
