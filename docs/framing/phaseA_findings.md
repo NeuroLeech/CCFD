@@ -601,6 +601,9 @@ Logs: [logs/rotation](logs/rotation/).
 
 ## Nonlinear medium, step 1: the linear drives replayed harder
 
+A history of all the nonlinear work, September to now, is in
+[nonlinear_history.md](nonlinear_history.md).
+
 **Question.** Does nonlinearity change the FC a drive produces, with and without rotation?
 Linear FC does not depend on drive amplitude, so any change with amplitude is the
 nonlinearity.
