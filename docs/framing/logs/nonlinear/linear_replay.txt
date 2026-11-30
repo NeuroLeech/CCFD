@@ -1,0 +1,12 @@
+  linear        draw 0: start +0.2987, fit +0.4381; change: fluid 26.1%, observable 98.9%; below 0.1 Hz: change 86%, start observable 4%
+  linear        draw 1: start +0.3293, fit +0.4529; change: fluid 24.5%, observable 88.6%; below 0.1 Hz: change 88%, start observable 4%
+  linear        draw 2: start +0.2711, fit +0.4099; change: fluid 19.7%, observable 66.7%; below 0.1 Hz: change 78%, start observable 6%
+  linear        draw 3: start +0.3049, fit +0.4141; change: fluid 20.0%, observable 66.2%; below 0.1 Hz: change 83%, start observable 5%
+linear        mean of 4: start +0.3010 +- 0.0207, fit +0.4288 +- 0.0176 (gain +0.1277); change: fluid 22.6%, observable 80.1%; below 0.1 Hz: change 84%, start observable 5%
+  nonlinear 25x draw 0: start +0.3189, fit +0.4422; change: fluid 27.1%, observable 68.1%; below 0.1 Hz: change 86%, start observable 19%
+  nonlinear 25x draw 1: start +0.3343, fit +0.4570; change: fluid 25.9%, observable 65.3%; below 0.1 Hz: change 88%, start observable 12%
+  nonlinear 25x draw 2: start +0.2933, fit +0.4177; change: fluid 20.5%, observable 47.6%; below 0.1 Hz: change 78%, start observable 17%
+  nonlinear 25x draw 3: start +0.3245, fit +0.4239; change: fluid 20.9%, observable 49.1%; below 0.1 Hz: change 83%, start observable 16%
+nonlinear 25x mean of 4: start +0.3177 +- 0.0151, fit +0.4352 +- 0.0155 (gain +0.1175); change: fluid 23.6%, observable 57.5%; below 0.1 Hz: change 84%, start observable 16%
+LINEAR REPLAY DONE
+

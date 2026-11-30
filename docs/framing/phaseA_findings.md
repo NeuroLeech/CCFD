@@ -917,10 +917,29 @@ drive:
 - the change is 27% of the fluid's rms and 68% of the observable's;
 - 51% of the change's power is in 0.01–0.08 Hz, against 1% for the starting field and 5% for the fitted one.
 
-The 7–8% change in the drive becomes a much larger change in what is scored. Two causes are
-possible: the change sits at the slow frequencies the observable keeps, or the nonlinear
-medium amplifies small changes. Replaying the two drives in the linear medium would separate
-them; that has not been run.
+The 7–8% change in the drive becomes a much larger change in what is scored.
+
+**The same two drives in the linear medium.** Same rotation and edges, no nonlinear terms,
+the fit's four 150 s evaluation draws ([linear_replay.py](logs/nonlinear/linear_replay.py),
+[output](logs/nonlinear/linear_replay.txt)):
+
+| medium | start | fitted (step 150) | gain | change, fluid | change, observable | change's power below 0.1 Hz | start observable's power below 0.1 Hz |
+|---|---|---|---|---|---|---|---|
+| linear | 0.301 ± 0.021 | 0.429 ± 0.018 | +0.128 | 23% | 80% | 84% | 5% |
+| nonlinear 25x | 0.318 ± 0.015 | 0.435 ± 0.016 | +0.118 | 24% | 58% | 84% | 16% |
+
+- **The fitted drive is not specific to the nonlinear medium.** It gains as much in the
+  linear medium (+0.128) as in the one it was fitted in (+0.118).
+  - So in 200 steps the fit found a better drive for this geometry generally: more and
+    differently coordinated slow input, which repairs some of what the delays cost.
+  - It did not find a solution that uses the nonlinearity.
+- **The nonlinear medium does not amplify the change**; the scored change is smaller there
+  (58% against 80%). The size comes from where the change sits. 84% of its power is below
+  0.1 Hz, where the starting observable holds 5% (linear) or 16% (nonlinear) of its power,
+  so a small slow change is large against what is there.
+- **The nonlinear medium itself puts more of the observable below 0.1 Hz**: 16% against 5%
+  for the same drive. This agrees with the replays, which found the nonlinear part of the
+  signal to be slow.
 
 **Videos** (unfiltered, the same draw;
 [video_scr.py](logs/nonlinear/video_scr.py)):

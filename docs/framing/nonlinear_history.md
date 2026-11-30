@@ -183,6 +183,9 @@ bandpassed target and a 577 s training recording, unless stated otherwise. Score
   - It kept every delay it was given. Instead it reworked the slow input, 0.02–0.1 Hz, the
     band where the replays had found the nonlinear part of the signal.
   - It could not touch anything below 0.02 Hz, which 30 s training draws do not contain.
+  - The fitted drive gains as much in the linear medium (+0.128) as in the nonlinear one
+    (+0.118). So it is a better drive for this geometry generally, not one that uses the
+    nonlinearity.
 
 ### Against September
 
