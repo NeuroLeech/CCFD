@@ -632,13 +632,27 @@ unchanged to within 0.001, with or without rotation, even when the depth falls t
 rest. Whether a nonlinear medium can do something the linear one cannot would show only if
 the drive is fitted in it (step 2: descent through the nonlinear simulation).
 
-**Earlier work, not recorded at the time (from the project lead, 2026-11-26).** The
-nonlinearity was previously pushed until the linear drive fitted clearly worse, and the
-drive then refitted from there. A cold start (random drive) was also tried and did not work
-well. Neither run left a record in the repository. The recorded nonlinear fits
-(`nl100_ld100`, `nl100_ld100_200`, September) were warm starts at 15x on the old graded
-medium and bandpassed target; the September plan (`NEXT_SESSION_NONLINEAR.md`, commit
-a0e97ab) specified a cold start at 30x.
+**Earlier work (from the project lead, 2026-11-26; checked against the recovered September
+transcript and RUNS.md on 2026-11-30).**
+
+The project lead recalled two things:
+- the nonlinearity was pushed until the linear drive fitted clearly worse, and the drive
+  was then refitted;
+- a cold start did not work well.
+
+The records show:
+- **Several cold starts, all on the bandpassed target at 577 s:**
+  - `coldnl8`, flux term, 8x: +0.6239;
+  - `coldrot52`, advection, 76 s rotation: +0.6371;
+  - `flatrot`, flat medium, 60x: +0.6164;
+  - `nlmap100`/`nlmap100b`, 100-region ascending basis, 30x, the cold start the September
+    plan specified: +0.4941 after 50 iterations, +0.6167 after 400.
+- **Refits after a deficit.** In `coldrot52` and `flatrot` the linear drive did fit far
+  worse (+0.4968 and +0.3009), and the cold refits recovered the deficit. But in both, the
+  deficit came from rotation or flattening, which cost the same in the linear medium. In
+  September the nonlinearity itself never cost the linear drive anything.
+
+Details are in [nonlinear_history.md](nonlinear_history.md).
 
 **Step 2, first attempt (warm start at 15x).** Stopped. From the convex drive with the
 default step size, the per-step objective fell over 20 steps (5-step means 0.739, 0.733,
