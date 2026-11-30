@@ -823,3 +823,20 @@ realisations, not a cross-spectrum, and nothing carried to draws it had not seen
 are safe only for a low-dimensional drive (the 200-number timing fit); a full drive needs a
 fresh draw every step.
 
+### From the minimal warm start with a fresh draw every step (10 s, 25x): learns, then levels off
+
+`torch_fit --init diag --optimizer sgd`, a fresh 30 s draw each step, evaluated on four 150 s
+draws every 25 steps ([log](logs/nonlinear/fit_nl25_rot10_diag_fresh.txt)). Stopped at step
+100.
+
+| step | 0 | 25 | 50 | 75 | 100 |
+|---|---|---|---|---|---|
+| held out, 4 x 150 s | 0.126 | 0.169 | 0.189 | 0.205 | 0.208 |
+| per-step objective, 10-step mean (30 s) | | 0.227 | 0.271 | 0.285 | 0.298 |
+
+With fresh draws the gain carries to unseen draws (unlike fixed draws), and no step ran the
+sheet dry. But it levels off at about 0.21 on 150 s draws, against 0.753 for the linear drive
+in its own medium and 0.709-0.718 for that drive replayed in this one at 30-35x. Gradient
+ascent from a drive with no coordination does not find one that fits in this medium on this
+budget. Drives saved at steps 25, 50 and 100 (`results/torchfit_nl25_rot10_diag_fresh_it*.npz`).
+
