@@ -174,10 +174,15 @@ bandpassed target and a 577 s training recording, unless stated otherwise. Score
     held-out ones.
   - With a fresh draw every step, it learned but levelled off at about 0.21 on held-out
     150 s draws.
-- **Partly scrambled start**: the linear drive with each input delayed by about 0.25 s.
-  - It starts at +0.318 on 150 s draws, against +0.465 for the unscrambled drive in the
-    same medium.
-  - Still running.
+- **Partly scrambled start**: the linear drive with each input delayed at random, sd 0.25 s.
+  - It starts at +0.318 on 150 s draws, against +0.647 for the unscrambled drive in the
+    same medium on the same draws. An earlier version of this file said +0.465; that was a
+    30 s figure.
+  - It learned, with the gain carrying to unseen draws, and levelled off at +0.435 from step
+    150. That is about a third of what the delays cost.
+  - It kept every delay it was given. Instead it reworked the slow input, 0.02–0.1 Hz, the
+    band where the replays had found the nonlinear part of the signal.
+  - It could not touch anything below 0.02 Hz, which 30 s training draws do not contain.
 
 ### Against September
 

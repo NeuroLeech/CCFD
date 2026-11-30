@@ -1,0 +1,21 @@
+applied delays: sd 0.241 s, range -0.58 to +0.50 s
+           delay kept  r(d,tau)  resid sd  coherence   moved
+start           1.000     1.000    0.000s      1.000   0.0%
+step 25         1.000     1.000    0.000s      0.999   4.2%
+step 50         1.000     1.000    0.001s      0.998   5.6%
+step 100        1.001     1.000    0.001s      0.997   7.2%
+step 150        1.001     1.000    0.002s      0.996   8.4%
+last checkpoint, inputs delayed by more than 0.05 s (87): share of delay undone, median -0.00, quartiles -0.00 to +0.00
+what changed, as a share of |G_t - G_0|^2:
+  step 25   scale per input & frequency  2.7%, mixing 97.3%; power ratio below 0.1 Hz 1.019, 0.1-0.3 1.001, above 0.3 1.000; median |phase of scale| 0.0 deg
+  step 50   scale per input & frequency  4.1%, mixing 95.9%; power ratio below 0.1 Hz 1.033, 0.1-0.3 1.003, above 0.3 1.000; median |phase of scale| 0.0 deg
+  step 100  scale per input & frequency  6.7%, mixing 93.3%; power ratio below 0.1 Hz 1.052, 0.1-0.3 1.005, above 0.3 1.001; median |phase of scale| 0.0 deg
+  step 150  scale per input & frequency  9.1%, mixing 90.9%; power ratio below 0.1 Hz 1.066, 0.1-0.3 1.007, above 0.3 1.001; median |phase of scale| 0.0 deg
+  last checkpoint, power per input relative to start: median 1.007, 5-95% 0.995-1.037
+  0.00-0.02 Hz ( 13 bins): change  0.0% of the drive there,  0.0% of all change;  4.2% of the starting power
+  0.02-0.05 Hz ( 18 bins): change 50.9% of the drive there, 37.9% of all change;  1.0% of the starting power
+  0.05-0.10 Hz ( 18 bins): change 37.4% of the drive there, 20.7% of all change;  1.0% of the starting power
+  0.10-0.20 Hz ( 17 bins): change  8.7% of the drive there,  3.7% of all change;  3.5% of the starting power
+  0.20-0.40 Hz ( 17 bins): change  6.5% of the drive there, 28.6% of all change; 47.6% of the starting power
+  0.40-0.80 Hz ( 18 bins): change  3.8% of the drive there,  8.8% of all change; 41.8% of the starting power
+S vs the unscrambled convex S: start +0.7217, step 25 +0.7223, step 50 +0.7227, step 100 +0.7233, step 150 +0.7236

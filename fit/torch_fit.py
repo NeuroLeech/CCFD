@@ -768,16 +768,18 @@ def main():
              else (-np.inf, None, 0, {}))
     if a.init == "warm":
         # The one thing the G-vs-S interpolation difference could cost. Same S, same
-        # length, same seeds, realised the repo's way instead of this module's.
+        # length, same seeds, realised the repo's way instead of this module's. On the
+        # EVALUATION object, the one m0 came from: with --eval-seconds the training length
+        # differs, and a reference at 30 s read as 0.465 against 0.647 at the 150 s m0 used.
         cv = []
         for sd in (0, 1):
-            A = xspec.realise(ref["S"], ref["idx"], fit.nframes,
+            A = xspec.realise(ref["S"], ref["idx"], efit.nframes,
                               ref_frames=ref["ref_frames"], seed=10_000 + sd)
             cv.append(xspec.score_realisation(
-                c, t, fit.p, A, save=fit.save, amp=a.amp, profiles=ref["P"],
-                kernel=fit.kern, band=ref["band"], frame_s=ref["frame_s"],
+                c, t, efit.p, A, save=efit.save, amp=a.amp, profiles=ref["P"],
+                kernel=efit.kern, band=ref["band"], frame_s=ref["frame_s"],
                 segment=ref["segment"] or None, diagnostics=False,
-                run_fn=fit.run_fn(), smooth=fit.Kscore)["sim"])
+                run_fn=efit.run_fn(), smooth=efit.Kscore)["sim"])
         print(f"  convex S realised the repo's way, same length: "
               f"sim {np.mean(cv):+.4f} +- {np.std(cv):.4f}   "
               f"(interpolation gap {m0-np.mean(cv):+.4f})", flush=True)

@@ -851,9 +851,84 @@ draws every 25 steps ([log](logs/nonlinear/fit_nl25_rot10_diag_fresh.txt)). Stop
 | held out, 4 x 150 s | 0.126 | 0.169 | 0.189 | 0.205 | 0.208 |
 | per-step objective, 10-step mean (30 s) | | 0.227 | 0.271 | 0.285 | 0.298 |
 
-With fresh draws the gain carries to unseen draws (unlike fixed draws), and no step ran the
-sheet dry. But it levels off at about 0.21 on 150 s draws, against 0.753 for the linear drive
-in its own medium and 0.709-0.718 for that drive replayed in this one at 30-35x. Gradient
-ascent from a drive with no coordination does not find one that fits in this medium on this
-budget. Drives saved at steps 25, 50 and 100 (`results/torchfit_nl25_rot10_diag_fresh_it*.npz`).
+With fresh draws the gain carries to unseen draws, unlike fixed draws, and no step ran the
+sheet dry. But the fit levels off at about 0.21 on 150 s draws.
+
+The linear drive scores 0.647 ± 0.015 in this medium on the same 150 s draws and seeds, and
+0.678 ± 0.019 in the linear medium ([ref150.txt](logs/nonlinear/ref150.txt)). This section
+first compared against 0.753 and 0.709–0.718. Those are 577 s scores, and FC estimated from
+150 s scores lower, so they were the wrong comparison.
+
+Gradient ascent from a drive with no coordination does not find one that fits in this medium
+on this budget. Drives saved at steps 25, 50 and 100
+(`results/torchfit_nl25_rot10_diag_fresh_it*.npz`).
+
+### From a partly scrambled start (10 s, 25x): learns, keeps the scramble, changes the slow input
+
+**Setup.**
+- Start: the linear drive with each input delayed at random, sd 0.25 s (a delay range of
+  -0.58 to +0.50 s). This is `torch_fit --init warm --scramble-s 0.25`.
+- Optimiser: plain gradient ascent (`--optimizer sgd`, lr 0.12).
+- A fresh 30 s draw every step, 200 steps.
+- Evaluated on four 150 s draws every 25 steps.
+- Log: [fit log](logs/nonlinear/fit_nl25_rot10_scr025.txt).
+
+**Matched reference** (the same four 150 s draws, 25x;
+[ref150.txt](logs/nonlinear/ref150.txt)):
+- the unscrambled linear drive: 0.647 ± 0.015;
+- the scrambled start: 0.318 ± 0.015.
+
+So the delays cost 0.33. torch_fit's own "convex S realised ... same length" line printed
+0.465 for this run. That line used the 30 s training length, not the evaluation length; it
+now uses the evaluation length.
+
+| step | 0 | 25 | 50 | 75 | 100 | 125 | 150 | 175 | 200 |
+|---|---|---|---|---|---|---|---|---|---|
+| held out, 4 x 150 s | 0.318 | 0.379 | 0.370 | 0.401 | 0.418 | 0.423 | **0.435** | 0.433 | 0.435 |
+
+The per-step objective (one 30 s draw each step), averaged over 20 steps, went from 0.337 over
+steps 1–20 to 0.419 over steps 181–200. No step was non-finite, and none ran the sheet dry.
+
+The fit learns, and the gain carries to unseen draws. It levels off at about 0.435 from step
+150. That recovers 0.117 of the 0.33 the delays cost, about a third, and stays 0.21 below the
+unscrambled drive.
+
+**How it improves** ([scramble_undo.py](logs/nonlinear/scramble_undo.py),
+[output](logs/nonlinear/scramble_undo.txt)):
+
+- **It does not undo the delays.** Each input's delay against the linear drive is read off
+  each checkpoint. At step 150 every input still carries the delay it was given: slope 1.001
+  against the delays applied, residual sd 2 ms. Its S correlates 0.7236 with the unscrambled
+  solve's, against 0.7217 at the start.
+- **The drive moved 8.4% from where it started**, almost all of it in how the inputs vary
+  together. Rescaling each input's own row accounts for 9%.
+- **By frequency, the change is concentrated where the drive has least power:**
+  - 0.02–0.05 Hz changed by 51% and 0.05–0.1 Hz by 37%. Between them these bands hold 2% of
+    the starting power and take 59% of the change.
+  - Power below 0.1 Hz rose 6.6%.
+  - Above 0.2 Hz, where 89% of the power sits and where a 0.25 s delay does most of its
+    damage, the drive changed by 4–7%.
+  - Below 0.02 Hz it did not change at all. A 30 s training draw has no frequency that low,
+    so the fit cannot reach that part of the drive; it holds 4% of the power.
+
+**In the field.** One 150 s draw, the same draw through the starting drive and the step-150
+drive:
+- the scores are 0.319 and 0.442;
+- the change is 27% of the fluid's rms and 68% of the observable's;
+- 57% of the change's power lies below 0.08 Hz, against 4% for the field itself.
+
+The 7–8% change in the drive becomes a much larger change in what is scored. Two causes are
+possible: the change sits at the slow frequencies the observable keeps, or the nonlinear
+medium amplifies small changes. Replaying the two drives in the linear medium would separate
+them; that has not been run.
+
+**Videos** (unfiltered, the same draw;
+[video_scr.py](logs/nonlinear/video_scr.py)):
+- `results/videos/nl25_rot10_scr025_start_unfiltered.mp4`, the start;
+- `results/videos/nl25_rot10_scr025_it150_unfiltered.mp4`, the fitted drive;
+- `results/videos/nl25_rot10_scr025_it150diff_unfiltered.mp4`, what the fit changed;
+- the same three at step 100 (`_it100`).
+
+Drives are saved at steps 25, 50, 100 and 150. The best drive (step 150) is
+`results/torchfit_nl25_rot10_scr025.npz`.
 

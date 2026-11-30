@@ -1,0 +1,5 @@
+  unscrambled linear drive  : 150 s, 25x, 4 draws: sim +0.6474 +- 0.0147
+  scrambled start           : 150 s, 25x, 4 draws: sim +0.3177 +- 0.0151
+  linear drive, linear medium: 150 s, 1x, 4 draws: sim +0.6776 +- 0.0190
+REF150 DONE
+
