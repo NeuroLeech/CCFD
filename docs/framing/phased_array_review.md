@@ -88,7 +88,7 @@ In the 3x medium:
 - **Capability versus use has not been measured.** Section 1 says what timing *could* do at
   each patch. The analysis code also computes how much weight the fitted input puts on each
   steering pattern, relative to an even spread. Those numbers were never reported, and the
-  saved outputs are not in this container.
+  saved outputs are not in this container. Measured on 1 Dec (section 6).
 - **The category thresholds are round numbers that were not tuned**: twice the net for
   cancelling, 40% for reinforcing, 60–150% for single source. Checked on 1 Dec (section 6):
   the percentages depend on them, but the switch and the contrast with the controls do not.
@@ -142,14 +142,51 @@ The one-cycle videos of the field itself, with no filtering, are in `results/vid
    ![Slow and fast](figures/demos/demo_slowfast.png)
 
 **Checks on what the fit does** (no fitting):
-1. **Capability versus use.** Re-run the steering analysis on the 3x solve and report, per
-   patch, how much the fitted input loads on its steering patterns, against the random and
-   timing-only controls.
+1. **Capability versus use.** Done 1 Dec; see section 6.
 2. **Threshold sensitivity.** Done 1 Dec; see section 6.
 3. **What survives across solutions.** List each statement in section 2–3 as surviving the A5
    solvers and the A6 gradings, or not.
 
 ## 6. Checks on what the fit does: results
+
+### Capability versus use (1 Dec)
+
+At each of the 150 patches and each of the 14 frequencies, the steering patterns of
+section 1 were set against the fitted input. They were computed for the patch's own
+direction of flow under that input. The question is whether the fitted input puts its power
+on the timing patterns that push energy through each patch, or spreads it as random timing
+would. This was done for the main 3x solve and the two other A5 solutions, against the six
+controls of each. No fitting. Script and table: [logs/capuse/](logs/capuse/capuse.txt).
+
+Two readings, both medians over patches:
+- **Power on the patch's best steering pattern**, as a multiple of an even spread over all
+  timing patterns (1 = no more than chance).
+- **Push achieved**, as a share of the most that the same total power could push through the
+  patch. This share is around 1% for every input, fitted or not, because power spread over
+  100 inputs is never all aimed at one patch. Only the comparison means anything.
+
+![Capability versus use](figures/capuse.png)
+
+- **Below the switch, the fitted input leans on the steering patterns.** On the main solve,
+  each patch's best pattern gets 1.3–2.9 times an even share, against 0.8–1.6 under the
+  controls. The fit pushes about twice as hard as random timing, and beats all six controls
+  at 70% of patches and frequencies.
+- **Above the switch, it steers away from them.** On the main solve the best pattern gets
+  0.1–0.8 times an even share, against 0.8–2.1 under the controls, and the fitted input
+  pushes 3–10 times less than random timing. It is below all six controls at 78% of
+  patches and frequencies. This is the cancelling regime seen from the other side: the
+  timing is arranged so that the flows through patches do not build up.
+- **Across solutions:**
+  - The other-start solution does the same, at both ends.
+  - The gradient solution leans much harder below the switch: 5–9 times an even share, and
+    above all six controls at 99% of patches and frequencies. Above the switch it does not
+    steer away: 1.0–1.9 times, inside its controls' range. This matches its weak cancelling
+    in A5.
+  - So **"leans on steering below the switch" holds for all three solutions**, and **"steers
+    away above it" holds for two of the three**.
+- **Inward flow is not the fit's doing.** About 80% of patches have energy flowing inward on
+  balance under every input, fitted or control. The medium absorbs energy inside each
+  patch, so more comes in than goes out. This says nothing about focusing.
 
 ### Threshold sensitivity (1 Dec)
 

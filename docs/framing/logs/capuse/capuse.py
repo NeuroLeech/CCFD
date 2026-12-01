@@ -141,11 +141,14 @@ def figure(path):
             else:
                 a.plot(x, fm, color=col, lw=0.9, alpha=0.6, zorder=2,
                        label="fitted input, two other solutions (A5)" if "seed1" in tag else None)
+                if "grad" in tag:
+                    a.text(x[1], fm[1] * (1.3 if k == "load" else 1.0) + (0 if k == "load" else 0.3),
+                           "other solver (A5)", fontsize=7.5, color=ink2)
     ax[0].axhline(1, color=ink2, lw=0.8, ls=":")
     ax[0].text(0.035, 1.08, "even spread", fontsize=7.5, color=ink2)
     ax[0].set_yscale("log")
-    ax[0].set_yticks([0.1, 0.2, 0.5, 1, 2, 3])
-    ax[0].set_yticklabels(["0.1", "0.2", "0.5", "1", "2", "3"])
+    ax[0].set_yticks([0.1, 0.2, 0.5, 1, 2, 5, 10])
+    ax[0].set_yticklabels(["0.1", "0.2", "0.5", "1", "2", "5", "10"])
     ax[0].minorticks_off()
     ax[0].set_ylabel("power on the patch's best steering pattern\n(x an even spread, median patch)")
     ax[1].set_ylabel("push achieved, % of the most its power\ncould make there (median patch)")
