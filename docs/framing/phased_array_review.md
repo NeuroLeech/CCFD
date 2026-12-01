@@ -90,7 +90,8 @@ In the 3x medium:
   steering pattern, relative to an even spread. Those numbers were never reported, and the
   saved outputs are not in this container.
 - **The category thresholds are round numbers that were not tuned**: twice the net for
-  cancelling, 40% for reinforcing, 60–150% for single source.
+  cancelling, 40% for reinforcing, 60–150% for single source. Checked on 1 Dec (section 6):
+  the percentages depend on them, but the switch and the contrast with the controls do not.
 - **Everything is linear.** BOLD may lose information through slow nonlinear steps that none
   of these readings capture.
 - **One geometry.** The sheet has not been varied.
@@ -144,7 +145,41 @@ The one-cycle videos of the field itself, with no filtering, are in `results/vid
 1. **Capability versus use.** Re-run the steering analysis on the 3x solve and report, per
    patch, how much the fitted input loads on its steering patterns, against the random and
    timing-only controls.
-2. **Threshold sensitivity.** Recompute the categories and the switch over a range of
-   thresholds from the saved splits.
+2. **Threshold sensitivity.** Done 1 Dec; see section 6.
 3. **What survives across solutions.** List each statement in section 2–3 as surviving the A5
    solvers and the A6 gradings, or not.
+
+## 6. Checks on what the fit does: results
+
+### Threshold sensitivity (1 Dec)
+
+The categories were recomputed from the saved per-patch splits over 12 threshold settings.
+Cancelling was set at 1.5, 2, 3 or 4 times the net, and reinforcing at 20%, 40% or 60%
+interference. Three ranges were tried for single source. Nothing was re-solved.
+Script and full table: [logs/thresh/](logs/thresh/thresh_sens.txt).
+
+![Switch across thresholds](figures/thresh_switch.png)
+
+- **The switch stays put.** On the main 3x solve it falls between 0.43 and 0.65 cycles per
+  decay across all 12 settings (0.53 at the defaults). The medium-only prediction is 0.51.
+  At 664 mm it falls between 1.18 and 1.49, against a prediction of 1.27. At 74 mm there is
+  no switch at any setting: the fit cancels throughout. Stricter cancelling moves the switch
+  up a little, and stricter reinforcing moves it down a little.
+- **The contrast with the controls stays.** On the main solve, above the switch the fitted
+  input cancels at more patches than all six controls in every bin (6 of 6, or 6 of 7), at
+  every setting. Below it, the fitted input reinforces at more patches than all six controls
+  in 5–6 of 7–8 bins, at every setting. The controls have no structured switch. Their curves
+  wander around zero, and the last time they dip below it falls somewhere between 1.6 and
+  4.1 cycles per decay.
+- **Single-source patches stay rare, relative to the controls.** Across 9 settings, 2–14% of
+  patches are single source under the fitted input, against 10–40% under the timing and
+  random controls: about a third to a quarter as many.
+- **The percentages do move with the thresholds.** The share of patches reinforcing below the
+  switch is 25–87% on the main solve, depending mostly on the reinforcing threshold. The
+  share cancelling above it is 58–94%. The "79–85%" and "70–89%" in section 2 are for the
+  default thresholds only.
+- **The A5 gradient solution is the fragile one.** Its switch exists at 6 of the 12 settings
+  (0.25–0.64 where it does). It vanishes when cancelling must be 3 or 4 times the net,
+  because above the switch it cancels at only 29–47% of patches. This matches A5: it commits
+  much less to cancelling. The other-start solution behaves like the main one (0.40–0.62).
+
