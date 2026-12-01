@@ -79,26 +79,47 @@ plt.rcParams.update({"font.size": 9, "axes.edgecolor": ink2, "axes.labelcolor": 
                      "xtick.color": ink2, "ytick.color": ink2, "axes.spines.top": False,
                      "axes.spines.right": False})
 
-# figure 1: score and switch against grading strength
-fig, ax = plt.subplots(1, 2, figsize=(9, 3.6))
+# figure 1: what the grading does to the regimes, against grading strength. Score is in the
+# table only. Reinforcing is read over the bins clear below every switch (f tau < 0.4),
+# cancelling over the bins clear above (f tau > 0.7), so every medium is read in the same bins.
+LO, HI = 0.4, 0.7
+def regimes(tag):
+    base = os.path.join(RESULTS, f"interplay_combine_all_{tag}")
+    x = np.load(base + ".npz", allow_pickle=True)["hz"] * TAU
+    fit = _cat_frac(base + ".npz")
+    return float(np.median(fit["reinforcing"][x < LO])), float(np.median(fit["cancelling"][x > HI]))
+reg = {(None, 0.0): regimes(U)}
+for role, key, _ in ROLES:
+    for v, sk in STR:
+        if (key, v) in res:
+            reg[(key, v)] = regimes(f"nobp_sm6_s3_{key}_{sk}_box")
+print(f"\nmedian share of patches reinforcing below f tau {LO} / cancelling above {HI}:")
+print(f"  {'uniform':32s} {reg[(None, 0.0)][0]:4.0%} / {reg[(None, 0.0)][1]:4.0%}")
+for role, key, _ in ROLES:
+    for v, sk in STR:
+        if (key, v) in reg:
+            print(f"  {role + f' {v:+.2f}':32s} {reg[(key, v)][0]:4.0%} / {reg[(key, v)][1]:4.0%}")
+fig, ax = plt.subplots(1, 3, figsize=(11, 3.5))
+getters = (lambda k, v, r: r["xs"], lambda k, v, r: reg[(k, v)][0], lambda k, v, r: reg[(k, v)][1])
 for role, key, col in ROLES:
     vs = [0.0] + [v for v, _ in STR if (key, v) in res]
+    keys = [(None, 0.0)] + [(key, v) for v, _ in STR if (key, v) in res]
     rr = [u] + [res[(key, v)] for v, _ in STR if (key, v) in res]
-    o = np.argsort(vs); vs = np.array(vs)[o]; rr = [rr[i] for i in o]
-    for a, f in zip(ax, (lambda r: r["sim"], lambda r: r["xs"])):
-        a.plot(vs, [f(r) for r in rr], color=col, lw=2, marker="o", ms=6,
-               markeredgecolor="white", markeredgewidth=1, label=role, zorder=3)
-        a.text(vs[-1] + 0.02, f(rr[-1]), role, color=ink, fontsize=8, va="center")
-    ax[0].errorbar(vs, [r["sim"] for r in rr], yerr=[r["sd"] for r in rr], fmt="none",
-                   ecolor=col, elinewidth=1, capsize=0, zorder=2)
-ax[0].set_ylabel("realised score (4 draws of 577 s)")
-ax[1].set_ylabel("fitted switch (cycles per decay)")
+    o = np.argsort(vs)
+    for a, g in zip(ax, getters):
+        ys = [g(*keys[i], rr[i]) for i in o]
+        a.plot(np.array(vs)[o], ys, color=col, lw=2, marker="o", ms=6, markeredgecolor="white",
+               markeredgewidth=1, label=role, zorder=3)
+ax[0].set_ylabel("fitted switch (cycles per decay)")
+ax[1].set_ylabel(f"share of patches reinforcing\n(median over bins below f tau {LO})")
+ax[2].set_ylabel(f"share of patches cancelling\n(median over bins above f tau {HI})")
+ax[1].set_ylim(0, 1); ax[2].set_ylim(0, 1)
 for a in ax:
     a.axvline(0, color=ink2, lw=0.8, ls=":")
-    a.set_xlabel("grading strength (ln units per map sd; 0 = uniform)")
-    a.set_xlim(-0.36, 0.55)
+    a.set_xlabel("grading strength (ln units per map sd)")
+    a.set_xlim(-0.36, 0.36)
     a.grid(axis="y", color=grid, lw=0.6)
-ax[0].legend(frameon=False, fontsize=8, loc="lower left")
+ax[0].legend(frameon=False, fontsize=8, loc="upper left")
 fig.tight_layout()
 p1 = os.path.join(ROOT, "docs/framing/figures/phaseA6_grading_summary.png")
 fig.savefig(p1, dpi=200, facecolor="white")
@@ -114,7 +135,6 @@ for a, (role, key, _) in zip(ax, ROLES):
             continue
         a.plot(r["x"], r["d"], color=col, lw=2, marker="o", ms=4, markeredgecolor="white",
                markeredgewidth=0.8, label=lab, zorder=3)
-        a.text(r["x"][-1] * 1.1, r["d"][-1], lab, color=ink, fontsize=8, va="center")
     a.set_title(role, loc="left", fontsize=10, color=ink)
     a.set_xscale("log"); a.set_xlim(0.03, 9); a.set_ylim(-1, 1)
     a.grid(axis="y", color=grid, lw=0.6)
