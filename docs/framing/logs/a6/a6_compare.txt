@@ -1,0 +1,23 @@
+medium                                    realised    gap  rank switch  reinforcing below / beyond controls   cancelling above / beyond controls   S vs uniform, phase agreement
+uniform                          +0.7568 +- 0.0014  0.070  18.6   0.53  27%-85% / 5 of 8     69%-95% / 6 of 6  
+speed by myelin -0.30            +0.7358 +- 0.0031  0.082  19.1   0.39  11%-26% / 2 of 7     46%-97% / 6 of 7     +0.24, +0.39
+speed by myelin -0.15            +0.7458 +- 0.0036  0.069  20.9   0.39  9%-55% / 5 of 7     63%-98% / 7 of 7     +0.49, +0.65
+speed by myelin +0.15            +0.7565 +- 0.0052  0.070  17.8   0.59  28%-80% / 4 of 8     51%-90% / 6 of 6     +0.52, +0.69
+speed by myelin +0.30            +0.7494 +- 0.0061  0.079  17.9   0.59  24%-73% / 1 of 8     41%-87% / 5 of 6     +0.24, +0.39
+damping by thickness -0.30       +0.7569 +- 0.0034  0.072  20.7   0.36  7%-47% / 1 of 7     67%-94% / 7 of 7     +0.99, +0.99
+damping by thickness -0.15       +0.7562 +- 0.0004  0.072  20.0   0.43  12%-57% / 4 of 7     49%-93% / 6 of 7     +1.00, +1.00
+damping by thickness +0.15       +0.7558 +- 0.0028  0.069  16.1   0.56  33%-89% / 6 of 8     69%-95% / 6 of 6     +1.00, +1.00
+damping by thickness +0.30       +0.7570 +- 0.0019  0.069  14.7   0.58  55%-89% / 7 of 8     62%-96% / 6 of 6     +0.99, +0.99
+
+median share of patches reinforcing below f tau 0.4 / cancelling above 0.7:
+  uniform                           60% /  89%
+  speed by myelin -0.30             15% /  95%
+  speed by myelin -0.15             42% /  90%
+  speed by myelin +0.15             53% /  79%
+  speed by myelin +0.30             33% /  71%
+  damping by thickness -0.30        21% /  83%
+  damping by thickness -0.15        37% /  86%
+  damping by thickness +0.15        73% /  86%
+  damping by thickness +0.30        84% /  87%
+
+wrote docs/framing/figures/phaseA6_grading_summary.png, docs/framing/figures/phaseA6_grading_categories.png

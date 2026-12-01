@@ -1,0 +1,94 @@
+
+slow = f tau < 0.4, fast = f tau > 0.7; controls: the most extreme of six (random and timing, 3 seeds each)
+
+1. Where the switch sits (cycles per decay): fitted, and medium-only (A2)
+   main                 fitted 0.53   medium 0.51
+   other start (A5)     fitted 0.52   medium nan
+   other solver (A5)    fitted 0.62   medium nan
+   speed -0.30          fitted 0.39   medium 0.46
+   speed -0.15          fitted 0.39   medium 0.48
+   speed +0.15          fitted 0.59   medium 0.59
+   speed +0.30          fitted 0.59   medium 0.63
+   damping -0.30        fitted 0.36   medium 0.52
+   damping -0.15        fitted 0.43   medium 0.51
+   damping +0.15        fitted 0.56   medium 0.51
+   damping +0.30        fitted 0.58   medium 0.51
+
+2. Slow input reinforces: median share of patches reinforcing in slow bins (highest control); bins where reinforcing - cancelling is beyond every control
+   main                  60% ( 24%)   beyond 5 of 7
+   other start (A5)      42% ( 25%)   beyond 4 of 7
+   other solver (A5)     58% ( 12%)   beyond 6 of 7
+   speed -0.30           15% ( 21%)   beyond 2 of 7
+   speed -0.15           42% ( 19%)   beyond 5 of 7
+   speed +0.15           53% ( 23%)   beyond 4 of 7
+   speed +0.30           33% ( 17%)   beyond 1 of 7
+   damping -0.30         21% ( 19%)   beyond 1 of 7
+   damping -0.15         37% ( 23%)   beyond 4 of 7
+   damping +0.15         73% ( 19%)   beyond 6 of 7
+   damping +0.30         84% ( 17%)   beyond 7 of 7
+
+3. Fast input cancels: median share cancelling in fast bins (highest control); bins beyond every control
+   main                  89% ( 35%)   beyond 6 of 6
+   other start (A5)      87% ( 38%)   beyond 6 of 6
+   other solver (A5)     47% ( 28%)   beyond 3 of 6
+   speed -0.30           95% ( 43%)   beyond 6 of 6
+   speed -0.15           90% ( 37%)   beyond 6 of 6
+   speed +0.15           79% ( 43%)   beyond 6 of 6
+   speed +0.30           71% ( 32%)   beyond 5 of 6
+   damping -0.30         83% ( 32%)   beyond 6 of 6
+   damping -0.15         86% ( 35%)   beyond 6 of 6
+   damping +0.15         86% ( 38%)   beyond 6 of 6
+   damping +0.30         87% ( 36%)   beyond 6 of 6
+
+4. Single-source patches are rare: median share over all bins (controls' range)
+   main                   6% (23%-31%)
+   other start (A5)       6% (24%-31%)
+   other solver (A5)     30% (28%-36%)
+   speed -0.30           28% (22%-31%)
+   speed -0.15           17% (26%-30%)
+   speed +0.15            8% (20%-33%)
+   speed +0.30            8% (22%-32%)
+   damping -0.30         10% (27%-30%)
+   damping -0.15         12% (24%-32%)
+   damping +0.15          6% (23%-33%)
+   damping +0.30          6% (23%-30%)
+
+5. It is the timing: reinforcing - cancelling, median over slow and over fast bins, fitted against the three timing controls' range; highest share cancelling fast under a timing control, against the fit's
+   main                 slow +0.45 (-0.09 to +0.01)   fast -0.86 (-0.10 to +0.06)   cancelling fast 34% against 89%
+   other start (A5)     slow +0.23 (-0.16 to +0.02)   fast -0.83 (-0.10 to +0.01)   cancelling fast 33% against 87%
+   other solver (A5)    slow +0.51 (-0.31 to -0.07)   fast -0.25 (-0.03 to +0.12)   cancelling fast 24% against 47%
+   speed -0.30          slow -0.12 (-0.31 to -0.04)   fast -0.93 (-0.21 to -0.02)   cancelling fast 43% against 95%
+   speed -0.15          slow +0.26 (-0.21 to -0.11)   fast -0.87 (-0.20 to -0.01)   cancelling fast 37% against 90%
+   speed +0.15          slow +0.25 (+0.04 to +0.13)   fast -0.76 (-0.10 to +0.05)   cancelling fast 34% against 79%
+   speed +0.30          slow -0.01 (+0.07 to +0.13)   fast -0.65 (-0.00 to +0.03)   cancelling fast 32% against 71%
+   damping -0.30        slow -0.05 (+0.01 to +0.06)   fast -0.81 (-0.08 to +0.11)   cancelling fast 31% against 83%
+   damping -0.15        slow +0.16 (-0.05 to +0.05)   fast -0.84 (-0.08 to +0.06)   cancelling fast 32% against 86%
+   damping +0.15        slow +0.63 (-0.07 to -0.05)   fast -0.82 (-0.12 to +0.07)   cancelling fast 35% against 86%
+   damping +0.30        slow +0.75 (-0.11 to -0.05)   fast -0.83 (-0.15 to +0.04)   cancelling fast 34% against 87%
+
+6. Which patch does what: same category as the main solve, median over bins (chance)
+   other start (A5)     slow 50% (37%)   fast 88% (78%)
+   other solver (A5)    slow 45% (42%)   fast 50% (43%)
+   speed -0.30          slow 25% (20%)   fast 86% (85%)
+   speed -0.15          slow 53% (33%)   fast 87% (83%)
+   speed +0.15          slow 59% (37%)   fast 79% (73%)
+   speed +0.30          slow 39% (30%)   fast 67% (64%)
+   damping -0.30        slow 40% (27%)   fast 89% (77%)
+   damping -0.15        slow 60% (30%)   fast 92% (78%)
+   damping +0.15        slow 76% (47%)   fast 93% (77%)
+   damping +0.30        slow 69% (54%)   fast 91% (78%)
+
+7. Capability versus use: loading on each patch's best steering pattern (1 = even spread), range of per-bin medians (controls' range); share of patch-bins where the fit loads more than all 6 controls (slow) or less than all 6 (fast), as in section 6 of the review
+   main                 slow 1.3-2.9 (0.8-1.6), more at 70%   fast 0.1-0.8 (0.8-1.9), less at 78%
+   other start (A5)     slow 1.1-2.6 (0.8-1.6), more at 45%   fast 0.2-0.7 (0.7-2.1), less at 80%
+   other solver (A5)    slow 4.8-9.0 (0.8-1.8), more at 99%   fast 1.0-3.5 (0.9-1.9), less at 20%
+   speed -0.30          slow 0.9-3.3 (0.8-1.4), more at 25%   fast 0.1-0.6 (0.7-2.8), less at 87%
+   speed -0.15          slow 1.1-2.4 (0.8-1.4), more at 47%   fast 0.1-0.6 (0.8-2.8), less at 86%
+   speed +0.15          slow 1.0-3.3 (0.8-1.6), more at 32%   fast 0.2-1.0 (0.7-2.6), less at 71%
+   speed +0.30          slow 0.7-2.3 (0.6-1.6), more at 15%   fast 0.2-0.9 (0.5-2.8), less at 60%
+   damping -0.30        slow 0.8-1.6 (0.8-1.6), more at 16%   fast 0.2-0.8 (0.8-1.9), less at 77%
+   damping -0.15        slow 1.0-2.0 (0.7-1.6), more at 30%   fast 0.2-0.8 (0.8-1.9), less at 77%
+   damping +0.15        slow 1.6-3.8 (0.8-1.5), more at 89%   fast 0.1-0.9 (0.8-1.9), less at 77%
+   damping +0.30        slow 2.3-6.1 (0.8-1.5), more at 97%   fast 0.1-0.8 (0.8-1.9), less at 78%
+
+wrote docs/framing/logs/survive/survive.png

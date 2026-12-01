@@ -1,0 +1,14 @@
+medium-only in-phase crossing (A2), uniform: 0.51 cycles per decay
+
+solve                        A2 crossing   same category as uniform, median over bins (chance)   interference share r
+                                              slow (<0.4)    fast (>0.7)         slow  fast
+other start (A5)                     nan     50% (37%)      88% (78%)       +0.23 +0.62
+other solver (A5)                    nan     45% (42%)      50% (43%)       -0.00 +0.14
+speed by myelin -0.30               0.46     25% (20%)      86% (85%)       +0.12 +0.15
+speed by myelin -0.15               0.48     53% (33%)      87% (83%)       +0.36 +0.24
+speed by myelin +0.15               0.59     59% (37%)      79% (73%)       +0.19 +0.29
+speed by myelin +0.30               0.63     39% (30%)      67% (64%)       -0.05 +0.18
+damping by thickness -0.30          0.52     40% (27%)      89% (77%)       +0.05 +0.77
+damping by thickness -0.15          0.51     60% (30%)      92% (78%)       +0.15 +0.85
+damping by thickness +0.15          0.51     76% (47%)      93% (77%)       +0.74 +0.85
+damping by thickness +0.30          0.51     69% (54%)      91% (78%)       +0.36 +0.76

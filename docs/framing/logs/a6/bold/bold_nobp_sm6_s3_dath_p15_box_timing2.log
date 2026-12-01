@@ -1,0 +1,40 @@
+  nobp_sm6_s3_dath_p15_box: 100 pieces
+    0.0045 Hz done
+    0.0076 Hz done
+    0.0106 Hz done
+    0.0151 Hz done
+    0.0212 Hz done
+    0.0288 Hz done
+    0.0409 Hz done
+    0.0590 Hz done
+    0.0848 Hz done
+    0.1226 Hz done
+    0.1756 Hz done
+    0.2513 Hz done
+    0.3452 Hz done
+    0.4936 Hz done
+
+  150 patches, 14 frequencies 0.0045-0.494 Hz, under the fitted drive of nobp_sm6_s3_dath_p15_box_timing2
+
+  raw field: half of what is seen lies below 0.314 Hz (median patch)
+    all                : single source 17%, reinforcing 37%, cancelling 27%, other 20%; interference adds +19% of the net (median)
+    sensorimotor fifth : single source 23%, reinforcing 30%, cancelling 26%, other 21%; interference adds +19% of the net (median)
+    transmodal fifth   : single source 15%, reinforcing 35%, cancelling 30%, other 20%; interference adds +5% of the net (median)
+
+  this model's observable: half of what is seen lies below 0.224 Hz (median patch)
+    all                : single source 18%, reinforcing 40%, cancelling 23%, other 19%; interference adds +22% of the net (median)
+    sensorimotor fifth : single source 20%, reinforcing 35%, cancelling 24%, other 21%; interference adds +14% of the net (median)
+    transmodal fifth   : single source 19%, reinforcing 34%, cancelling 29%, other 18%; interference adds +8% of the net (median)
+
+  haemodynamic response: half of what is seen lies below 0.068 Hz (median patch)
+    all                : single source 30%, reinforcing 23%, cancelling 27%, other 19%; interference adds +11% of the net (median)
+    sensorimotor fifth : single source 32%, reinforcing 22%, cancelling 26%, other 20%; interference adds +1% of the net (median)
+    transmodal fifth   : single source 34%, reinforcing 17%, cancelling 28%, other 21%; interference adds +9% of the net (median)
+
+  HRF + 0.01-0.08 Hz: half of what is seen lies below 0.056 Hz (median patch)
+    all                : single source 31%, reinforcing 22%, cancelling 26%, other 21%; interference adds +13% of the net (median)
+    sensorimotor fifth : single source 31%, reinforcing 22%, cancelling 26%, other 21%; interference adds +8% of the net (median)
+    transmodal fifth   : single source 37%, reinforcing 19%, cancelling 22%, other 22%; interference adds +6% of the net (median)
+
+  wrote /home/user/CCFD/results/interplay_bold_nobp_sm6_s3_dath_p15_box_timing2.npz
+  wrote /home/user/CCFD/results/interplay_bold_nobp_sm6_s3_dath_p15_box_timing2.png

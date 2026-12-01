@@ -1,0 +1,37 @@
+2026-12-01 10:40:56 START build_nobp_sm6_s3_spmy_p30_box
+2026-12-01 11:18:50 END   build_nobp_sm6_s3_spmy_p30_box rc=0
+2026-12-01 11:18:50 START bold_nobp_sm6_s3_spmy_p30_box_fitted
+2026-12-01 11:48:43 END   bold_nobp_sm6_s3_spmy_p30_box_fitted rc=0
+2026-12-01 11:48:43 START bold_nobp_sm6_s3_spmy_p30_box_timing0
+2026-12-01 11:48:51 END   bold_nobp_sm6_s3_spmy_p30_box_timing0 rc=0
+2026-12-01 11:48:51 START bold_nobp_sm6_s3_spmy_p30_box_random0
+2026-12-01 11:48:59 END   bold_nobp_sm6_s3_spmy_p30_box_random0 rc=0
+2026-12-01 11:48:59 START bold_nobp_sm6_s3_spmy_p30_box_timing1
+2026-12-01 11:49:07 END   bold_nobp_sm6_s3_spmy_p30_box_timing1 rc=0
+2026-12-01 11:49:07 START bold_nobp_sm6_s3_spmy_p30_box_random1
+2026-12-01 11:49:15 END   bold_nobp_sm6_s3_spmy_p30_box_random1 rc=0
+2026-12-01 11:49:15 START bold_nobp_sm6_s3_spmy_p30_box_timing2
+2026-12-01 11:49:22 END   bold_nobp_sm6_s3_spmy_p30_box_timing2 rc=0
+2026-12-01 11:49:22 START bold_nobp_sm6_s3_spmy_p30_box_random2
+2026-12-01 11:49:31 END   bold_nobp_sm6_s3_spmy_p30_box_random2 rc=0
+2026-12-01 11:49:31 START bold_nobp_sm6_s3_spmy_p30_box_independent
+2026-12-01 11:49:39 END   bold_nobp_sm6_s3_spmy_p30_box_independent rc=0
+2026-12-01 11:49:39 START build_nobp_sm6_s3_spmy_m30_box
+2026-12-01 12:28:27 END   build_nobp_sm6_s3_spmy_m30_box rc=0
+2026-12-01 12:28:27 START build_nobp_sm6_s3_dath_p30_box
+2026-12-01 12:28:29 END   build_nobp_sm6_s3_dath_p30_box rc=0
+2026-12-01 12:28:29 START build_nobp_sm6_s3_dath_m30_box
+2026-12-01 12:28:31 END   build_nobp_sm6_s3_dath_m30_box rc=0
+2026-12-01 12:28:31 START build_nobp_sm6_s3_spmy_p15_box
+2026-12-01 12:28:33 END   build_nobp_sm6_s3_spmy_p15_box rc=0
+2026-12-01 12:28:33 START build_nobp_sm6_s3_spmy_m15_box
+2026-12-01 12:28:35 END   build_nobp_sm6_s3_spmy_m15_box rc=0
+2026-12-01 12:28:35 START build_nobp_sm6_s3_dath_p15_box
+2026-12-01 12:28:37 END   build_nobp_sm6_s3_dath_p15_box rc=0
+2026-12-01 12:28:37 START build_nobp_sm6_s3_dath_m15_box
+2026-12-01 12:28:40 END   build_nobp_sm6_s3_dath_m15_box rc=0
+2026-12-01 12:28:40 START media_a6_speed
+2026-12-01 12:28:40 END   media_a6_speed rc=0
+2026-12-01 12:28:40 START media_a6_damping
+2026-12-01 12:28:40 END   media_a6_damping rc=0
+2026-12-01 12:28:40 ALL DONE

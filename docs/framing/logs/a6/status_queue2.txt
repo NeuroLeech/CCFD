@@ -1,0 +1,131 @@
+2026-12-01 12:33:21 START build_nobp_sm6_s3_spmy_m30_box
+2026-12-01 12:59:56 END   build_nobp_sm6_s3_spmy_m30_box rc=0
+2026-12-01 12:59:56 START bold_nobp_sm6_s3_spmy_m30_box_fitted
+2026-12-01 13:23:49 END   bold_nobp_sm6_s3_spmy_m30_box_fitted rc=0
+2026-12-01 13:23:49 START bold_nobp_sm6_s3_spmy_m30_box_timing0
+2026-12-01 13:23:57 END   bold_nobp_sm6_s3_spmy_m30_box_timing0 rc=0
+2026-12-01 13:23:57 START bold_nobp_sm6_s3_spmy_m30_box_random0
+2026-12-01 13:24:06 END   bold_nobp_sm6_s3_spmy_m30_box_random0 rc=0
+2026-12-01 13:24:06 START bold_nobp_sm6_s3_spmy_m30_box_timing1
+2026-12-01 13:24:14 END   bold_nobp_sm6_s3_spmy_m30_box_timing1 rc=0
+2026-12-01 13:24:14 START bold_nobp_sm6_s3_spmy_m30_box_random1
+2026-12-01 13:24:22 END   bold_nobp_sm6_s3_spmy_m30_box_random1 rc=0
+2026-12-01 13:24:22 START bold_nobp_sm6_s3_spmy_m30_box_timing2
+2026-12-01 13:24:30 END   bold_nobp_sm6_s3_spmy_m30_box_timing2 rc=0
+2026-12-01 13:24:30 START bold_nobp_sm6_s3_spmy_m30_box_random2
+2026-12-01 13:24:39 END   bold_nobp_sm6_s3_spmy_m30_box_random2 rc=0
+2026-12-01 13:24:39 START bold_nobp_sm6_s3_spmy_m30_box_independent
+2026-12-01 13:24:46 END   bold_nobp_sm6_s3_spmy_m30_box_independent rc=0
+2026-12-01 13:24:46 START build_nobp_sm6_s3_dath_p30_box
+2026-12-01 13:54:14 END   build_nobp_sm6_s3_dath_p30_box rc=0
+2026-12-01 13:54:15 START bold_nobp_sm6_s3_dath_p30_box_fitted
+2026-12-01 14:11:58 END   bold_nobp_sm6_s3_dath_p30_box_fitted rc=0
+2026-12-01 14:11:58 START bold_nobp_sm6_s3_dath_p30_box_timing0
+2026-12-01 14:12:08 END   bold_nobp_sm6_s3_dath_p30_box_timing0 rc=0
+2026-12-01 14:12:08 START bold_nobp_sm6_s3_dath_p30_box_random0
+2026-12-01 14:12:17 END   bold_nobp_sm6_s3_dath_p30_box_random0 rc=0
+2026-12-01 14:12:17 START bold_nobp_sm6_s3_dath_p30_box_timing1
+2026-12-01 14:12:25 END   bold_nobp_sm6_s3_dath_p30_box_timing1 rc=0
+2026-12-01 14:12:25 START bold_nobp_sm6_s3_dath_p30_box_random1
+2026-12-01 14:12:34 END   bold_nobp_sm6_s3_dath_p30_box_random1 rc=0
+2026-12-01 14:12:34 START bold_nobp_sm6_s3_dath_p30_box_timing2
+2026-12-01 14:12:42 END   bold_nobp_sm6_s3_dath_p30_box_timing2 rc=0
+2026-12-01 14:12:42 START bold_nobp_sm6_s3_dath_p30_box_random2
+2026-12-01 14:12:51 END   bold_nobp_sm6_s3_dath_p30_box_random2 rc=0
+2026-12-01 14:12:51 START bold_nobp_sm6_s3_dath_p30_box_independent
+2026-12-01 14:13:00 END   bold_nobp_sm6_s3_dath_p30_box_independent rc=0
+2026-12-01 14:13:00 START build_nobp_sm6_s3_dath_m30_box
+2026-12-01 14:58:04 END   build_nobp_sm6_s3_dath_m30_box rc=0
+2026-12-01 14:58:04 START bold_nobp_sm6_s3_dath_m30_box_fitted
+2026-12-01 15:18:41 END   bold_nobp_sm6_s3_dath_m30_box_fitted rc=0
+2026-12-01 15:18:41 START bold_nobp_sm6_s3_dath_m30_box_timing0
+2026-12-01 15:19:12 END   bold_nobp_sm6_s3_dath_m30_box_timing0 rc=0
+2026-12-01 15:19:12 START bold_nobp_sm6_s3_dath_m30_box_random0
+2026-12-01 15:19:21 END   bold_nobp_sm6_s3_dath_m30_box_random0 rc=0
+2026-12-01 15:19:21 START bold_nobp_sm6_s3_dath_m30_box_timing1
+2026-12-01 15:19:29 END   bold_nobp_sm6_s3_dath_m30_box_timing1 rc=0
+2026-12-01 15:19:29 START bold_nobp_sm6_s3_dath_m30_box_random1
+2026-12-01 15:19:43 END   bold_nobp_sm6_s3_dath_m30_box_random1 rc=0
+2026-12-01 15:19:43 START bold_nobp_sm6_s3_dath_m30_box_timing2
+2026-12-01 15:21:28 END   bold_nobp_sm6_s3_dath_m30_box_timing2 rc=0
+2026-12-01 15:21:28 START bold_nobp_sm6_s3_dath_m30_box_random2
+2026-12-01 15:24:12 END   bold_nobp_sm6_s3_dath_m30_box_random2 rc=0
+2026-12-01 15:24:12 START bold_nobp_sm6_s3_dath_m30_box_independent
+2026-12-01 15:26:03 END   bold_nobp_sm6_s3_dath_m30_box_independent rc=0
+2026-12-01 15:26:03 START build_nobp_sm6_s3_spmy_p15_box
+2026-12-01 16:49:31 END   build_nobp_sm6_s3_spmy_p15_box rc=0
+2026-12-01 16:49:32 START bold_nobp_sm6_s3_spmy_p15_box_fitted
+2026-12-01 17:10:24 END   bold_nobp_sm6_s3_spmy_p15_box_fitted rc=0
+2026-12-01 17:10:24 START bold_nobp_sm6_s3_spmy_p15_box_timing0
+2026-12-01 17:10:33 END   bold_nobp_sm6_s3_spmy_p15_box_timing0 rc=0
+2026-12-01 17:10:33 START bold_nobp_sm6_s3_spmy_p15_box_random0
+2026-12-01 17:10:41 END   bold_nobp_sm6_s3_spmy_p15_box_random0 rc=0
+2026-12-01 17:10:41 START bold_nobp_sm6_s3_spmy_p15_box_timing1
+2026-12-01 17:10:49 END   bold_nobp_sm6_s3_spmy_p15_box_timing1 rc=0
+2026-12-01 17:10:49 START bold_nobp_sm6_s3_spmy_p15_box_random1
+2026-12-01 17:10:58 END   bold_nobp_sm6_s3_spmy_p15_box_random1 rc=0
+2026-12-01 17:10:58 START bold_nobp_sm6_s3_spmy_p15_box_timing2
+2026-12-01 17:11:06 END   bold_nobp_sm6_s3_spmy_p15_box_timing2 rc=0
+2026-12-01 17:11:06 START bold_nobp_sm6_s3_spmy_p15_box_random2
+2026-12-01 17:11:14 END   bold_nobp_sm6_s3_spmy_p15_box_random2 rc=0
+2026-12-01 17:11:14 START bold_nobp_sm6_s3_spmy_p15_box_independent
+2026-12-01 17:11:22 END   bold_nobp_sm6_s3_spmy_p15_box_independent rc=0
+2026-12-01 17:11:22 START build_nobp_sm6_s3_spmy_m15_box
+2026-12-01 17:43:34 END   build_nobp_sm6_s3_spmy_m15_box rc=0
+2026-12-01 17:43:34 START bold_nobp_sm6_s3_spmy_m15_box_fitted
+2026-12-01 18:03:26 END   bold_nobp_sm6_s3_spmy_m15_box_fitted rc=0
+2026-12-01 18:03:26 START bold_nobp_sm6_s3_spmy_m15_box_timing0
+2026-12-01 18:03:34 END   bold_nobp_sm6_s3_spmy_m15_box_timing0 rc=0
+2026-12-01 18:03:34 START bold_nobp_sm6_s3_spmy_m15_box_random0
+2026-12-01 18:03:43 END   bold_nobp_sm6_s3_spmy_m15_box_random0 rc=0
+2026-12-01 18:03:43 START bold_nobp_sm6_s3_spmy_m15_box_timing1
+2026-12-01 18:03:51 END   bold_nobp_sm6_s3_spmy_m15_box_timing1 rc=0
+2026-12-01 18:03:51 START bold_nobp_sm6_s3_spmy_m15_box_random1
+2026-12-01 18:03:59 END   bold_nobp_sm6_s3_spmy_m15_box_random1 rc=0
+2026-12-01 18:03:59 START bold_nobp_sm6_s3_spmy_m15_box_timing2
+2026-12-01 18:04:08 END   bold_nobp_sm6_s3_spmy_m15_box_timing2 rc=0
+2026-12-01 18:04:08 START bold_nobp_sm6_s3_spmy_m15_box_random2
+2026-12-01 18:04:16 END   bold_nobp_sm6_s3_spmy_m15_box_random2 rc=0
+2026-12-01 18:04:16 START bold_nobp_sm6_s3_spmy_m15_box_independent
+2026-12-01 18:04:24 END   bold_nobp_sm6_s3_spmy_m15_box_independent rc=0
+2026-12-01 18:04:24 START build_nobp_sm6_s3_dath_p15_box
+2026-12-01 18:33:10 END   build_nobp_sm6_s3_dath_p15_box rc=0
+2026-12-01 18:33:11 START bold_nobp_sm6_s3_dath_p15_box_fitted
+2026-12-01 18:52:49 END   bold_nobp_sm6_s3_dath_p15_box_fitted rc=0
+2026-12-01 18:52:49 START bold_nobp_sm6_s3_dath_p15_box_timing0
+2026-12-01 18:54:35 END   bold_nobp_sm6_s3_dath_p15_box_timing0 rc=0
+2026-12-01 18:54:35 START bold_nobp_sm6_s3_dath_p15_box_random0
+2026-12-01 18:57:21 END   bold_nobp_sm6_s3_dath_p15_box_random0 rc=0
+2026-12-01 18:57:21 START bold_nobp_sm6_s3_dath_p15_box_timing1
+2026-12-01 18:59:05 END   bold_nobp_sm6_s3_dath_p15_box_timing1 rc=0
+2026-12-01 18:59:05 START bold_nobp_sm6_s3_dath_p15_box_random1
+2026-12-01 19:01:54 END   bold_nobp_sm6_s3_dath_p15_box_random1 rc=0
+2026-12-01 19:01:54 START bold_nobp_sm6_s3_dath_p15_box_timing2
+2026-12-01 19:03:39 END   bold_nobp_sm6_s3_dath_p15_box_timing2 rc=0
+2026-12-01 19:03:39 START bold_nobp_sm6_s3_dath_p15_box_random2
+2026-12-01 19:06:20 END   bold_nobp_sm6_s3_dath_p15_box_random2 rc=0
+2026-12-01 19:06:20 START bold_nobp_sm6_s3_dath_p15_box_independent
+2026-12-01 19:08:06 END   bold_nobp_sm6_s3_dath_p15_box_independent rc=0
+2026-12-01 19:08:06 START build_nobp_sm6_s3_dath_m15_box
+2026-12-01 20:00:22 END   build_nobp_sm6_s3_dath_m15_box rc=0
+2026-12-01 20:00:22 START bold_nobp_sm6_s3_dath_m15_box_fitted
+2026-12-01 20:18:16 END   bold_nobp_sm6_s3_dath_m15_box_fitted rc=0
+2026-12-01 20:18:16 START bold_nobp_sm6_s3_dath_m15_box_timing0
+2026-12-01 20:18:24 END   bold_nobp_sm6_s3_dath_m15_box_timing0 rc=0
+2026-12-01 20:18:24 START bold_nobp_sm6_s3_dath_m15_box_random0
+2026-12-01 20:18:33 END   bold_nobp_sm6_s3_dath_m15_box_random0 rc=0
+2026-12-01 20:18:33 START bold_nobp_sm6_s3_dath_m15_box_timing1
+2026-12-01 20:18:41 END   bold_nobp_sm6_s3_dath_m15_box_timing1 rc=0
+2026-12-01 20:18:41 START bold_nobp_sm6_s3_dath_m15_box_random1
+2026-12-01 20:18:49 END   bold_nobp_sm6_s3_dath_m15_box_random1 rc=0
+2026-12-01 20:18:49 START bold_nobp_sm6_s3_dath_m15_box_timing2
+2026-12-01 20:18:57 END   bold_nobp_sm6_s3_dath_m15_box_timing2 rc=0
+2026-12-01 20:18:57 START bold_nobp_sm6_s3_dath_m15_box_random2
+2026-12-01 20:19:05 END   bold_nobp_sm6_s3_dath_m15_box_random2 rc=0
+2026-12-01 20:19:05 START bold_nobp_sm6_s3_dath_m15_box_independent
+2026-12-01 20:19:13 END   bold_nobp_sm6_s3_dath_m15_box_independent rc=0
+2026-12-01 20:19:13 START media_a6_speed
+2026-12-01 20:19:15 END   media_a6_speed rc=0
+2026-12-01 20:19:15 START media_a6_damping
+2026-12-01 20:19:16 END   media_a6_damping rc=0
+2026-12-01 20:19:16 ALL DONE
