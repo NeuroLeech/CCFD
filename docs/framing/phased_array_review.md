@@ -13,13 +13,15 @@ its own delay. Whether they add up or cancel at the patch, and which way the ene
 through it, depends on the inputs' relative timing. That is how a phased array steers a beam,
 by delaying its elements. The question is whether the fitted input uses its timing like that.
 
-There are two kinds of result, and they need keeping apart:
-- **What the medium allows.** These depend only on the medium, the sheet and where the
-  inputs are, and use no fitting.
-- **What the fitted input does.** These depend on the fitted timing, and are tested against
-  controls that keep everything except the timing.
+The results serve two different purposes:
+- **Demonstrations of what structured input can do.** Simple, clear examples of steering,
+  near and at a distance, in different directions, set by local input timing and magnitude.
+  These explain the idea. They depend only on the medium, the sheet and where the inputs
+  are, and use no fitting.
+- **What a specific fit actually does.** These depend on the fitted timing, and are tested
+  against controls that keep everything except the timing.
 
-## 1. What the medium allows: steering modes (no fit involved)
+## 1. Demonstrations: what input timing can do (no fit involved)
 
 For one patch, at one frequency, the energy flow through the patch is a fixed quadratic form
 in the inputs' amplitudes and phases. Its extreme eigenvectors are the input timing patterns
@@ -42,7 +44,7 @@ In the 3x medium:
 
 ![Sweeps](../figures/interplay_sweeps_nobp_sm6_s3_box.png)
 
-## 2. What the fitted input does
+## 2. What a specific fit does
 
 - **Interference carries the flow.** Frame by frame, about four fifths of the energy flow
   through a patch comes from pairs of inputs interfering, not from any input on its own. On
@@ -93,21 +95,56 @@ In the 3x medium:
   of these readings capture.
 - **One geometry.** The sheet has not been varied.
 
-## 5. Careful checks that need no fitting
+## 5. Next
 
-1. **Capability versus use.** Re-run the steering analysis on the 3x solve. Then report, per
-   patch, how much the fitted input loads on its steering patterns compared with the random
-   and timing-only controls. This is the direct test of whether the fit steers like a phased
-   array or only sums like one.
-2. **A pure phased-array drive on the real sheet.** Fire a line of inputs with a fixed delay
-   between neighbours, so the timing sweeps across them at a chosen speed. Then measure where
-   the energy goes, and compare with the phased-array rule (the beam angle is set by the wave
-   speed over the sweep speed). This needs no fit, and doubles as the opening toy. Make
-   unfiltered videos.
-3. **Threshold sensitivity.** Recompute the categories and the switch over a range of
-   thresholds from the saved splits. This needs no new simulation.
-4. **What survives across solutions.** List each statement in sections 2–3 as surviving the
-   A5 solvers and the A6 gradings, or not. Only the survivors go forward.
-5. **Videos of the steering patterns.** Drive the medium with the S1 up-strip,
-   down-strip, radiating and converging patterns, unfiltered, as a sanity check that the
-   arrows mean what they say.
+**Demonstrations** (built 1 Dec with `viz/demo_steering.py`). Each is the uniform 3x
+medium at 0.25 Hz (a 4 s cycle) driven by a few of the 100 input pieces, with strengths and
+timings set by hand. Nothing is fitted. The fields are exact sums of each piece's own wave.
+The one-cycle videos of the field itself, with no filtering, are in `results/videos/demo_*.mp4`.
+
+1. **Two inputs: timing decides where their waves add and where they cancel.** A hand
+   input (S1) and a sound input (A1), 64 mm apart, at the same strength. At a patch between
+   them where the two waves are equally big, 29% of the two waves adds up when they are
+   driven in step. That rises to 98% when the sound input is driven 1.6 s later, and falls
+   to 18% at 3.6 s later.
+
+   ![Two inputs](figures/demos/demo_two_0.251Hz.png)
+
+2. **Near: the timing, or the strength, of a few local inputs steers the energy through a
+   patch.** Ten input pieces, all within 26 mm of an S1 patch.
+   - **Timing only**, all at the same strength: the energy goes up the strip (+133), down it
+     (−129), or radiates outward (+119), depending only on when each piece is driven.
+   - **Strength only**, all driven at the same moment: louder at the bottom sends the
+     energy up the strip (+95); louder at the top sends it down (−93). Energy flows away from
+     the louder side.
+
+   ![Near](figures/demos/demo_near_0.251Hz.png)
+
+3. **At a distance: timing alone makes the inputs' waves arrive together on a chosen patch
+   far from any input.** The 44 input pieces on the lateral surface, all at the same
+   strength. Each piece is delayed by its own travel time to a target at least 40 mm from
+   any input, so that every wave arrives in step there.
+   - Aimed at target 1 (frontal), 97% of the waves adds up at target 1, against a median
+     of 38% elsewhere.
+   - Re-aimed at target 2 (parietal), 98% adds up at target 2.
+   - With random timing, 8–14% adds up at either target.
+
+   ![Far](figures/demos/demo_far_0.251Hz.png)
+
+4. **The same timing, slow and fast.** Every input in step at the same strength. At
+   0.02 Hz the waves add up almost everywhere (median 97%). At 0.25 Hz most of them cancel
+   (median 23%). So whether timing can aim waves at all depends on frequency: at slow
+   frequencies the whole sheet moves together, and aiming at a far target only stands out
+   from its surroundings at about 0.2 Hz and above (3.2x the rest of the cortex at 0.25 Hz,
+   4.9x at 0.49 Hz).
+
+   ![Slow and fast](figures/demos/demo_slowfast.png)
+
+**Checks on what the fit does** (no fitting):
+1. **Capability versus use.** Re-run the steering analysis on the 3x solve and report, per
+   patch, how much the fitted input loads on its steering patterns, against the random and
+   timing-only controls.
+2. **Threshold sensitivity.** Recompute the categories and the switch over a range of
+   thresholds from the saved splits.
+3. **What survives across solutions.** List each statement in section 2–3 as surviving the A5
+   solvers and the A6 gradings, or not.
