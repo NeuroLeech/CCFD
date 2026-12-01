@@ -416,6 +416,9 @@ def main():
                          "tolerance rather than a step count and the rank is declared")
     ap.add_argument("--rank", type=int, default=8,
                     help="rank of L for --solver factor")
+    ap.add_argument("--factor-seed", type=int, default=0, dest="factor_seed",
+                    help="seed of the random starting L for --solver factor. Every solve "
+                         "before this option started from seed 0")
     ap.add_argument("--maxfun", type=int, default=20000,
                     help="evaluation budget for --solver factor")
     ap.add_argument("--prank-mu", type=float, default=0.0, dest="prank_mu",
@@ -974,7 +977,7 @@ def main():
             print(f"  fitting FC within {len(bands)} bands: {a.fit_bands} Hz, equal weights",
                   flush=True)
         S, C, s_fac = xspec.solve_factor(H, w, Tgt, rank=a.rank, maxfun=a.maxfun,
-                                         trace=tr, log_every=max(1, a.maxfun // 10),
+                                         seed=a.factor_seed, trace=tr, log_every=max(1, a.maxfun // 10),
                                          reg=(xspec.prank_ratio(w) if a.prank_mu else None),
                                          mu=a.prank_mu, return_factor=True, bands=bands)
     else:
