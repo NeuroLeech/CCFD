@@ -1,0 +1,13 @@
+  low-pass FWHM 8.00 frames (= 2 TR = 1.290 s), cutting at the fMRI Nyquist 0.775 Hz
+  linear        draw 0: start +0.2987, fit +0.4552; change: fluid 17.7%, observable 65.5%; below 0.1 Hz: change 85%, start observable 4%
+  linear        draw 1: start +0.3293, fit +0.4692; change: fluid 19.8%, observable 72.7%; below 0.1 Hz: change 89%, start observable 4%
+  linear        draw 2: start +0.2711, fit +0.3991; change: fluid 16.0%, observable 53.1%; below 0.1 Hz: change 82%, start observable 6%
+  linear        draw 3: start +0.3049, fit +0.4395; change: fluid 19.2%, observable 64.6%; below 0.1 Hz: change 85%, start observable 5%
+linear        mean of 4: start +0.3010 +- 0.0207, fit +0.4407 +- 0.0262 (gain +0.1397); change: fluid 18.2%, observable 64.0%; below 0.1 Hz: change 85%, start observable 5%
+  low-pass FWHM 8.00 frames (= 2 TR = 1.290 s), cutting at the fMRI Nyquist 0.775 Hz
+  nonlinear 25x draw 0: start +0.3189, fit +0.4550; change: fluid 18.7%, observable 45.6%; below 0.1 Hz: change 85%, start observable 19%
+  nonlinear 25x draw 1: start +0.3343, fit +0.4657; change: fluid 21.2%, observable 53.2%; below 0.1 Hz: change 89%, start observable 12%
+  nonlinear 25x draw 2: start +0.2933, fit +0.4029; change: fluid 16.8%, observable 38.0%; below 0.1 Hz: change 82%, start observable 17%
+  nonlinear 25x draw 3: start +0.3245, fit +0.4380; change: fluid 20.2%, observable 48.3%; below 0.1 Hz: change 85%, start observable 16%
+nonlinear 25x mean of 4: start +0.3177 +- 0.0151, fit +0.4404 +- 0.0238 (gain +0.1227); change: fluid 19.2%, observable 46.3%; below 0.1 Hz: change 85%, start observable 16%
+LINEAR REPLAY DONE

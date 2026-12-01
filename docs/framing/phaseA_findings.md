@@ -951,3 +951,73 @@ the fit's four 150 s evaluation draws ([linear_replay.py](logs/nonlinear/linear_
 Drives are saved at steps 25, 50, 100 and 150. The best drive (step 150) is
 `results/torchfit_nl25_rot10_scr025.npz`.
 
+### The same scrambled start, trained on 60 s draws: reaches the slowest input, scores the same, runs dry
+
+**Setup.** As above, except:
+- each step draws a fresh 60 s recording, not 30 s, so the fit can reach frequencies down
+  to about 0.01 Hz;
+- steps took about 100 s.
+
+Log: [fit log](logs/nonlinear/fit_nl25_rot10_scr025_60s.txt). The log's "convex S realised
+... same length" line reads 0.688. Its "interpolation gap" is measured against the scrambled
+start, so it includes the delays' cost and is not an interpolation gap.
+
+| step | 0 | 25 | 50 | 75 | 100 | 125 | 146–200 |
+|---|---|---|---|---|---|---|---|
+| held out, 4 x 150 s | 0.318 | 0.374 | 0.413 | 0.423 | 0.429 | **0.440** | every step ran dry |
+
+- **It learns, then reaches the same level as the 30 s fit.** It ended at 0.440 ± 0.024,
+  against 0.435 for the 30 s fit on the same draws. Again that is about a third of the 0.33
+  the delays cost.
+- **The per-step objective (one 60 s draw) barely rose:** 0.388 over steps 1–20, 0.409 over
+  steps 126–145. So it was a poor guide to progress here; the held-out score rose 0.12.
+- **From step 146 every draw ran the sheet dry**, 55 steps in a row.
+  - A skipped step leaves the drive unchanged, so each new draw met the same drive.
+  - In fresh-draw mode torch_fit only skips; stepping back to an earlier drive happens only
+    with fixed draws.
+  - No step before 146 failed, and the 30 s fit never failed.
+  - A likely cause, not tested: the fit kept adding slow input (below 0.1 Hz power +8.2%,
+    against +6.6% for the 30 s fit), and slow input makes larger, longer-lasting
+    displacement of the sheet.
+
+**How it changed the drive** ([scramble_undo_60s.py](logs/nonlinear/scramble_undo_60s.py),
+[output](logs/nonlinear/scramble_undo_60s.txt)), best drive (step 125):
+- **It again keeps every delay:** slope 1.001, residual sd 1 ms. Its S correlates 0.7237
+  with the unscrambled solve's (0.7217 at the start; 0.7236 for the 30 s fit).
+- **It moved 8.4%**, almost all in how inputs vary together (rescaling each input's own row
+  accounts for 5%). The 30 s fit also moved 8.4%.
+- **By frequency, the longer draws move the change down:**
+
+| band | change of the drive there, 60 s fit | share of all change, 60 s fit | change, 30 s fit | share, 30 s fit | share of starting power |
+|---|---|---|---|---|---|
+| below 0.02 Hz | 27% | **43%** | 0% | 0% | 4% |
+| 0.02–0.05 Hz | 40% | 24% | 51% | 38% | 1% |
+| 0.05–0.1 Hz | 22% | 7% | 37% | 21% | 1% |
+| 0.1–0.2 Hz | 7% | 3% | 9% | 4% | 4% |
+| 0.2–0.4 Hz | 5% | 18% | 7% | 29% | 48% |
+| 0.4–0.8 Hz | 3% | 5% | 4% | 9% | 42% |
+
+  The part of the drive the 30 s fit could not reach took the largest share of this fit's
+  change. The score did not improve.
+
+**The same two drives in the linear medium** ([linear_replay.py](logs/nonlinear/linear_replay.py),
+run as `linear_replay.py nl25_rot10_scr025_60s`; [output](logs/nonlinear/linear_replay_60s.txt)):
+
+| medium | start | fitted (step 125) | gain | change, fluid | change, observable | change's power below 0.1 Hz | start observable's power below 0.1 Hz |
+|---|---|---|---|---|---|---|---|
+| linear | 0.301 ± 0.021 | 0.441 ± 0.026 | +0.140 | 18% | 64% | 85% | 5% |
+| nonlinear 25x | 0.318 ± 0.015 | 0.440 ± 0.024 | +0.123 | 19% | 46% | 85% | 16% |
+
+- **Not specific to the nonlinear medium, as with the 30 s fit.** It gains more in the linear
+  medium (+0.140) than in the medium it was fitted in (+0.123). In the linear medium it
+  scores 0.012 above the 30 s fit (0.429).
+- **The nonlinear medium again shrinks the scored change** (46% against 64%), as it did for
+  the 30 s fit (58% against 80%).
+
+So a different training length gave a visibly different solution: half the change moved
+below 0.02 Hz. It scores the same, it keeps the delays, and it is again a drive for the
+geometry rather than for the nonlinearity.
+
+Drives are saved at steps 25, 50 and 100 (`results/torchfit_nl25_rot10_scr025_60s_it*.npz`).
+The best drive (step 125) is `results/torchfit_nl25_rot10_scr025_60s.npz`. No videos yet.
+

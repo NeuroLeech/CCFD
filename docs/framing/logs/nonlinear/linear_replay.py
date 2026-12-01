@@ -1,4 +1,4 @@
-"""The scrambled-start fit's starting drive and its best drive (step 150), replayed in the
+"""The scrambled-start fit's starting drive and its best drive, replayed in the
 LINEAR medium (same rotation and edges, no nonlinear terms) and in the nonlinear medium it
 was fitted in (25x, flux + advection), on the fit's four 150 s evaluation draws.
 
@@ -18,7 +18,7 @@ import torch_fit, xspec, fc_score, torch_swe
 from mesh_cache import load_cortex
 from paths import RESULTS
 
-REF, TAG = "nobp_sm6_s3_rot10_box", "nl25_rot10_scr025"
+REF, TAG = "nobp_sm6_s3_rot10_box", (sys.argv[1] if len(sys.argv) > 1 else "nl25_rot10_scr025")
 c = load_cortex("fsaverage5", verbose=False)
 ref = torch_fit.load_reference(REF)
 t = fc_score.FCTarget(c, fc_path=ref["fc_path"], centre="double", verbose=False)

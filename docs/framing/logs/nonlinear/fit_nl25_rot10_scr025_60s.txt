@@ -1,0 +1,218 @@
+  target group-RBCNKI100nobp_hemi-L_space-fsaverage5_mask-glasser_spearmanfc.npy; observable: no passband, frames mean, surface smoothing 6 mm
+  low-pass FWHM 8.00 frames (= 2 TR = 1.290 s), cutting at the fMRI Nyquist 0.775 Hz
+  ref nobp_sm6_s3_rot10_box: 100 pieces, 135 solved frequencies, 2000 vertices
+  realise 372 frames (60s) = 4464 steps, chunk 60, amp 0.005, nl_flux 1, nl_adv 1, Ld 40.8, maps x1, speed x1 (save 12), device cpu
+  H 1.0000-1.0000, dt 0.3445, inertial period 10s (0.17 of the realisation)
+  scrambled: each input delayed by N(0, 0.25 s) (seed 0; realised sd 0.241 s)
+  init warm: |G|_F 1, RMS entry 0.000861 -> Adam lr 0.000103
+  low-pass FWHM 8.00 frames (= 2 TR = 1.290 s), cutting at the fMRI Nyquist 0.775 Hz
+  evaluating on 150 s draws, training on 60 s
+  iteration 0 realised: sim +0.3177 +- 0.0151
+  convex S realised the repo's way, same length: sim +0.6878 +- 0.0028   (interpolation gap -0.3701)
+     1  surrogate +0.3565  [99.4s]
+     2  surrogate +0.3822  [96.6s]
+     3  surrogate +0.3867  [104.5s]
+     4  surrogate +0.3611  [108.3s]
+     5  surrogate +0.4145  [95.6s]
+     6  surrogate +0.3774  [111.9s]
+     7  surrogate +0.4001  [100.1s]
+     8  surrogate +0.3893  [106.9s]
+     9  surrogate +0.3458  [116.9s]
+    10  surrogate +0.3782  [110.5s]
+    11  surrogate +0.4133  [103.4s]
+    12  surrogate +0.4023  [107.1s]
+    13  surrogate +0.4450  [114.6s]
+    14  surrogate +0.4240  [115.4s]
+    15  surrogate +0.3946  [98.7s]
+    16  surrogate +0.4480  [98.8s]
+    17  surrogate +0.4182  [94.7s]
+    18  surrogate +0.3399  [105.0s]
+    19  surrogate +0.3265  [97.1s]
+    20  surrogate +0.3536  [96.2s]
+    21  surrogate +0.4437  [99.1s]
+    22  surrogate +0.4309  [102.3s]
+    23  surrogate +0.4009  [100.1s]
+    24  surrogate +0.4408  [96.4s]
+        dumped G at iteration 25
+    25  surrogate +0.3710  [99.8s]   realised sim +0.3741 +- 0.0148  *
+    26  surrogate +0.4016  [109.3s]
+    27  surrogate +0.4131  [99.2s]
+    28  surrogate +0.3128  [106.5s]
+    29  surrogate +0.3907  [112.9s]
+    30  surrogate +0.4511  [102.1s]
+    31  surrogate +0.3840  [103.0s]
+    32  surrogate +0.4378  [103.8s]
+    33  surrogate +0.3651  [99.6s]
+    34  surrogate +0.3947  [99.0s]
+    35  surrogate +0.4326  [106.1s]
+    36  surrogate +0.4259  [109.2s]
+    37  surrogate +0.3870  [115.7s]
+    38  surrogate +0.3184  [112.7s]
+    39  surrogate +0.3272  [112.2s]
+    40  surrogate +0.4335  [126.6s]
+    41  surrogate +0.4042  [129.7s]
+    42  surrogate +0.3219  [118.3s]
+    43  surrogate +0.3449  [114.3s]
+    44  surrogate +0.3497  [118.4s]
+    45  surrogate +0.3858  [125.2s]
+    46  surrogate +0.4415  [127.9s]
+    47  surrogate +0.3791  [118.8s]
+    48  surrogate +0.3759  [114.4s]
+    49  surrogate +0.3705  [114.6s]
+        dumped G at iteration 50
+    50  surrogate +0.3966  [103.2s]   realised sim +0.4130 +- 0.0249  *
+    51  surrogate +0.3682  [110.2s]
+    52  surrogate +0.3857  [101.5s]
+    53  surrogate +0.3633  [92.5s]
+    54  surrogate +0.3659  [95.3s]
+    55  surrogate +0.4400  [94.3s]
+    56  surrogate +0.4598  [102.6s]
+    57  surrogate +0.3456  [100.3s]
+    58  surrogate +0.4279  [100.9s]
+    59  surrogate +0.4285  [98.2s]
+    60  surrogate +0.3777  [101.6s]
+    61  surrogate +0.3315  [111.1s]
+    62  surrogate +0.3744  [103.4s]
+    63  surrogate +0.3333  [108.0s]
+    64  surrogate +0.3743  [110.0s]
+    65  surrogate +0.3980  [101.1s]
+    66  surrogate +0.4250  [97.1s]
+    67  surrogate +0.4590  [102.4s]
+    68  surrogate +0.4907  [99.3s]
+    69  surrogate +0.4109  [101.9s]
+    70  surrogate +0.4418  [97.8s]
+    71  surrogate +0.3751  [100.5s]
+    72  surrogate +0.4083  [102.4s]
+    73  surrogate +0.4809  [101.4s]
+    74  surrogate +0.3683  [99.9s]
+    75  surrogate +0.3671  [103.7s]   realised sim +0.4234 +- 0.0282  *
+    76  surrogate +0.3948  [98.8s]
+    77  surrogate +0.4173  [94.2s]
+    78  surrogate +0.4015  [94.6s]
+    79  surrogate +0.3759  [95.2s]
+    80  surrogate +0.3580  [95.5s]
+    81  surrogate +0.3950  [99.1s]
+    82  surrogate +0.3220  [96.2s]
+    83  surrogate +0.3623  [94.3s]
+    84  surrogate +0.4276  [100.5s]
+    85  surrogate +0.5066  [99.3s]
+    86  surrogate +0.4137  [96.7s]
+    87  surrogate +0.3961  [95.0s]
+    88  surrogate +0.3870  [94.8s]
+    89  surrogate +0.3702  [96.8s]
+    90  surrogate +0.3220  [95.5s]
+    91  surrogate +0.3995  [90.0s]
+    92  surrogate +0.2984  [92.0s]
+    93  surrogate +0.4193  [93.3s]
+    94  surrogate +0.3865  [92.8s]
+    95  surrogate +0.4015  [91.5s]
+    96  surrogate +0.4029  [92.3s]
+    97  surrogate +0.4096  [90.8s]
+    98  surrogate +0.3813  [93.0s]
+    99  surrogate +0.3756  [92.8s]
+        dumped G at iteration 100
+   100  surrogate +0.3894  [95.1s]   realised sim +0.4293 +- 0.0215  *
+   101  surrogate +0.4334  [128.3s]
+   102  surrogate +0.3926  [93.3s]
+   103  surrogate +0.3703  [93.3s]
+   104  surrogate +0.4049  [94.5s]
+   105  surrogate +0.4265  [91.9s]
+   106  surrogate +0.4943  [97.8s]
+   107  surrogate +0.3846  [96.5s]
+   108  surrogate +0.3559  [92.9s]
+   109  surrogate +0.4403  [93.6s]
+   110  surrogate +0.4106  [97.6s]
+   111  surrogate +0.4317  [98.5s]
+   112  surrogate +0.4023  [95.5s]
+   113  surrogate +0.5036  [93.6s]
+   114  surrogate +0.4206  [94.0s]
+   115  surrogate +0.3178  [97.3s]
+   116  surrogate +0.3682  [91.7s]
+   117  surrogate +0.3070  [89.5s]
+   118  surrogate +0.3828  [90.8s]
+   119  surrogate +0.3903  [91.9s]
+   120  surrogate +0.3483  [94.9s]
+   121  surrogate +0.4202  [94.7s]
+   122  surrogate +0.4320  [93.6s]
+   123  surrogate +0.3514  [95.1s]
+   124  surrogate +0.4481  [95.5s]
+   125  surrogate +0.4589  [95.1s]   realised sim +0.4404 +- 0.0238  *
+   126  surrogate +0.4170  [90.8s]
+   127  surrogate +0.4220  [93.3s]
+   128  surrogate +0.3791  [93.4s]
+   129  surrogate +0.4528  [94.9s]
+   130  surrogate +0.4270  [94.0s]
+   131  surrogate +0.3049  [92.4s]
+   132  surrogate +0.4253  [92.7s]
+   133  surrogate +0.4153  [94.4s]
+   134  surrogate +0.4712  [91.2s]
+   135  surrogate +0.4631  [93.2s]
+   136  surrogate +0.3260  [90.0s]
+   137  surrogate +0.3886  [95.7s]
+   138  surrogate +0.3692  [101.7s]
+   139  surrogate +0.3968  [102.3s]
+   140  surrogate +0.3690  [99.8s]
+   141  surrogate +0.4115  [99.3s]
+   142  surrogate +0.4229  [104.7s]
+   143  surrogate +0.4076  [102.7s]
+   144  surrogate +0.4966  [99.2s]
+   145  surrogate +0.4136  [96.2s]
+   146  NON-FINITE, update skipped (1 so far)
+   147  NON-FINITE, update skipped (2 so far)
+   148  NON-FINITE, update skipped (3 so far)
+   149  NON-FINITE, update skipped (4 so far)
+   150  NON-FINITE, update skipped (5 so far)
+   151  NON-FINITE, update skipped (6 so far)
+   152  NON-FINITE, update skipped (7 so far)
+   153  NON-FINITE, update skipped (8 so far)
+   154  NON-FINITE, update skipped (9 so far)
+   155  NON-FINITE, update skipped (10 so far)
+   156  NON-FINITE, update skipped (11 so far)
+   157  NON-FINITE, update skipped (12 so far)
+   158  NON-FINITE, update skipped (13 so far)
+   159  NON-FINITE, update skipped (14 so far)
+   160  NON-FINITE, update skipped (15 so far)
+   161  NON-FINITE, update skipped (16 so far)
+   162  NON-FINITE, update skipped (17 so far)
+   163  NON-FINITE, update skipped (18 so far)
+   164  NON-FINITE, update skipped (19 so far)
+   165  NON-FINITE, update skipped (20 so far)
+   166  NON-FINITE, update skipped (21 so far)
+   167  NON-FINITE, update skipped (22 so far)
+   168  NON-FINITE, update skipped (23 so far)
+   169  NON-FINITE, update skipped (24 so far)
+   170  NON-FINITE, update skipped (25 so far)
+   171  NON-FINITE, update skipped (26 so far)
+   172  NON-FINITE, update skipped (27 so far)
+   173  NON-FINITE, update skipped (28 so far)
+   174  NON-FINITE, update skipped (29 so far)
+   175  NON-FINITE, update skipped (30 so far)
+   176  NON-FINITE, update skipped (31 so far)
+   177  NON-FINITE, update skipped (32 so far)
+   178  NON-FINITE, update skipped (33 so far)
+   179  NON-FINITE, update skipped (34 so far)
+   180  NON-FINITE, update skipped (35 so far)
+   181  NON-FINITE, update skipped (36 so far)
+   182  NON-FINITE, update skipped (37 so far)
+   183  NON-FINITE, update skipped (38 so far)
+   184  NON-FINITE, update skipped (39 so far)
+   185  NON-FINITE, update skipped (40 so far)
+   186  NON-FINITE, update skipped (41 so far)
+   187  NON-FINITE, update skipped (42 so far)
+   188  NON-FINITE, update skipped (43 so far)
+   189  NON-FINITE, update skipped (44 so far)
+   190  NON-FINITE, update skipped (45 so far)
+   191  NON-FINITE, update skipped (46 so far)
+   192  NON-FINITE, update skipped (47 so far)
+   193  NON-FINITE, update skipped (48 so far)
+   194  NON-FINITE, update skipped (49 so far)
+   195  NON-FINITE, update skipped (50 so far)
+   196  NON-FINITE, update skipped (51 so far)
+   197  NON-FINITE, update skipped (52 so far)
+   198  NON-FINITE, update skipped (53 so far)
+   199  NON-FINITE, update skipped (54 so far)
+   200  NON-FINITE, update skipped (55 so far)
+
+  best realised sim +0.4404 at iteration 125
+  solved S vs convex S: corr +0.7237
+  wrote results/torchfit_nl25_rot10_scr025_60s.npz

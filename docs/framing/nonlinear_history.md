@@ -186,6 +186,14 @@ bandpassed target and a 577 s training recording, unless stated otherwise. Score
   - The fitted drive gains as much in the linear medium (+0.128) as in the nonlinear one
     (+0.118). So it is a better drive for this geometry generally, not one that uses the
     nonlinearity.
+- **The same start, trained on 60 s draws.**
+  - It reached the slowest input: 43% of its change is below 0.02 Hz, against none for the
+    30 s fit.
+  - It scored the same: +0.440 at step 125, against +0.435.
+  - It kept every delay.
+  - It again gains more in the linear medium (+0.140) than in the nonlinear one (+0.123).
+  - From step 146 every training draw ran the sheet dry, and the run ended at step 200
+    without another update.
 
 ### Against September
 
@@ -198,8 +206,8 @@ the linear drive 0.035–0.052.
 **Why the September cold fits trained and these stall.** Several things differ, and none
 has been tested on its own:
 - **Training recording.** September descended on 577 s recordings, back-propagated
-  through the whole run. Here the gradient over 150 s is unusable, so training uses 30 s,
-  where FC is a much noisier estimate. In September even the convex solve scored 0.54 at
+  through the whole run. Here the gradient over 150 s is unusable, so training uses 30 s
+  or 60 s, where FC is a much noisier estimate. In September even the convex solve scored 0.54 at
   300 s against 0.69 at 2308 s.
 - **Regime.** The September cold fits ran either without rotation or with a 76 s inertial
   period against a 25 s decay, and `coldrot52` had no flux term, so no bed to strike. Here

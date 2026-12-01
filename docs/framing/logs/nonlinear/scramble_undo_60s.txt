@@ -1,0 +1,21 @@
+applied delays: sd 0.241 s, range -0.58 to +0.50 s
+           delay kept  r(d,tau)  resid sd  coherence   moved
+start           1.000     1.000    0.000s      1.000   0.0%
+step 25         1.001     1.000    0.001s      0.999   3.7%
+step 50         1.001     1.000    0.001s      0.999   5.2%
+step 100        1.001     1.000    0.001s      0.998   6.8%
+best (step 125)      1.001     1.000    0.001s      0.997   8.4%
+last checkpoint, inputs delayed by more than 0.05 s (87): share of delay undone, median +0.00, quartiles -0.00 to +0.00
+what changed, as a share of |G_t - G_0|^2:
+  step 25   scale per input & frequency  3.0%, mixing 97.0%; power ratio below 0.1 Hz 1.016, 0.1-0.3 1.002, above 0.3 1.000; median |phase of scale| 0.0 deg
+  step 50   scale per input & frequency  4.0%, mixing 96.0%; power ratio below 0.1 Hz 1.032, 0.1-0.3 1.003, above 0.3 1.000; median |phase of scale| 0.0 deg
+  step 100  scale per input & frequency  5.8%, mixing 94.2%; power ratio below 0.1 Hz 1.055, 0.1-0.3 1.005, above 0.3 1.001; median |phase of scale| 0.1 deg
+  best (step 125) scale per input & frequency  5.2%, mixing 94.8%; power ratio below 0.1 Hz 1.082, 0.1-0.3 1.007, above 0.3 1.001; median |phase of scale| 0.1 deg
+  last checkpoint, power per input relative to start: median 1.010, 5-95% 0.998-1.030
+  0.00-0.02 Hz ( 13 bins): change 26.6% of the drive there, 42.6% of all change;  4.2% of the starting power
+  0.02-0.05 Hz ( 18 bins): change 40.2% of the drive there, 23.6% of all change;  1.0% of the starting power
+  0.05-0.10 Hz ( 18 bins): change 22.0% of the drive there,  7.2% of all change;  1.0% of the starting power
+  0.10-0.20 Hz ( 17 bins): change  7.4% of the drive there,  2.7% of all change;  3.5% of the starting power
+  0.20-0.40 Hz ( 17 bins): change  5.2% of the drive there, 18.4% of all change; 47.6% of the starting power
+  0.40-0.80 Hz ( 18 bins): change  3.0% of the drive there,  5.2% of all change; 41.8% of the starting power
+S vs the unscrambled convex S: start +0.7217, step 25 +0.7225, step 50 +0.7230, step 100 +0.7235, best (step 125) +0.7237
