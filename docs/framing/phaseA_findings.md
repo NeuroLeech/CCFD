@@ -496,6 +496,78 @@ Logs: [logs/a4](logs/a4/).
 
 ---
 
+## A5: the switch on different solutions of one medium
+
+**Question.** In the 3x medium the fitted drive reinforces below about half a cycle per
+decay and cancels above it. Is that set by what the FC asks of this medium, or by the path
+the solver happened to take?
+
+**Test.** Three solves of the same medium (uniform 3x, decay 8.33 s), each analysed exactly
+as in A3, with the same six controls:
+- the existing factored solve (rank 20, 150 evaluations, random start seed 0);
+- the same solver from random start seed 1 (`--factor-seed 1`);
+- the projected-gradient solver, the project's older solver, at 400 steps, its usual
+  setting on this basis (`--solver gradient --iters 400`).
+
+![A5](figures/phaseA5_three_solutions.png)
+
+| | factored, seed 0 | factored, seed 1 | projected gradient |
+|---|---|---|---|
+| fit (2,000 solve vertices) | 0.8087 | 0.8084 | 0.7787 |
+| realised, 4 draws | +0.7568 ± 0.0014 | +0.7542 ± 0.0031 | +0.7272 ± 0.0028 |
+| spatial-autocorrelation mismatch (`gap`) | 0.070 | 0.069 | 0.090 |
+| rank | 18.6 | 18.9 | 19.4 |
+| fitted switch | 0.53 | 0.52 | 0.62 |
+| reinforcing below the switch | 27–85% | 26–73% | 35–63% |
+| cancelling above the switch | 69–95% | 73–97% | 25–65% |
+| below the switch, bins beyond every control | 5 of 8 | 4 of 8 | 6 of 8 |
+| above the switch, bins beyond every control | 6 of 6 | 6 of 6 | 3 of 6 |
+
+**How different the solutions are** (all 135 frequencies; [script](logs/a5/a5_compare.py),
+[output](logs/a5/a5_compare.txt)):
+
+| pair | S | input power | coherence magnitude | phase agreement |
+|---|---|---|---|---|
+| seed 0 vs seed 1 | 0.95 | 0.97 | 0.80 | 0.98 |
+| seed 0 vs projected gradient | 0.25 | 0.53 | 0.51 | 0.37 |
+| seed 1 vs projected gradient | 0.26 | 0.54 | 0.50 | 0.38 |
+
+Phase agreement is the mean cosine of the phase difference between two solutions' cross-spectra,
+weighted by magnitude (1 = the same timing, 0 = unrelated).
+
+**What it shows.**
+- **A different random start does not give a different solution.** The factored solver from
+  seed 1 lands on nearly the same drive (S correlation 0.95, timing 0.98), with the same
+  score and the same switch (0.52). So within this solver the switch is not an accident of
+  the start, but this pair is not a test of different solutions.
+- **The projected-gradient solver finds a genuinely different drive.** It correlates 0.25
+  with the factored one and shares little of its timing (0.37). It scores 0.03 lower, so it
+  is not equally good.
+- **Its switch falls between the same two bins.** In all three solutions reinforcing gives
+  way to cancelling between 0.49 and 0.71 cycles per decay. The interpolated values (0.53,
+  0.52, 0.62) differ only because the curves differ in shape.
+- **Its regimes are weaker, mainly above the switch.** There it cancels at 25–65% of patches
+  against 69–97%, and goes beyond every control in only 3 of 6 bins. Below the switch it
+  reinforces about as clearly as the factored solve.
+- **Which patches reinforce or cancel differs.** Patch by patch, the gradient solution
+  matches the factored ones at about chance in most bins (for example 24% against 27% by
+  chance at 0.49 cycles per decay). The two factored solves match well above chance (75%
+  against 32% there). So the switch and the overall shares are shared; the map of which
+  patch does what is not.
+
+**What A5 says, so far.** The location of the switch survives a change of solver that
+changes the drive almost completely, so it belongs to the FC and the medium rather than the
+solver's path. How strongly the fit commits to each regime, and especially to cancelling
+above the switch, does depend on the solver, and goes with the higher score. The test is
+incomplete in one respect: the different solution is 0.03 worse, not equally good. A longer
+projected-gradient solve (1,200 steps) is queued after A6. It checks whether that solver,
+brought level in score, also brings its regimes level.
+
+Logs: [run](logs/a5/run.sh), [seed 1 build](logs/a5/build_s3_seed1.txt),
+[gradient build](logs/a5/build_s3_grad.txt), [media readout](logs/a5/media_a5.txt).
+
+---
+
 ## Rebuilds of the wave-analysis solves
 
 Each rebuild is held to its recorded values within draw scatter. Recorded values are from

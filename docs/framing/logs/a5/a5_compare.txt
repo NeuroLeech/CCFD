@@ -1,0 +1,27 @@
+1. how different the solutions are (all 135 frequencies)
+  factored, seed 0 vs factored, seed 1: S +0.953; input power +0.974; coherence magnitude +0.795; phase agreement +0.982
+  factored, seed 0 vs projected gradient, 400 steps: S +0.250; input power +0.528; coherence magnitude +0.512; phase agreement +0.370
+  factored, seed 1 vs projected gradient, 400 steps: S +0.256; input power +0.536; coherence magnitude +0.501; phase agreement +0.379
+
+2. categories under each fitted drive
+  factored, seed 0: switch 0.53 cycles per decay; below it reinforcing 27%-85% and beyond every control in 5 of 8 bins; above it cancelling 69%-95% and beyond every control in 6 of 6 bins
+  factored, seed 1: switch 0.52 cycles per decay; below it reinforcing 26%-73% and beyond every control in 4 of 8 bins; above it cancelling 73%-97% and beyond every control in 6 of 6 bins
+  projected gradient, 400 steps: switch 0.62 cycles per decay; below it reinforcing 35%-63% and beyond every control in 6 of 8 bins; above it cancelling 25%-65% and beyond every control in 3 of 6 bins
+
+  per bin: reinforcing - cancelling for each solution; patches given the same category by each pair (chance in brackets)
+   0.04 cyc/decay: +0.03  -0.04  +0.59   same category: 47% (25%), 39% (28%), 31% (25%)
+   0.06 cyc/decay: +0.45  +0.39  +0.59   same category: 53% (40%), 45% (42%), 41% (41%)
+   0.09 cyc/decay: +0.44  +0.23  +0.59   same category: 50% (33%), 39% (42%), 23% (33%)
+   0.13 cyc/decay: +0.53  +0.09  +0.51   same category: 47% (30%), 52% (42%), 35% (30%)
+   0.18 cyc/decay: +0.69  +0.22  +0.40   same category: 47% (37%), 50% (42%), 39% (30%)
+   0.24 cyc/decay: +0.37  +0.37  +0.34   same category: 61% (39%), 45% (34%), 37% (34%)
+   0.34 cyc/decay: +0.75  +0.63  +0.23   same category: 72% (63%), 39% (33%), 33% (31%)
+   0.49 cyc/decay: +0.13  +0.15  +0.23   same category: 75% (32%), 24% (27%), 25% (26%)
+   0.71 cyc/decay: -0.57  -0.71  -0.12   same category: 75% (56%), 46% (32%), 42% (33%)
+   1.02 cyc/decay: -0.87  -0.77  -0.20   same category: 82% (74%), 45% (42%), 48% (40%)
+   1.46 cyc/decay: -0.92  -0.93  -0.56   same category: 91% (87%), 66% (61%), 65% (61%)
+   2.09 cyc/decay: -0.86  -0.88  -0.29   same category: 95% (82%), 53% (45%), 51% (46%)
+   2.88 cyc/decay: -0.93  -0.95  -0.43   same category: 95% (92%), 55% (53%), 55% (53%)
+   4.11 cyc/decay: -0.73  -0.71  -0.07   same category: 85% (59%), 26% (25%), 25% (24%)
+
+wrote docs/framing/figures/phaseA5_three_solutions.png
