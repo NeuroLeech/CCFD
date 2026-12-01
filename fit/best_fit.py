@@ -441,6 +441,11 @@ def main():
                          "original; folds content above the frame Nyquist), 'mean' averages "
                          "over the frame's steps. Applies to the impulse responses and to "
                          "every realisation alike; see fluid.run")
+    ap.add_argument("--map-coefs", default="", dest="map_coefs",
+                    help="a designed grading in place of BEST_X's six map coefficients: "
+                         "comma-separated role:map=value, role speed or damping, map one "
+                         "of fluid.MAPS_DEFAULT, value in ln units per map sd (e.g. "
+                         "'speed:myelin=0.15'). Every coefficient not named is 0")
     ap.add_argument("--maps-median-match", action="store_true", dest="maps_median_match",
                     help="rescale steps per frame and base damping so the map-graded medium's "
                          "MEDIAN speed and decay equal the flat medium's at the same "
@@ -611,6 +616,23 @@ def main():
               f"{a.impulse_frames} frames ({a.impulse_frames*clock['frame_s']:.0f}s, "
               f"decay {decay_fr:.0f} frames), pad {a.pad}, realise {a.frames} frames "
               f"({a.seconds:.0f}s)")
+    if a.map_coefs:
+        import fluid as _fl
+        if a.maps_scale != 1.0:
+            raise SystemExit("  --map-coefs sets the coefficients itself; leave --maps-scale at 1")
+        x[4:10] = 0.0
+        for item in a.map_coefs.split(","):
+            role, rest = item.split(":")
+            name, val = rest.split("=")
+            if role not in ("speed", "damping") or name not in _fl.MAPS_DEFAULT:
+                raise SystemExit(f"  --map-coefs: {item!r} is not speed|damping:"
+                                 f"{'|'.join(_fl.MAPS_DEFAULT)}=value")
+            v = float(val)
+            if abs(v) > _fl.COEF_LIM:
+                raise SystemExit(f"  --map-coefs: {v} is outside COEF_LIM {_fl.COEF_LIM}")
+            x[(4 if role == "speed" else 7) + list(_fl.MAPS_DEFAULT).index(name)] = v
+        print(f"  designed grading {a.map_coefs}: a {np.round(x[4:7], 3)}, "
+              f"b {np.round(x[7:10], 3)} (maps {', '.join(_fl.MAPS_DEFAULT)})")
     if a.maps_scale != 1.0:
         import fluid as _fl
         x[4:10] = x[4:10] * a.maps_scale
