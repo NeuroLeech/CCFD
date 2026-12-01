@@ -172,8 +172,8 @@ Script and full table: [logs/thresh/](logs/thresh/thresh_sens.txt).
   wander around zero, and the last time they dip below it falls somewhere between 1.6 and
   4.1 cycles per decay.
 - **Single-source patches stay rare, relative to the controls.** Across 9 settings, 2–14% of
-  patches are single source under the fitted input, against 10–40% under the timing and
-  random controls: about a third to a quarter as many.
+  patches are single source under the fitted input, against 10–44% under the timing and
+  random controls: about a fifth to a third as many.
 - **The percentages do move with the thresholds.** The share of patches reinforcing below the
   switch is 25–87% on the main solve, depending mostly on the reinforcing threshold. The
   share cancelling above it is 58–94%. The "79–85%" and "70–89%" in section 2 are for the
