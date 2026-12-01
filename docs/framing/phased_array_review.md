@@ -172,15 +172,16 @@ Two readings, both medians over patches:
   controls. The fit pushes about twice as hard as random timing, and beats all six controls
   at 70% of patches and frequencies.
 - **Above the switch, it steers away from them.** On the main solve the best pattern gets
-  0.1–0.8 times an even share, against 0.8–2.1 under the controls, and the fitted input
-  pushes 3–10 times less than random timing. It is below all six controls at 78% of
+  0.1–0.8 times an even share, against 0.8–1.9 under the controls, and the fitted input
+  pushes 2–9 times less than random timing. It is below all six controls at 78% of
   patches and frequencies. This is the cancelling regime seen from the other side: the
   timing is arranged so that the flows through patches do not build up.
 - **Across solutions:**
   - The other-start solution does the same, at both ends.
   - The gradient solution leans much harder below the switch: 5–9 times an even share, and
     above all six controls at 99% of patches and frequencies. Above the switch it does not
-    steer away: 1.0–1.9 times, inside its controls' range. This matches its weak cancelling
+    steer away: from one cycle per decay up it gives 1.0–1.9 times, about what its controls
+    give. This matches its weak cancelling
     in A5.
   - So **"leans on steering below the switch" holds for all three solutions**, and **"steers
     away above it" holds for two of the three**.
