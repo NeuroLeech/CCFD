@@ -16,6 +16,8 @@ only, not to methods or results.
   (`--bold-smooth`). No bandpass, no HRF and no added global-signal regression in the fit.
   The canonical HRF is only superficially sensible as a description of how the field
   becomes BOLD, which is why the project never fitted through it (2026-11-26).
+- **The nonlinear medium is parked** (2026-12-01), to be picked up later. Where it stands:
+  [nonlinear_history.md](nonlinear_history.md), November section.
 - **Toy examples open the presentation.** They are built after the reruns, not from fits. They
   introduce an input-driven medium on a geometry, action at a distance, and input timing
   shaping waves like a phased array.
