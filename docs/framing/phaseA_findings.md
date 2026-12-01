@@ -560,8 +560,8 @@ changes the drive almost completely, so it belongs to the FC and the medium rath
 solver's path. How strongly the fit commits to each regime, and especially to cancelling
 above the switch, does depend on the solver, and goes with the higher score. The test is
 incomplete in one respect: the different solution is 0.03 worse, not equally good. A longer
-projected-gradient solve (1,200 steps) is queued after A6. It checks whether that solver,
-brought level in score, also brings its regimes level.
+projected-gradient solve (1,200 steps) to bring it level in score was queued and then
+dropped before it ran (1 Dec): matching scores is not the point (see plan.md, Decisions).
 
 Logs: [run](logs/a5/run.sh), [seed 1 build](logs/a5/build_s3_seed1.txt),
 [gradient build](logs/a5/build_s3_grad.txt), [media readout](logs/a5/media_a5.txt).
