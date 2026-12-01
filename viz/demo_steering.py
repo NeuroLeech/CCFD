@@ -202,7 +202,7 @@ def animate(ctx, cells, hz, out, title, frames=36, fps=12):
     nrow = int(np.ceil(len(cells) / ncol))
     fig, axs = plt.subplots(nrow, ncol, figsize=(4 * ncol, 3.9 * nrow + 0.6), facecolor="white",
                             squeeze=False)
-    fig.subplots_adjust(hspace=0.45, wspace=0.05, top=1 - 0.7 / (3.9 * nrow + 0.6), bottom=0.05)
+    fig.subplots_adjust(hspace=0.45, wspace=0.05, top=1 - 1.5 / (3.9 * nrow + 0.6), bottom=0.05)
     arts = []
     for ax, cell in zip(axs.ravel(), cells):
         ttl, md, kind, sc, pieces, patches = cell[:6]
@@ -217,7 +217,7 @@ def animate(ctx, cells, hz, out, title, frames=36, fps=12):
         ax.axis("off")
     stamp = fig.text(0.5, 0.01, "", ha="center", fontsize=10, color=INK)
     fig.suptitle(title + f" - one {T:.1f} s cycle, blue below rest, red above",
-                 fontsize=10, color=INK)
+                 fontsize=11, color=INK, y=0.995)
 
     def frame(n):
         t = n * T / frames
