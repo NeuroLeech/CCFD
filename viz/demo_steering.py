@@ -200,8 +200,9 @@ def animate(ctx, cells, hz, out, title, frames=36, fps=12):
     T, om = 1.0 / hz, 2 * np.pi * hz
     ncol = min(4, len(cells))
     nrow = int(np.ceil(len(cells) / ncol))
-    fig, axs = plt.subplots(nrow, ncol, figsize=(4 * ncol, 3.5 * nrow + 0.5), facecolor="white",
+    fig, axs = plt.subplots(nrow, ncol, figsize=(4 * ncol, 3.9 * nrow + 0.6), facecolor="white",
                             squeeze=False)
+    fig.subplots_adjust(hspace=0.45, wspace=0.05, top=1 - 0.7 / (3.9 * nrow + 0.6), bottom=0.05)
     arts = []
     for ax, cell in zip(axs.ravel(), cells):
         ttl, md, kind, sc, pieces, patches = cell[:6]
