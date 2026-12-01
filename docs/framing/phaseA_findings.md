@@ -215,9 +215,45 @@ per 15 evaluations, six times the 3x rate. Its effective rank of 2.2 and its rea
 are therefore from a fit stopped early, and the fit scores in the table are not a
 like-for-like comparison of the three media. The 150-evaluation budget is the project
 convention and stands in for a realisability penalty (see `--prank-mu` in
-`fit/best_fit.py`), but that brake clearly binds harder in this medium. A 600-evaluation solve
-(`nobp_sm6_reach3_f600_box`) is queued after the rebuilds to check whether the switch
-stays at about 1.3 as the fit converges.
+`fit/best_fit.py`), but that brake clearly binds harder in this medium. The 600-evaluation
+solve below checks whether the switch stays at about 1.3 as the fit converges.
+
+**The 664 mm medium at 600 evaluations** (`nobp_sm6_reach3_f600_box`, 1 Dec; everything else
+as the 150-evaluation solve):
+
+![664 mm at 150 and 600 evaluations](figures/phaseA3_reach3_f600.png)
+
+| 664 mm medium | 150 evaluations | 600 evaluations |
+|---|---|---|
+| fit (2,000 solve vertices) | 0.6360 | 0.6980 |
+| realised, 4 draws | +0.6027 ± 0.0026 | +0.6556 ± 0.0037 |
+| spatial-autocorrelation mismatch (`gap`) | 0.103 | 0.199 |
+| rank | 2.2 | 1.3 |
+| fitted switch (in-phase crossing 1.27) | 1.29 | 1.18 |
+| reinforcing below the switch | 13–91% | 71–99% |
+| cancelling above the switch | 59–99% | 98–100% |
+| below the switch, bins where the fit reinforces more than every control | 4 of 10 | 9 of 10 |
+| above the switch, bins where it cancels more than every control | 4 of 4 | 4 of 4 |
+
+- **The switch stays where it was.** It falls between the same two bins, 1.02 and 1.46
+  cycles per decay, and the prediction (1.27) lies between them. The interpolated value
+  moves from 1.29 to 1.18 only because the curve's shape changes.
+- **The two regimes sharpen.** Below the switch the fit now reinforces at almost every
+  patch and in every bin, including the lowest ones, where at 150 evaluations it sat inside
+  the controls' range. The flicker at 0.08 cycles per decay is gone. Above the switch it
+  cancels at almost every patch.
+- **The score rises but the fit gets less realistic in other ways.** The realised score
+  rises by 0.053, but the spatial-autocorrelation mismatch doubles and the drive collapses to
+  about one input pattern per frequency (rank 1.3).
+- **It is still not converged.** It was still gaining about 0.003 per 60 evaluations at the
+  end, and it still scores below the 3x medium (0.757).
+
+So, for A3, the conclusion holds and is firmer. In this medium the fit uses reinforcing all
+the way up to the in-phase crossing, and cancelling above it. Running the fit longer moves
+the patches further into those two regimes; it does not move the switch.
+
+Logs: [build](logs/a3f600/build_reach3_f600.txt), [media](logs/a3f600/media_reach_f600.txt),
+[comparison script](logs/a3f600/f600_compare.py), [output](logs/a3f600/f600_compare.txt).
 
 Logs: [build_reach033](logs/build_reach033.txt), [bold_reach033](logs/bold_reach033_box_fitted.txt),
 [build_reach3](logs/build_reach3.txt), [bold_reach3](logs/bold_reach3_box_fitted.txt),

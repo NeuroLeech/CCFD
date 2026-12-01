@@ -1,0 +1,5 @@
+150 evaluations: switch 1.29 cycles per decay (A2 crossing 1.27); below it the fit reinforces more than every control in 4 of 10 bins; above it cancels more than every control in 4 of 4 bins
+    reinforcing below the switch 13%-91%, cancelling above 59%-99%; controls' mean (reinforcing - cancelling) below +0.02 to +0.56
+600 evaluations: switch 1.18 cycles per decay (A2 crossing 1.27); below it the fit reinforces more than every control in 9 of 10 bins; above it cancels more than every control in 4 of 4 bins
+    reinforcing below the switch 71%-99%, cancelling above 98%-100%; controls' mean (reinforcing - cancelling) below +0.14 to +0.56
+wrote docs/framing/figures/phaseA3_reach3_f600.png
