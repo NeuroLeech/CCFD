@@ -111,11 +111,66 @@ def report(r, name):
               f"{cf:4.0%} / {min(cc):3.0%}-{max(cc):3.0%}              {beat:4.0%} of patches")
 
 
+def figure(path):
+    """Loading and efficiency against cycles per decay: the main solve against the range of
+    its six controls, with the two A5 solutions as thin lines."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    ink, ink2, grid, band, col = "#191919", "#666666", "#e5e5e5", "#d9d9d9", "#257de0"
+    plt.rcParams.update({"font.size": 9, "axes.edgecolor": ink2, "axes.labelcolor": ink,
+                         "xtick.color": ink2, "ytick.color": ink2, "axes.spines.top": False,
+                         "axes.spines.right": False})
+    fig, ax = plt.subplots(1, 2, figsize=(10, 3.8))
+    for tag, name in TAGS:
+        f = os.path.join(ROOT, "docs/framing/logs/capuse", f"capuse_{tag}.npz")
+        if not os.path.exists(f):
+            continue
+        r = np.load(f, allow_pickle=True)["r"].item()
+        x, o = r["hz"] * 8.3333, r["out"]
+        ctl = [d for d in o if d != "fitted"]
+        main = tag == TAGS[0][0]
+        for a, k, sc in ((ax[0], "load", 1.0), (ax[1], "eff", 100.0)):
+            fm = np.median(o["fitted"][k], 1) * sc
+            if main:
+                cm = np.array([np.median(o[d][k], 1) for d in ctl]) * sc
+                a.fill_between(x, cm.min(0), cm.max(0), color=band, lw=0, zorder=1,
+                               label="six controls (range of medians)")
+                a.plot(x, fm, color=col, lw=2, marker="o", ms=5, markeredgecolor="white",
+                       markeredgewidth=0.8, zorder=3, label="fitted input, main solve")
+            else:
+                a.plot(x, fm, color=col, lw=0.9, alpha=0.6, zorder=2,
+                       label="fitted input, two other solutions (A5)" if "seed1" in tag else None)
+    ax[0].axhline(1, color=ink2, lw=0.8, ls=":")
+    ax[0].text(0.035, 1.08, "even spread", fontsize=7.5, color=ink2)
+    ax[0].set_yscale("log")
+    ax[0].set_yticks([0.1, 0.2, 0.5, 1, 2, 3])
+    ax[0].set_yticklabels(["0.1", "0.2", "0.5", "1", "2", "3"])
+    ax[0].minorticks_off()
+    ax[0].set_ylabel("power on the patch's best steering pattern\n(x an even spread, median patch)")
+    ax[1].set_ylabel("push achieved, % of the most its power\ncould make there (median patch)")
+    for a in ax:
+        a.set_xscale("log")
+        a.axvline(0.51, color=ink2, lw=0.8, ls="--")
+        a.set_xlabel("cycles per decay time (f tau), decay 8.33 s")
+        a.grid(axis="y", color=grid, lw=0.6)
+    ax[1].text(0.53, 0.98, "switch (A2)", transform=ax[1].get_xaxis_transform(), fontsize=7.5,
+               color=ink2, va="top")
+    ax[1].set_ylim(0, None)
+    ax[0].legend(frameon=False, fontsize=7.5, loc="lower left")
+    fig.tight_layout()
+    fig.savefig(path, dpi=200, facecolor="white")
+    print(f"wrote {path}")
+
+
 if __name__ == "__main__":
     from mesh_cache import load_cortex
     c = load_cortex("fsaverage5", verbose=False)
     S = waves.Surface(c)
     g1 = np.load(os.path.join(ROOT, "data", "cache", "cortical_maps_fsaverage5.npz"))["grad1"]
+    if sys.argv[1:] == ["--figure"]:
+        figure(os.path.join(ROOT, "docs/framing/figures/capuse.png"))
+        sys.exit()
     tags = sys.argv[1:] or [t for t, _ in TAGS]
     for tag in tags:
         f = os.path.join(ROOT, "docs/framing/logs/capuse", f"capuse_{tag}.npz")
