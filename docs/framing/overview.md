@@ -10,13 +10,12 @@ they should be read; we'll do that together.*
 
 - **The argument** is in [core_argument.md](core_argument.md) (25 Nov), quoted in section 0.
 - **Part 1, the same FC through different media.** The medium was changed and the input
-  refitted each time:
+  refitted each time (a nonlinear medium was also explored, and is parked):
   - a 15-cell grid of wave speed × decay;
   - three reaches at a fixed decay;
   - eight designed gradings of the medium by cortical maps;
   - three rotation rates;
   - three solutions in one medium.
-  A nonlinear medium was explored and is parked.
 - **Part 2, how the input operates.** This part has four hand-built demonstrations, two
   worked examples on a fitted solve, and whole-cortex analyses of how input timing builds
   the waves. Each whole-cortex analysis was checked against controls. They were repeated
