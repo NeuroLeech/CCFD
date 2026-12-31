@@ -103,8 +103,14 @@ def interp_weights(idx, ref_frames, nframes):
 class Fit:
     def __init__(self, ref, cortex, target, seconds, device="mps", dtype=torch.float32,
                  amp=2e-4, nl_flux=0.0, nl_adv=0.0, Ld=None, maps_scale=1.0,
-                 lag_taus=(), wa=1.0, chunk=0, speed=1):
+                 lag_taus=(), wa=1.0, chunk=0, speed=1, engine="torch"):
         import fluid as fl
+        # what integrates: torch_swe.run, or its one-core C port (same system, own adjoint)
+        if engine == "c":
+            import cpu_swe
+            self.integrate = cpu_swe.run
+        else:
+            self.integrate = torch_swe.run
         self.ref, self.c, self.t = ref, cortex, target
         # The SIMULATION runs on `dev`; the complex arithmetic - building the drive from
         # G, and the rfft filters on the observable - runs on CPU, because MPS has no
@@ -376,7 +382,7 @@ class Fit:
     def score(self, G, eta, parts=False):
         A = self.drive(G, eta)
         H = self.apply_medium()
-        F, _, _ = torch_swe.run(self.sw, A, self.Pt, self.dt, self.g, H,
+        F, _, _ = self.integrate(self.sw, A, self.Pt, self.dt, self.g, H,
                                 save=self.save, chunk=self.chunk, keep=self.keep,
                                 decimate=self.decimate)
         if self.Ksm is not None:
@@ -417,7 +423,7 @@ class Fit:
         def _run(d, nsteps, save):
             with torch.no_grad():
                 H = self.apply_medium()
-                F, _, _ = torch_swe.run(self.sw, np.asarray(d.Aser[:nsteps]),
+                F, _, _ = self.integrate(self.sw, np.asarray(d.Aser[:nsteps]),
                                         np.asarray(d.P), self.dt, self.g, H,
                                         save=save, chunk=0, decimate=self.decimate)
             return np.asarray(F.cpu().numpy(), np.float32), self.dt
@@ -600,6 +606,9 @@ def main():
                     help="x steps per frame at the same per-step medium: wave speed x speed, "
                          "decay / speed, reach held (see Fit)")
     ap.add_argument("--device", default="mps")
+    ap.add_argument("--engine", default="torch", choices=("torch", "c"),
+                    help="c: integrate and differentiate with core/cpu_swe.py, about ten times "
+                         "faster than torch on a CPU (needs gcc and --device cpu)")
     ap.add_argument("--eval-every", type=int, default=25, dest="eval_every")
     ap.add_argument("--eval-draws", type=int, default=6, dest="eval_draws",
                     help="draws per evaluation. `best` takes a MAX over evaluations, so a "
@@ -630,7 +639,7 @@ def main():
     fit = Fit(ref, c, t, a.seconds, device=a.device, amp=a.amp, nl_flux=a.nl_flux,
               nl_adv=a.nl_adv, Ld=a.Ld, maps_scale=a.maps_scale, wa=a.wa,
               lag_taus=[int(v) for v in a.lag_taus.split(",") if v.strip()],
-              speed=a.speed)
+              speed=a.speed, engine=a.engine)
     print(f"  ref {a.ref}: {fit.K} pieces, {len(ref['idx'])} solved frequencies, "
           f"{len(ref['sub'])} vertices")
     print(f"  realise {fit.nframes} frames ({a.seconds:.0f}s) = {fit.nsteps} steps, "
@@ -699,7 +708,8 @@ def main():
     efit = fit
     if a.eval_seconds:
         efit = Fit(ref, c, t, a.eval_seconds, device=a.device, amp=a.amp, nl_flux=a.nl_flux,
-                   nl_adv=a.nl_adv, Ld=a.Ld, maps_scale=a.maps_scale, speed=a.speed)
+                   nl_adv=a.nl_adv, Ld=a.Ld, maps_scale=a.maps_scale, speed=a.speed,
+                   engine=a.engine)
         print(f"  evaluating on {a.eval_seconds:.0f} s draws, training on {a.seconds:.0f} s",
               flush=True)
     if fit.tau is not None:
