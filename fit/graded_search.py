@@ -97,6 +97,48 @@ def _impulses(P, Ei, Ej, kg, ld, de, kh, dv, nsteps, save, Kp, Ki, Kd):
     return out
 
 
+def solve_reduced(H, w, Tgt, rank, maxfun, seed=0):
+    """xspec.solve_factor (same objective, start, optimiser and settings) with the arithmetic
+    in single precision. -> (rho, L)."""
+    from scipy.optimize import minimize
+    nf, nV, K = H.shape
+    half = nf * K * rank
+    Ctn = Tgt.copy(); np.fill_diagonal(Ctn, 0.0); Ctn = (Ctn / np.linalg.norm(Ctn)).astype(np.float32)
+    Hs = np.ascontiguousarray(H * np.sqrt(2.0 * w)[:, None, None]).astype(np.complex64)
+    Hc = np.ascontiguousarray(Hs.conj().transpose(0, 2, 1))
+
+    def dc(M):
+        return M - M.mean(0, keepdims=True) - M.mean(1, keepdims=True) + M.mean()
+
+    def fg(v):
+        L = (v[:half] + 1j * v[half:]).astype(np.complex64).reshape(nf, K, rank)
+        X = np.matmul(Hs, L).transpose(1, 0, 2).reshape(nV, -1)
+        Xr = np.concatenate([X.real, X.imag], 1)
+        C = dc(Xr @ Xr.T); np.fill_diagonal(C, 0.0)
+        n = float(np.linalg.norm(C)); rho = float(np.vdot(C, Ctn)) / n
+        Y = dc(Ctn / n - (rho / n ** 2) * C) @ Xr
+        m = nf * rank
+        G = np.matmul(Hc, (Y[:, :m] + 1j * Y[:, m:]).reshape(nV, nf, rank).transpose(1, 0, 2))
+        return -rho, -2.0 * np.concatenate([G.real.ravel(), G.imag.ravel()]).astype(np.float64)
+
+    x0 = np.random.default_rng(seed).standard_normal(2 * half) / np.sqrt(K * rank)
+    r = minimize(fg, x0, jac=True, method="L-BFGS-B",
+                 options=dict(maxiter=maxfun, maxfun=maxfun, maxcor=40, ftol=1e-18, gtol=1e-16))
+    return -float(r.fun), (r.x[:half] + 1j * r.x[half:]).reshape(nf, K, rank)
+
+
+def transfer(R, kernel, nfreq=192, n=4096):
+    """xspec.transfer on every column, computing only the solved bins."""
+    K, nfr, nv = R.shape
+    nb = n // 2 + 1
+    idx = np.unique(np.round(np.geomspace(1, nb - 1, nfreq)).astype(int))
+    F = (np.exp(-2j * np.pi * np.outer(idx, np.arange(nfr)) / n) * units.kernel_response(kernel, nb, n)[idx][:, None])
+    X = np.ascontiguousarray(R.transpose(1, 2, 0)).reshape(nfr, nv * K)
+    H = np.empty((len(idx), nv * K), np.complex64)
+    H.real, H.imag = F.real.astype(np.float32) @ X, F.imag.astype(np.float32) @ X
+    return H.reshape(len(idx), nv, K), np.gradient(idx).astype(float), idx
+
+
 class Setup:
     """Everything that does not depend on the medium."""
 
@@ -166,14 +208,10 @@ class Setup:
         p, save = self.medium(coefs)
         R = self.impulses(p, save)
         t1 = time.time()
-        H, w, idx = xspec.transfer(R, np.arange(R.shape[2]), 192, kernel=self.kern, n=4096)
+        H, w, _ = transfer(R, self.kern)
         n = len(self.sub)
-        Hs = np.ascontiguousarray(H[:, :n]).astype(np.complex64)
         t2 = time.time()
-        _, C, (L, tr) = xspec.solve_factor(Hs, w.astype(np.float32), self.Tgt.astype(np.float32),
-                                           rank=rank, maxfun=maxfun, verbose=False, return_factor=True)
-        Ctn = self.Tgt.copy(); np.fill_diagonal(Ctn, 0); Ctn /= np.linalg.norm(Ctn)
-        rho = float((C * Ctn).sum() / np.linalg.norm(C))
+        rho, L = solve_reduced(H[:, :n], w, self.Tgt, rank, maxfun)
         X = (H[:, n:] * np.sqrt(2 * w)[:, None, None]) @ L
         X = X.transpose(1, 0, 2).reshape(X.shape[1], -1)
         # correlation, not covariance: the scored FC is of standardised time series
@@ -199,6 +237,20 @@ def cmd_check(a):
         print(f"  {nm}: save {save}, {S.nfr} frames, all 100 channels in {t1:.1f} s; relative "
               f"difference from the full integrator (channels 0, 40, 99) "
               + ", ".join(f"{v:.1e}" for v in e), flush=True)
+
+
+def cmd_solvecheck(a):
+    S = Setup(a.nvert, 100)
+    p, save = S.medium(KNOWN[0][1])
+    R = S.impulses(p, save)[:, :, :len(S.sub)]
+    H, w, _ = xspec.transfer(R, np.arange(len(S.sub)), 192, kernel=S.kern, n=4096)
+    print(f"  transfer function, relative difference from xspec.transfer: "
+          f"{np.linalg.norm(transfer(R, S.kern)[0] - H) / np.linalg.norm(H):.1e}", flush=True)
+    for mf in (10, a.maxfun):
+        t0 = time.time(); r1 = solve_reduced(H, w, S.Tgt, 20, mf)[0]; t1 = time.time()
+        tr = []; xspec.solve_factor(H, w, S.Tgt, rank=20, maxfun=mf, verbose=False, trace=tr); t2 = time.time()
+        print(f"  {len(S.sub)} vertices, {mf} evaluations: single precision {r1:.6f} ({t1 - t0:.0f} s), "
+              f"xspec.solve_factor {tr[-1]['final']:.6f} ({t2 - t1:.0f} s)", flush=True)
 
 
 def cmd_rank(a):
@@ -265,7 +317,7 @@ def cmd_search(a):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=("check", "rank", "search"))
+    ap.add_argument("cmd", choices=("check", "solvecheck", "rank", "search"))
     ap.add_argument("--nvert", type=int, default=600)
     ap.add_argument("--maxfun", type=int, default=60)
     ap.add_argument("--evals", type=int, default=250)
@@ -273,7 +325,7 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", default=os.path.join(ROOT, "docs/framing/sessions/logs/1/search.jsonl"))
     a = ap.parse_args()
-    dict(check=cmd_check, rank=cmd_rank, search=cmd_search)[a.cmd](a)
+    dict(check=cmd_check, solvecheck=cmd_solvecheck, rank=cmd_rank, search=cmd_search)[a.cmd](a)
 
 
 if __name__ == "__main__":
