@@ -4,10 +4,33 @@ Started 2026-11-25. A working plan, edited as decisions are made. The argument i
 `core_argument.md`. The driven-reservoir reading belongs to the introduction and discussion
 only, not to methods or results.
 
+## Current work (from 2026-12-31)
+
+Set by the project lead in the overview document and in conversation. Five strands, each run
+in its own session on its own branch. The briefs, with the lead's own words, are in
+[sessions/](sessions/README.md).
+
+| strand | question | brief | branch |
+|---|---|---|---|
+| Best graded medium | which combination of cortical maps gives the best medium; then the real-versus-simulated FC figures | [1](sessions/1_graded_medium.md) | `claude/graded-medium-search` |
+| Nonlinear fit | does the input evolve away from the linear solution once the medium is nonlinear | [2](sessions/2_nonlinear_fit.md) | `claude/nonlinear-fit` |
+| Geometry | how the fitted input changes on ten individuals' meshes, fitted to the same group FC | [3](sessions/3_geometry.md) | `claude/individual-geometry` |
+| Bridging example | a hand-built input that drives a near and a far region at once | [4](sessions/4_bridging_example.md) | `claude/bridging-example` |
+| The fitted solve in detail | reinforcing and cancelling, distance, each input's zone of influence, flow along the FC gradients | [5](sessions/5_fitted_solve.md) | `claude/fitted-solve-detail` |
+
+None of them waits for another. Strands 2, 3 and 5 use the uniform reference medium, or the
+September graded one, for now. They can be repeated on the medium strand 1 finds.
+
+This changes four earlier entries, marked below: the medium is being searched again, the
+nonlinear medium is no longer parked, the geometry is now being varied, and the search in
+strand 1 is meant to raise the score. The "no chasing scores" decision still holds everywhere
+else.
+
 ## Decisions taken
 
-- **The uniform medium is the reference.** Heterogeneity is a designed manipulation on the
-  medium axis, not a fitted nuisance (2026-11-25).
+- **The uniform medium is the reference** (2026-11-25). Heterogeneity is a designed
+  manipulation on the medium axis, not a fitted nuisance. *Updated 2026-12-31: still the
+  reference while strand 1 searches for the best graded medium.*
 - **The target is the unfiltered FC** (`results/fc/nobp/`, settled in October). The usual
   0.01–0.08 Hz bandpass is a convention for suppressing non-neural noise, not evidence that
   the signal lives there; what fMRI measures is roughly scale-invariant across the range
@@ -16,10 +39,12 @@ only, not to methods or results.
   (`--bold-smooth`). No bandpass, no HRF and no added global-signal regression in the fit.
   The canonical HRF is only superficially sensible as a description of how the field
   becomes BOLD, which is why the project never fitted through it (2026-11-26).
-- **No more work to raise or match fit scores** (2026-12-01). Maximising fit is not the
+- **No more work to raise or match fit scores** (2026-12-01; *except the medium search in
+  strand 1, 2026-12-31*). Maximising fit is not the
   point; small differences in score are not results. After A6, the next step is a careful
   look at the phased-array results (how input timing shapes the waves).
-- **The nonlinear medium is parked** (2026-12-01), to be picked up later. Where it stands:
+- **The nonlinear medium was parked** (2026-12-01) and *is picked up again in strand 2
+  (2026-12-31)*. Where it stands:
   [nonlinear_history.md](nonlinear_history.md), November section.
 - **Toy examples open the presentation.** They are built after the reruns, not from fits. They
   introduce an input-driven medium on a geometry, action at a distance, and input timing
@@ -41,7 +66,7 @@ sensory input basis, 280 frames and a fixed-iteration solve, before every later 
 
 Two weights sit near the +-0.45 search limit. Since then, clipping the maps' tails cut the
 depth range from 33x to 5.9x. A dedicated search for better weights gained nothing
-measurable (0.96 sigma). In the configuration the wave analysis uses, the graded medium
+measurable (0.96 sigma), under the September target, basis and clock. In the configuration the wave analysis uses, the graded medium
 scores *below* the uniform one (3x: 0.739 against 0.757).
 
 Designed gradings should use maps whose meaning belongs to the medium (myelin, thickness,
@@ -59,7 +84,7 @@ These run before anything is frozen, because they can change the story.
 | A3 | two media at the same decay but different speed, so reach differs from hemisphere size | medium alone vs medium with sheet size | **done** ([findings](phaseA_findings.md#a3-on-fitted-drives)). The in-phase crossing is an upper limit: the fitted switch follows it at 664 mm (1.29 against 1.27), but at 74 mm the fit cancels at every frequency. At 600 evaluations (1 Dec) the 664 mm switch stays between the same bins (1.18) and both regimes sharpen (reinforcing 71–99% below, cancelling 98–100% above); score +0.656, but rank 1.3 and a doubled spatial-autocorrelation mismatch, still not converged |
 | A4 | refit 3x uniform through the HRF | whether the fitted timing survives a haemodynamic observation stage | **dropped** (see Decisions). The two fits that were run are kept as a record ([findings](phaseA_findings.md#a4-the-3x-fit-through-the-hrf-open-needs-a-decision-on-the-observation-model)). Through the HRF alone the fit becomes 97% one global signal (score 0.669), which double-centred Spearman cannot see. Needs the data's detrending and global-signal removal in the observable, and a global-share check beside every score, before A4 can be read |
 | A5 | categories on two or three equally good solutions of one medium | switch belongs to the FC or to the solver | **done** ([findings](phaseA_findings.md#a5-the-switch-on-different-solutions-of-one-medium)). A second random start gives the same solution (S corr 0.95). The projected-gradient solver gives a very different one (S corr 0.25), 0.03 worse, with its switch between the same bins (0.49–0.71 cycles per decay) but much weaker cancelling above it. So the switch's location belongs to the FC and medium; how strongly the fit commits to each regime depends on the solver. A 1,200-step gradient solve to bring that solution level in score was dropped by decision |
-| A6 | designed gradings at fixed strengths (one map per role, e.g. +-0.15 and +-0.3 per sd); optional held-out check of one or two weights | what heterogeneity does; whether any grading is justified | |
+| A6 | designed gradings at fixed strengths (one map per role, e.g. +-0.15 and +-0.3 per sd); optional held-out check of one or two weights | what heterogeneity does; whether any grading is justified | **run** (1 Dec): eight gradings, outputs in [logs/a6](logs/a6/README.md), numbers in [overview.md](overview.md) sections 1.3 and 2.6. No write-up, no held-out check |
 
 ## Phase B: fix the configuration and triage
 

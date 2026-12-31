@@ -18,8 +18,10 @@ they should be read; we'll do that together.*
   - three solutions in one medium.
 - **Part 2, how the input operates.** This part has four hand-built demonstrations, two
   worked examples on a fitted solve, and whole-cortex analyses of how input timing builds
-  the waves. Each whole-cortex analysis was checked against controls. They were repeated
-  across four media, three reaches, three solutions and eight gradings.
+  the waves. The reinforcing/cancelling analysis was checked against controls and repeated
+  across four media, three reaches, three solutions and eight gradings. The steering
+  patterns (2.3), the frame-by-frame split (2.4) and the predictions (2.8) were run on the
+  reference solve only.
 - **Status.** Phase A of [plan.md](plan.md) finished on 1 Dec. The last two pieces (the
   gradings and the "what survives" check) have outputs and tables but no write-up yet.
   Phases B–D (fix the configuration, rerun, present) have not started.
@@ -131,7 +133,7 @@ Three media share the 8.33 s decay and differ only in speed, so their reach diff
 74 mm, 221 mm (the reference) and 664 mm. They scored 0.708, 0.757 and 0.603, and their
 fitted inputs carry 28.7, 18.6 and 2.2 patterns. The 664 mm solve was also run to 600
 evaluations. It then scored 0.656 at rank 1.3. What these three media do to the waves is in
-Part 2 (2.4).
+Part 2 (2.5).
 
 ### 1.3 Designed gradings of the medium (A6)
 
@@ -457,9 +459,10 @@ The gradings, plotted against grading strength (switch, slow reinforcing, fast c
 ![A6 summary](figures/phaseA6_grading_summary.png)
 
 **Which patch does what.** Two solutions from different starts agree patch by patch well
-above chance.
-The other solver agrees with the main solution at about chance (A5). The whole-cortex
-shares and the switch's location are what the A5 solutions have in common.
+above chance. The other solver agrees with the main solution at about chance (A5). What all
+three share is roughly where the switch sits, and that reinforcing leads below it. The other
+solver cancels much less above the switch (47% of patches, against 87–89%) and has more
+single-source patches (30%, against 6%).
 
 ### 2.7 What BOLD would see, by medium
 
