@@ -1,0 +1,19 @@
+  frames at TR/4 = 0.1613 s; save 12 steps/frame, damping 0.001613/step
+    spread 4.42 mm/s, decay 8.3 s (52 frames), reach 37 mm
+    reference medium: 3.04 mm/s, 97.7 s, reach 297 mm;  BOLD 1/e decay 9.0 s
+  low-pass FWHM 8.00 frames (= 2 TR = 1.290 s), cutting at the fMRI Nyquist 0.775 Hz
+  smoothing: FWHM 8.0 frames, kernel length 29
+  reduced solve: 1000 vertices, 150 evaluations, rank 20
+  medium                              full score  cheap fit  held-out   seconds imp/fft/solve
+  uniform                       0.7568 +- 0.0014    0.79763   0.76927   26.1/18.5/118.9
+  older weights                 0.7388 +- 0.0046    0.78275   0.75558   55.5/16.0/84.6
+  speed:myelin -0.30            0.7358 +- 0.0031    0.77941   0.74880   42.7/10.1/80.2
+  speed:myelin -0.15            0.7458 +- 0.0036    0.78914   0.75839   30.1/9.9/83.8
+  speed:myelin +0.15            0.7565 +- 0.0052    0.79596   0.77465   28.8/9.6/67.4
+  speed:myelin +0.30            0.7494 +- 0.0061    0.78664   0.77356   23.8/9.6/66.7
+  damping:thickness -0.30       0.7569 +- 0.0034    0.79805   0.76968   17.0/9.5/66.0
+  damping:thickness -0.15       0.7562 +- 0.0004    0.79761   0.76929   17.1/9.6/66.6
+  damping:thickness +0.15       0.7558 +- 0.0028    0.79741   0.76919   17.1/9.4/67.0
+  damping:thickness +0.30       0.7570 +- 0.0019    0.79739   0.76922   16.9/9.5/66.6
+  cheap fit against the full score, 10 media: Spearman +0.806, Pearson +0.973
+  held-out against the full score, 10 media: Spearman +0.600, Pearson +0.895
