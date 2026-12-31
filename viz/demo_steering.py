@@ -126,7 +126,7 @@ def frame_axes(ctx, ax, pieces=(), patches=(), territory=True, window=None):
 def name_patches(ctx, ax, patches, names):
     for P, nm in zip(patches, names):
         p0 = P["centre"] @ ctx.R2
-        ax.text(p0[0], p0[1] + 13, nm, ha="center", va="bottom", fontsize=10, color=INK,
+        ax.text(p0[0], p0[1] - 12, nm, ha="center", va="top", fontsize=10, color=INK,
                 fontweight="bold")
 
 
@@ -660,8 +660,8 @@ def demo_both(ctx, a):
              f"{ctx.dterr[tg[0]]:.0f} mm from the nearest input, the far one {ctx.dterr[tg[1]]:.0f} mm.\n"
              f"Aimed at both = the two single inputs added together. Random timing: mean of 500 "
              f"draws. {hz:.2f} Hz ({T:.1f} s cycle).", ha="center", fontsize=10, color=INK)
-    fig.suptitle("Two jobs at once: the same inputs reach a near and a far patch together, and the "
-                 "input stops looking like either aim", fontsize=14, color=INK)
+    fig.suptitle("Two jobs at once: the same inputs aimed at a near patch, at a far patch, and at "
+                 "both", fontsize=14, color=INK)
     savefig(fig, f"demo_both_{hz:.3f}Hz")
     plt.close(fig)
     if not a.no_anim:
