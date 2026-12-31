@@ -1,0 +1,280 @@
+"""Search graded media (speed and damping by myelin, thickness, sulcal depth) in the current
+set-up: the 100-channel hybrid input, the unfiltered group FC, the TR/4 clock, 6 mm smoothing,
+map tails clipped and median speed and decay matched to the uniform reference.
+
+The cheap score of one medium is the fit of a reduced solve: the same factored solver at the
+same rank, on fewer vertices and fewer evaluations, with no simulated realisation. Two things
+make it cheap. The impulse responses are integrated for all channels together in compiled
+code, leaving out rotation (inertial period 7675 s against a decay of 8.33 s). And the solve's
+cost goes as the square of the vertex count.
+
+  python fit/graded_search.py check                       # the fast impulses against best_fit's
+  python fit/graded_search.py rank --nvert 600 --maxfun 60  # the media with known full scores
+  python fit/graded_search.py search --evals 250          # random starts, then Bayesian optimisation
+
+Every candidate is appended to a json-lines file, so a search resumes where it stopped.
+"""
+import _path  # noqa: F401
+import os, sys, json, time, argparse
+import numpy as np
+from numba import njit, prange
+
+from mesh_cache import load_cortex
+from paths import ROOT, RESULTS
+import fc_score, xspec, bo_step, units, timescale, surface_smooth
+import fluid as fl
+from best_fit import BEST_X
+
+FC = os.path.join(RESULTS, "fc/nobp/group-RBCNKI100nobp_hemi-L_space-fsaverage5_mask-glasser_spearmanfc.npy")
+BASIS = os.path.join(RESULTS, "xspec_asc_first_area_100.npz")
+NAMES = [f"{r}:{m}" for r in ("speed", "damping") for m in fl.MAPS_DEFAULT]
+DECAY_S, SPREAD, OVERSAMPLE, IMPULSE_DECAYS = 8.3333, 4.5, 4, 7.0
+LIM = fl.COEF_LIM
+# media with a known full-pipeline score (docs/framing/logs/a6/a6_compare.txt, build_mapsmm_s3.txt)
+KNOWN = [("uniform", [0, 0, 0, 0, 0, 0], .7568, .0014),
+         ("older weights", list(BEST_X[4:10]), .7388, .0046),
+         ("speed:myelin -0.30", [-.30, 0, 0, 0, 0, 0], .7358, .0031),
+         ("speed:myelin -0.15", [-.15, 0, 0, 0, 0, 0], .7458, .0036),
+         ("speed:myelin +0.15", [.15, 0, 0, 0, 0, 0], .7565, .0052),
+         ("speed:myelin +0.30", [.30, 0, 0, 0, 0, 0], .7494, .0061),
+         ("damping:thickness -0.30", [0, 0, 0, 0, -.30, 0], .7569, .0034),
+         ("damping:thickness -0.15", [0, 0, 0, 0, -.15, 0], .7562, .0004),
+         ("damping:thickness +0.15", [0, 0, 0, 0, .15, 0], .7558, .0028),
+         ("damping:thickness +0.30", [0, 0, 0, 0, .30, 0], .7570, .0019)]
+
+
+def coef_string(x):
+    """The --map-coefs argument for six weights."""
+    return ",".join(f"{n}={v:.4f}" for n, v in zip(NAMES, x) if abs(v) >= 5e-5)
+
+
+@njit(parallel=True, fastmath=True, cache=True)
+def _impulses(P, Ei, Ej, kg, ld, de, kh, dv, nsteps, save, Kp, Ki, Kd):
+    """All channels' responses to one frame of drive, frames averaged over their steps and
+    read through the smoothing rows. P (nV, K) -> (K, nframes, nout). xspec.impulse_series
+    with RotSWE.step at zero rotation."""
+    nV, K = P.shape
+    nE, nout, nfr = len(Ei), len(Kp) - 1, (nsteps + save - 1) // save
+    B = 8
+    out = np.zeros((K, nfr, nout), np.float32)
+    for b in prange((K + B - 1) // B):
+        k0 = b * B
+        nk = min(B, K - k0)
+        h = np.zeros((nV, B), np.float32); acc = np.zeros((nV, B), np.float32)
+        div = np.zeros((nV, B), np.float32); u = np.zeros((nE, B), np.float32)
+        p0 = np.zeros((nV, B), np.float32)
+        for v in range(nV):
+            for k in range(nk):
+                p0[v, k] = P[v, k0 + k] / save
+        for n in range(nsteps):
+            if n < save:
+                for v in range(nV):
+                    for k in range(B):
+                        h[v, k] += p0[v, k]
+            for e in range(nE):
+                i, j, g_, l_, d_ = Ei[e], Ej[e], kg[e], ld[e], de[e]
+                for k in range(B):
+                    un = u[e, k] - g_ * (h[j, k] - h[i, k])
+                    if l_ == 0.0:
+                        un = np.float32(0.0)
+                    f = l_ * un
+                    div[i, k] += f; div[j, k] -= f
+                    u[e, k] = un * d_
+            for v in range(nV):
+                a_, d_ = kh[v], dv[v]
+                for k in range(B):
+                    h[v, k] = (h[v, k] - a_ * div[v, k]) * d_
+                    div[v, k] = np.float32(0.0)
+                    acc[v, k] += h[v, k]
+            if n % save == 0:
+                fr = n // save
+                for r in range(nout):
+                    for q in range(Kp[r], Kp[r + 1]):
+                        w, c = Kd[q] / save, Ki[q]
+                        for k in range(nk):
+                            out[k0 + k, fr, r] += w * acc[c, k]
+                acc[:] = np.float32(0.0)
+    return out
+
+
+class Setup:
+    """Everything that does not depend on the medium."""
+
+    def __init__(self, nvert=600, nhold=1000, decay_s=DECAY_S):
+        self.c = c = load_cortex("fsaverage5", verbose=False)
+        self.t = t = fc_score.FCTarget(c, fc_path=FC, centre="double", verbose=False)
+        z = np.load(BASIS, allow_pickle=True)
+        self.P = np.asarray(z["profiles"], np.float32)
+        self.clock = timescale.plan(OVERSAMPLE, decay_s=decay_s, spread_mm_s=SPREAD)
+        decay_fr = 1.0 / (self.clock["damp"] * self.clock["save"])
+        self.nfr = int(np.ceil(IMPULSE_DECAYS * decay_fr / 64.0) * 64)
+        self.kern = units.smoothing_kernel(timescale.bold_fwhm_frames(self.clock["frame_s"]))
+        full = xspec.medoid_subset(t, 2000)
+        self.sub = xspec.medoid_subset(t, nvert)
+        rest = np.setdiff1d(np.arange(t.nV), np.union1d(self.sub, full))
+        self.hold = np.sort(np.random.default_rng(1).choice(rest, nhold, replace=False))
+        K = surface_smooth.smoothing_matrix(c, 6.0)
+        self.Ks = K[t.cols[np.concatenate([self.sub, self.hold])]].tocsr()
+        Tf = t.target_fc()
+        self.Tgt = xspec.normal_scores(self._dc(Tf[np.ix_(self.sub, self.sub)]))
+        self.Th = self._dc(Tf[np.ix_(self.hold, self.hold)])
+        del Tf
+
+    @staticmethod
+    def _dc(M):
+        M = np.asarray(M, np.float64)
+        return M - M.mean(0, keepdims=True) - M.mean(1, keepdims=True) + M.mean()
+
+    def medium(self, coefs):
+        """-> (p, save): best_fit's --map-coefs --map-clip iqr --maps-median-match."""
+        c = self.c
+        x = BEST_X.copy()
+        x[3], x[0] = np.log10(self.clock["save"]), np.log10(self.clock["damp"])
+        x[4:10] = 0.0
+        pf, save_f, _ = bo_step.unpack(x.copy(), c)      # unpack keeps views of x
+        x[4:10] = coefs
+        if np.any(np.asarray(coefs) != 0):
+            pm = bo_step.unpack(x, c)[0]; pm["map_clip"] = "iqr"
+            dt_f, dt_m = (fl.CFL * c.d.min() / float(fl.fields(c, q)[0].max()) for q in (pf, pm))
+            cm, sgm = fl.fields(c, pm)
+            r_c = float(np.median(cm) * dt_m / dt_f)
+            m_s = float(np.median(sgm) * dt_m / 10 ** x[0])
+            save_m = int(round(save_f / r_c))
+            x[0], x[3] = np.log10(10 ** x[0] * save_f / (save_m * m_s)), np.log10(save_m)
+        p, save, _ = bo_step.unpack(x.copy(), c)
+        p["map_clip"], p["decimate"] = "iqr", "mean"
+        return p, save
+
+    def impulses(self, p, save):
+        s, dt, g, H = fl.build(self.c, p)
+        l = np.array(s.l, np.float32)
+        kg = np.array(dt / s.d, np.float32)
+        be = np.zeros(s.nE, bool); be[s.bnd_edge] = True
+        l[be] = 0.0
+        return _impulses(self.P.T.copy(), s.Ei.astype(np.int32), s.Ej.astype(np.int32), kg, l,
+                         (1 / (1 + dt * s.sig_e)).astype(np.float32),
+                         (dt * H * s._invA).astype(np.float32),
+                         (1 / (1 + dt * s.sig_v)).astype(np.float32),
+                         self.nfr * save, save, self.Ks.indptr.astype(np.int32),
+                         self.Ks.indices.astype(np.int32), self.Ks.data.astype(np.float32))
+
+    def score(self, coefs, maxfun=60, rank=20):
+        """-> dict: `rho` the reduced solve's fit, `held` the Spearman of its predicted FC
+        against the target on vertices neither this solve nor the full one uses."""
+        from scipy.stats import spearmanr
+        t0 = time.time()
+        p, save = self.medium(coefs)
+        R = self.impulses(p, save)
+        t1 = time.time()
+        H, w, idx = xspec.transfer(R, np.arange(R.shape[2]), 192, kernel=self.kern, n=4096)
+        n = len(self.sub)
+        Hs = np.ascontiguousarray(H[:, :n]).astype(np.complex64)
+        t2 = time.time()
+        _, C, (L, tr) = xspec.solve_factor(Hs, w.astype(np.float32), self.Tgt.astype(np.float32),
+                                           rank=rank, maxfun=maxfun, verbose=False, return_factor=True)
+        Ctn = self.Tgt.copy(); np.fill_diagonal(Ctn, 0); Ctn /= np.linalg.norm(Ctn)
+        rho = float((C * Ctn).sum() / np.linalg.norm(C))
+        X = (H[:, n:] * np.sqrt(2 * w)[:, None, None]) @ L
+        X = X.transpose(1, 0, 2).reshape(X.shape[1], -1)
+        # correlation, not covariance: the scored FC is of standardised time series
+        X /= np.sqrt((np.abs(X) ** 2).sum(1))[:, None]
+        iu = np.triu_indices(len(X), 1)
+        held = float(spearmanr(self._dc(X.real @ X.real.T + X.imag @ X.imag.T)[iu], self.Th[iu]).statistic)
+        return dict(x=[float(v) for v in coefs], rho=rho, held=held, save=save,
+                    t_imp=round(t1 - t0, 1), t_fft=round(t2 - t1, 1), t_solve=round(time.time() - t2, 1))
+
+
+def cmd_check(a):
+    S = Setup(a.nvert)
+    x = KNOWN[1][1]
+    for nm, x in (KNOWN[0][:2], KNOWN[1][:2]):
+        p, save = S.medium(x)
+        t0 = time.time(); R = S.impulses(p, save); t1 = time.time() - t0
+        s, dt, g, H = fl.build(S.c, p)
+        e = []
+        for k in (0, 40, 99):
+            f = xspec.impulse_series(s, dt, g, H, S.P[k], S.nfr * save, save, True)
+            f = (S.Ks @ f.T).T
+            e.append(np.linalg.norm(R[k] - f) / np.linalg.norm(f))
+        print(f"  {nm}: save {save}, {S.nfr} frames, all 100 channels in {t1:.1f} s; relative "
+              f"difference from the full integrator (channels 0, 40, 99) "
+              + ", ".join(f"{v:.1e}" for v in e), flush=True)
+
+
+def cmd_rank(a):
+    from scipy.stats import spearmanr
+    S = Setup(a.nvert)
+    print(f"  reduced solve: {len(S.sub)} vertices, {a.maxfun} evaluations, rank 20")
+    print(f"  {'medium':<26s}{'full score':>20s}{'cheap fit':>11s}{'held-out':>10s}   seconds imp/fft/solve")
+    rows = []
+    for nm, x, sim, sd in KNOWN:
+        r = S.score(x, a.maxfun); rows.append((sim, r["rho"], r["held"]))
+        print(f"  {nm:<26s}{sim:>10.4f} +- {sd:.4f}{r['rho']:>11.5f}{r['held']:>10.5f}   "
+              f"{r['t_imp']}/{r['t_fft']}/{r['t_solve']}", flush=True)
+    A = np.array(rows)
+    for j, nm in ((1, "cheap fit"), (2, "held-out")):
+        print(f"  {nm} against the full score, 10 media: Spearman {spearmanr(A[:, 0], A[:, j]).statistic:+.3f}, "
+              f"Pearson {np.corrcoef(A[:, 0], A[:, j])[0, 1]:+.3f}")
+
+
+def cmd_search(a):
+    from scipy.optimize import minimize
+    from scipy.stats import norm, qmc
+    from sklearn.gaussian_process import GaussianProcessRegressor as GP
+    from sklearn.gaussian_process.kernels import Matern, ConstantKernel, WhiteKernel
+    S = Setup(a.nvert)
+    done = [json.loads(l) for l in open(a.out)] if os.path.exists(a.out) else []
+    start = [k[1] for k in KNOWN]
+    start += (qmc.scale(qmc.Sobol(6, seed=a.seed).random(64), -LIM, LIM)[:a.initial]).round(4).tolist()
+    rng = np.random.default_rng(a.seed)
+    t0 = time.time()
+    while len(done) < a.evals:
+        n = len(done)
+        if n < len(start):
+            x, how = start[n], "start"
+        else:
+            X = np.array([d["x"] for d in done]) / LIM
+            y = np.array([d["rho"] for d in done])
+            m, s = y.mean(), y.std()
+            gp = GP(ConstantKernel(1.0, (1e-2, 1e3)) * Matern(np.ones(6), (0.05, 50), nu=2.5)
+                    + WhiteKernel(1e-4, (1e-8, 1e-1)), n_restarts_optimizer=1, random_state=n)
+            gp.fit(X, (y - m) / s)
+            best = ((y - m) / s).max()
+
+            def ei(q):
+                mu, sd = gp.predict(np.atleast_2d(q), return_std=True)
+                sd = np.maximum(sd, 1e-9); z = (mu - best) / sd
+                return (mu - best) * norm.cdf(z) + sd * norm.pdf(z)
+            C = np.concatenate([rng.uniform(-1, 1, (4000, 6)),
+                                np.clip(X[np.argsort(-y)[:5]].repeat(200, 0)
+                                        + rng.normal(0, .1, (1000, 6)), -1, 1)])
+            v = ei(C)
+            tops = [C[i] for i in np.argsort(-v)[:4]]
+            res = [minimize(lambda q: -np.log(ei(q)[0] + 1e-300), q0, bounds=[(-1, 1)] * 6,
+                            method="L-BFGS-B", options=dict(maxiter=30)) for q0 in tops]
+            q = min(res, key=lambda r: r.fun).x
+            x, how = (q * LIM).round(4).tolist(), "bo"
+        r = S.score(x, a.maxfun); r.update(n=n, how=how)
+        done.append(r)
+        with open(a.out, "a") as fh:
+            fh.write(json.dumps(r) + "\n")
+        b = max(done, key=lambda d: d["rho"])
+        print(f"  {n:4d} {how:5s} {np.round(r['x'], 2)}  fit {r['rho']:.5f} held {r['held']:.5f} | best {b['rho']:.5f} "
+              f"(n {b['n']}) uniform {done[0]['rho']:.5f}  [{(time.time() - t0) / 60:.0f} min]", flush=True)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("cmd", choices=("check", "rank", "search"))
+    ap.add_argument("--nvert", type=int, default=600)
+    ap.add_argument("--maxfun", type=int, default=60)
+    ap.add_argument("--evals", type=int, default=250)
+    ap.add_argument("--initial", type=int, default=40)
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--out", default=os.path.join(ROOT, "docs/framing/sessions/logs/1/search.jsonl"))
+    a = ap.parse_args()
+    dict(check=cmd_check, rank=cmd_rank, search=cmd_search)[a.cmd](a)
+
+
+if __name__ == "__main__":
+    main()
