@@ -1,0 +1,6 @@
+250 candidates; uniform: fit 0.79760, held-out 0.76943
+gm_c1 (by rho, candidate 122): fit 0.80188, held-out 0.77932  speed:myelin=0.1724,speed:thickness=0.1115,speed:sulc=-0.0612,damping:myelin=0.4500,damping:thickness=0.4500,damping:sulc=-0.4500
+gm_c2 (by rho, candidate 246): fit 0.80164, held-out 0.77665  speed:myelin=0.0655,speed:thickness=0.0172,speed:sulc=-0.0614,damping:myelin=0.0031,damping:thickness=-0.2874,damping:sulc=0.3223
+gm_c3 (by rho, candidate 238): fit 0.80151, held-out 0.77657  speed:myelin=0.1009,speed:thickness=0.0726,speed:sulc=-0.0704,damping:myelin=0.0275,damping:thickness=-0.1614,damping:sulc=0.2176
+gm_c4 (by held, candidate 217): fit 0.79966, held-out 0.77838  speed:myelin=0.2357,speed:thickness=0.1338,speed:sulc=-0.1065,damping:myelin=0.3940,damping:thickness=0.4473,damping:sulc=0.0194
+gm_c5 (by held, candidate 205): fit 0.79663, held-out 0.77826  speed:myelin=0.2953,speed:thickness=0.2135,speed:sulc=-0.0493,damping:myelin=0.4500,damping:thickness=0.4500,damping:sulc=0.4500

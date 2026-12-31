@@ -1,0 +1,107 @@
+[
+ {
+  "tag": "gm_c1",
+  "coefs": "speed:myelin=0.1724,speed:thickness=0.1115,speed:sulc=-0.0612,damping:myelin=0.4500,damping:thickness=0.4500,damping:sulc=-0.4500",
+  "x": [
+   0.1724,
+   0.1115,
+   -0.0612,
+   0.45,
+   0.45,
+   -0.45
+  ],
+  "rho": 0.8018769605267746,
+  "held": 0.7793168161212767,
+  "save": 18,
+  "t_imp": 44.9,
+  "t_fft": 2.2,
+  "t_solve": 77.5,
+  "n": 122,
+  "how": "bo",
+  "by": "rho"
+ },
+ {
+  "tag": "gm_c2",
+  "coefs": "speed:myelin=0.0655,speed:thickness=0.0172,speed:sulc=-0.0614,damping:myelin=0.0031,damping:thickness=-0.2874,damping:sulc=0.3223",
+  "x": [
+   0.0655,
+   0.0172,
+   -0.0614,
+   0.0031,
+   -0.2874,
+   0.3223
+  ],
+  "rho": 0.8016389798528005,
+  "held": 0.7766465230070011,
+  "save": 14,
+  "t_imp": 36.0,
+  "t_fft": 2.2,
+  "t_solve": 66.1,
+  "n": 246,
+  "how": "bo",
+  "by": "rho"
+ },
+ {
+  "tag": "gm_c3",
+  "coefs": "speed:myelin=0.1009,speed:thickness=0.0726,speed:sulc=-0.0704,damping:myelin=0.0275,damping:thickness=-0.1614,damping:sulc=0.2176",
+  "x": [
+   0.1009,
+   0.0726,
+   -0.0704,
+   0.0275,
+   -0.1614,
+   0.2176
+  ],
+  "rho": 0.8015059933319296,
+  "held": 0.7765692802886642,
+  "save": 16,
+  "t_imp": 40.4,
+  "t_fft": 2.2,
+  "t_solve": 66.6,
+  "n": 238,
+  "how": "bo",
+  "by": "rho"
+ },
+ {
+  "tag": "gm_c4",
+  "coefs": "speed:myelin=0.2357,speed:thickness=0.1338,speed:sulc=-0.1065,damping:myelin=0.3940,damping:thickness=0.4473,damping:sulc=0.0194",
+  "x": [
+   0.2357,
+   0.1338,
+   -0.1065,
+   0.394,
+   0.4473,
+   0.0194
+  ],
+  "rho": 0.7996640226816751,
+  "held": 0.7783807395528872,
+  "save": 22,
+  "t_imp": 60.3,
+  "t_fft": 3.2,
+  "t_solve": 87.3,
+  "n": 217,
+  "how": "bo",
+  "by": "held"
+ },
+ {
+  "tag": "gm_c5",
+  "coefs": "speed:myelin=0.2953,speed:thickness=0.2135,speed:sulc=-0.0493,damping:myelin=0.4500,damping:thickness=0.4500,damping:sulc=0.4500",
+  "x": [
+   0.2953,
+   0.2135,
+   -0.0493,
+   0.45,
+   0.45,
+   0.45
+  ],
+  "rho": 0.7966286662902964,
+  "held": 0.7782634746493469,
+  "save": 25,
+  "t_imp": 76.7,
+  "t_fft": 3.0,
+  "t_solve": 68.2,
+  "n": 205,
+  "how": "bo",
+  "by": "held"
+ }
+]
