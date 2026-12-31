@@ -1,0 +1,6 @@
+  nobp_sm6_s3_seed1_box: 100 pieces; parcels that are no piece's majority: none; piece purity min 0.50, median 1.00
+    0.0045 Hz done
+    0.0076 Hz done
+    0.0106 Hz done
+    0.0151 Hz done
+    0.0212 Hz done
