@@ -4,3 +4,15 @@
     0.0106 Hz done
     0.0151 Hz done
     0.0212 Hz done
+    0.0288 Hz done
+    0.0409 Hz done
+    0.0590 Hz done
+    0.0848 Hz done
+    0.1226 Hz done
+    0.1756 Hz done
+    0.2513 Hz done
+    0.3452 Hz done
+    0.4936 Hz done
+  groups' credits against the total: worst error 7.6e-16 of the summed parts
+  wrote /home/user/CCFD/results/input_zones_nobp_sm6_s3_seed1_box.npz
+  against the kept splits: up-gradient cosine r 1.000000, power r 1.000000

@@ -1,0 +1,169 @@
+nobp_sm6_s3_grad_box: 150 patches, 100 input pieces, 14 frequencies
+slow: 0.0045-0.0409 Hz (7 bins); fast: 0.0848-0.4936 Hz (6 bins)
+controls in brackets: range over 3 random and 3 timing-only inputs
+
+1. How far away each patch's contributing pieces are (mm along the surface, patch centre to piece edge; medians over patches, weighted by size of contribution)
+   all pieces weighted equally: median patch 111 mm; share of pieces < 40 mm 9%, > 80 mm 70%
+   Hz      cyc/dec  mean distance        pushing with / against flow   opposing share    share < 40 mm      share > 80 mm      independent: mean
+   0.0045   0.04    91 (75-78)           92 / 103                       17% (23%-28%)     20% (28%-30%)      56% (41%-43%)      69
+   0.0076   0.06    91 (75-78)           91 / 102                       17% (20%-30%)     21% (27%-29%)      55% (42%-43%)      69
+   0.0106   0.09    91 (77-82)           90 / 100                       18% (26%-30%)     21% (26%-29%)      54% (44%-46%)      70
+   0.0151   0.13    90 (78-84)           90 / 98                       18% (26%-33%)     22% (26%-28%)      52% (43%-47%)      71
+   0.0212   0.18    85 (80-86)           87 / 96                       19% (29%-33%)     23% (26%-27%)      50% (46%-49%)      72
+   0.0288   0.24    84 (83-92)           86 / 96                       21% (28%-34%)     24% (22%-25%)      49% (47%-53%)      73
+   0.0409   0.34    86 (87-97)           89 / 102                       23% (37%-39%)     23% (20%-23%)      50% (50%-57%)      76
+   0.0590   0.49    91 (88-98)           86 / 115                       28% (33%-39%)     22% (19%-23%)      52% (52%-59%)      71
+   0.0848   0.71    86 (86-95)           71 / 116                       34% (34%-39%)     25% (20%-23%)      48% (50%-55%)      70
+   0.1226   1.02    88 (85-91)           73 / 112                       37% (31%-37%)     25% (21%-26%)      51% (48%-54%)      74
+   0.1756   1.46    83 (83-93)           71 / 104                       39% (34%-36%)     26% (21%-25%)      49% (49%-54%)      72
+   0.2513   2.09    84 (86-92)           73 / 106                       38% (34%-37%)     25% (21%-23%)      51% (51%-55%)      72
+   0.3452   2.88    84 (85-93)           69 / 104                       39% (34%-37%)     26% (20%-24%)      50% (50%-54%)      70
+   0.4936   4.11    80 (82-87)           67 / 113                       32% (33%-36%)     29% (23%-26%)      46% (48%-51%)      66
+   mean distance by how the patch's flow is made (patch-frequency pairs, fitted input)
+     slow: single source 75 mm (n=318), reinforcing 96 mm (n=568), cancelling 81 mm (n=82), other 100 mm (n=82)
+     fast: single source 79 mm (n=198), reinforcing 97 mm (n=160), cancelling 84 mm (n=412), other 86 mm (n=130)
+
+2. Zones of influence, pathway groups. size: the group's share of all contributions at a patch, mean over patches. dist: size-weighted mean distance (mm), with the plain mean over patches. push: signed share, + with the patch's net flow, - against. overlap: -1 opposed to +1 in step with the other groups' waves. near < 40 mm, far > 80 mm
+   LGN_V1          17 pieces  1424 mm2, input power 21% slow 15% fast; 24 near and 101 far patches, plain distance 108 mm
+     slow: size 43% (17%..22%), dist 87 (59-64); near size 69% (47%..57%), far 32% (8%..11%); push near +0.69 (+0.37..+0.54), far +0.30 (-0.02..+0.01); overlap near +0.16 (-0.07..+0.18), far +0.25 (-0.03..+0.13)
+     fast: size 15% (9%..16%), dist 70 (66-80); near size 38% (25%..38%), far 9% (5%..9%); push near +0.30 (+0.13..+0.31), far -0.00 (-0.00..+0.03); overlap near -0.15 (-0.08..+0.04), far -0.22 (-0.09..+0.07)
+   MGv_A1           1 pieces   103 mm2, input power 1% slow 4% fast; 14 near and 98 far patches, plain distance 100 mm
+     slow: size 1% (1%..2%), dist 89 (79-89); near size 1% (2%..5%), far 1% (1%..1%); push near -0.00 (+0.01..+0.03), far -0.00 (-0.00..+0.00); overlap near -0.18 (-0.04..+0.08), far -0.13 (-0.08..+0.04)
+     fast: size 4% (2%..5%), dist 76 (73-89); near size 12% (3%..15%), far 3% (1%..3%); push near +0.04 (+0.01..+0.12), far +0.00 (+0.00..+0.00); overlap near -0.21 (-0.06..+0.09), far -0.06 (-0.05..+0.07)
+   VPL_S1          29 pieces  2650 mm2, input power 25% slow 31% fast; 44 near and 56 far patches, plain distance 66 mm
+     slow: size 27% (19%..24%), dist 50 (37-42); near size 43% (39%..46%), far 16% (6%..10%); push near +0.38 (+0.30..+0.39), far +0.14 (-0.05..-0.03); overlap near +0.50 (-0.03..+0.09), far +0.40 (-0.00..+0.09)
+     fast: size 26% (18%..23%), dist 49 (46-52); near size 43% (28%..40%), far 16% (9%..14%); push near +0.38 (+0.21..+0.36), far -0.01 (-0.02..+0.07); overlap near -0.25 (-0.09..+0.09), far -0.25 (-0.10..+0.08)
+   VPI_S2          17 pieces  1500 mm2, input power 14% slow 12% fast; 33 near and 73 far patches, plain distance 78 mm
+     slow: size 11% (8%..13%), dist 56 (51-56); near size 21% (17%..27%), far 6% (5%..7%); push near +0.11 (+0.12..+0.24), far +0.04 (+0.01..+0.03); overlap near +0.57 (-0.04..+0.01), far +0.49 (-0.05..+0.01)
+     fast: size 14% (9%..15%), dist 56 (55-64); near size 28% (18%..26%), far 8% (6%..11%); push near +0.21 (+0.13..+0.21), far +0.01 (-0.00..+0.08); overlap near -0.20 (-0.08..+0.05), far -0.15 (-0.11..+0.05)
+   VPMpc_taste      4 pieces   331 mm2, input power 3% slow 5% fast; 20 near and 94 far patches, plain distance 101 mm
+     slow: size 1% (2%..4%), dist 78 (74-80); near size 2% (4%..7%), far 1% (1%..3%); push near +0.00 (+0.02..+0.05), far -0.00 (+0.00..+0.01); overlap near +0.04 (-0.04..+0.05), far +0.05 (-0.03..+0.07)
+     fast: size 5% (3%..5%), dist 75 (78-87); near size 12% (5%..9%), far 4% (2%..4%); push near +0.07 (+0.01..+0.05), far -0.00 (-0.00..+0.02); overlap near -0.08 (-0.08..+0.06), far -0.13 (-0.06..+0.07)
+   olfactory        1 pieces   128 mm2, input power 1% slow 0% fast; 18 near and 102 far patches, plain distance 106 mm
+     slow: size 0% (1%..1%), dist 81 (78-87); near size 1% (1%..3%), far 0% (0%..1%); push near -0.00 (+0.01..+0.02), far -0.00 (+0.00..+0.00); overlap near +0.03 (-0.03..+0.04), far +0.03 (-0.02..+0.06)
+     fast: size 1% (1%..2%), dist 76 (82-91); near size 2% (1%..4%), far 0% (1%..2%); push near +0.01 (-0.00..+0.03), far +0.00 (-0.00..+0.01); overlap near +0.10 (-0.07..+0.09), far -0.00 (-0.03..+0.03)
+   AVAM_retrospl    9 pieces   844 mm2, input power 10% slow 20% fast; 38 near and 63 far patches, plain distance 70 mm
+     slow: size 8% (9%..14%), dist 54 (41-45); near size 14% (21%..31%), far 6% (4%..7%); push near +0.11 (+0.12..+0.24), far +0.04 (-0.02..+0.00); overlap near +0.49 (-0.07..+0.06), far +0.53 (-0.04..+0.02)
+     fast: size 20% (13%..30%), dist 49 (48-56); near size 38% (24%..49%), far 11% (7%..20%); push near +0.32 (+0.16..+0.45), far +0.01 (+0.01..+0.12); overlap near -0.29 (-0.02..+0.03), far -0.17 (-0.04..+0.03)
+   amygdala        22 pieces  2427 mm2, input power 25% slow 14% fast; 34 near and 75 far patches, plain distance 80 mm
+     slow: size 8% (31%..36%), dist 52 (50-56); near size 18% (62%..67%), far 4% (13%..19%); push near -0.02 (+0.61..+0.65), far -0.04 (+0.03..+0.11); overlap near -0.52 (-0.05..+0.07), far -0.62 (-0.03..+0.15)
+     fast: size 15% (22%..31%), dist 53 (55-60); near size 33% (41%..54%), far 8% (11%..20%); push near +0.28 (+0.33..+0.50), far -0.04 (+0.03..+0.12); overlap near -0.26 (-0.04..+0.03), far -0.19 (-0.05..+0.02)
+
+2. Zones of influence, parcels. size: the group's share of all contributions at a patch, mean over patches. dist: size-weighted mean distance (mm), with the plain mean over patches. push: signed share, + with the patch's net flow, - against. overlap: -1 opposed to +1 in step with the other groups' waves. near < 40 mm, far > 80 mm
+   V1              17 pieces  1424 mm2, input power 21% slow 15% fast; 24 near and 101 far patches, plain distance 108 mm
+     slow: size 37% (14%..18%), dist 86 (60-64); near size 61% (39%..45%), far 27% (7%..9%); push near +0.61 (+0.32..+0.43), far +0.25 (-0.02..+0.00); overlap near +0.16 (-0.07..+0.18), far +0.25 (-0.03..+0.13)
+     fast: size 12% (7%..11%), dist 69 (65-79); near size 30% (19%..28%), far 6% (4%..7%); push near +0.24 (+0.10..+0.23), far -0.00 (-0.00..+0.02); overlap near -0.15 (-0.08..+0.04), far -0.22 (-0.09..+0.07)
+   A1               1 pieces   103 mm2, input power 1% slow 4% fast; 14 near and 98 far patches, plain distance 100 mm
+     slow: size 1% (1%..1%), dist 89 (79-88); near size 1% (2%..4%), far 0% (1%..1%); push near -0.00 (+0.01..+0.02), far -0.00 (-0.00..+0.00); overlap near -0.18 (-0.04..+0.08), far -0.13 (-0.08..+0.04)
+     fast: size 3% (1%..4%), dist 79 (75-89); near size 8% (2%..10%), far 2% (1%..2%); push near +0.02 (+0.00..+0.08), far +0.00 (+0.00..+0.00); overlap near -0.21 (-0.06..+0.09), far -0.06 (-0.05..+0.07)
+   3a               6 pieces   506 mm2, input power 5% slow 9% fast; 37 near and 64 far patches, plain distance 73 mm
+     slow: size 5% (3%..4%), dist 57 (48-54); near size 7% (6%..8%), far 3% (1%..2%); push near +0.06 (+0.04..+0.06), far +0.02 (-0.01..-0.00); overlap near +0.59 (-0.02..+0.06), far +0.47 (-0.04..+0.07)
+     fast: size 7% (3%..6%), dist 62 (57-60); near size 10% (6%..10%), far 5% (2%..4%); push near +0.08 (+0.03..+0.06), far +0.00 (+0.00..+0.02); overlap near -0.13 (-0.05..+0.08), far -0.12 (-0.03..+0.09)
+   3b               7 pieces   695 mm2, input power 6% slow 8% fast; 35 near and 69 far patches, plain distance 75 mm
+     slow: size 6% (5%..7%), dist 55 (45-51); near size 12% (12%..14%), far 3% (2%..3%); push near +0.10 (+0.09..+0.11), far +0.02 (-0.02..-0.01); overlap near +0.41 (-0.05..+0.08), far +0.35 (-0.04..+0.05)
+     fast: size 10% (5%..9%), dist 57 (57-60); near size 18% (7%..15%), far 6% (3%..6%); push near +0.16 (+0.05..+0.12), far +0.00 (-0.00..+0.02); overlap near -0.08 (-0.09..+0.09), far -0.10 (-0.07..+0.09)
+   1                6 pieces   638 mm2, input power 5% slow 4% fast; 31 near and 68 far patches, plain distance 73 mm
+     slow: size 5% (4%..6%), dist 58 (48-52); near size 9% (9%..12%), far 3% (2%..3%); push near +0.09 (+0.08..+0.11), far +0.03 (-0.01..-0.00); overlap near +0.40 (-0.08..+0.06), far +0.38 (-0.03..+0.05)
+     fast: size 4% (3%..6%), dist 60 (56-63); near size 7% (5%..10%), far 3% (2%..4%); push near +0.06 (+0.03..+0.09), far -0.00 (-0.00..+0.01); overlap near -0.12 (-0.08..+0.06), far -0.12 (-0.09..+0.05)
+   2               10 pieces   812 mm2, input power 9% slow 10% fast; 32 near and 77 far patches, plain distance 80 mm
+     slow: size 8% (4%..7%), dist 62 (50-54); near size 15% (10%..14%), far 6% (2%..3%); push near +0.14 (+0.06..+0.10), far +0.06 (-0.01..-0.01); overlap near +0.51 (-0.04..+0.01), far +0.50 (-0.04..+0.05)
+     fast: size 6% (4%..6%), dist 64 (60-66); near size 10% (7%..11%), far 4% (3%..4%); push near +0.03 (+0.03..+0.08), far -0.01 (-0.01..+0.01); overlap near -0.31 (-0.13..+0.07), far -0.27 (-0.07..+0.07)
+   OP1              3 pieces   296 mm2, input power 2% slow 3% fast; 19 near and 93 far patches, plain distance 91 mm
+     slow: size 2% (2%..3%), dist 64 (65-70); near size 5% (4%..7%), far 1% (1%..2%); push near +0.03 (+0.02..+0.05), far +0.01 (-0.00..+0.01); overlap near +0.33 (-0.09..+0.04), far +0.31 (-0.09..+0.07)
+     fast: size 3% (3%..4%), dist 72 (69-76); near size 8% (8%..9%), far 2% (2%..3%); push near +0.05 (+0.04..+0.07), far -0.00 (-0.00..+0.01); overlap near -0.16 (-0.12..+0.11), far -0.08 (-0.09..+0.05)
+   OP2-3            3 pieces   215 mm2, input power 2% slow 1% fast; 16 near and 98 far patches, plain distance 97 mm
+     slow: size 1% (1%..2%), dist 70 (69-79); near size 3% (3%..4%), far 1% (1%..1%); push near +0.02 (+0.01..+0.03), far +0.00 (+0.00..+0.00); overlap near +0.31 (-0.01..+0.04), far +0.30 (-0.03..+0.03)
+     fast: size 2% (1%..2%), dist 74 (78-88); near size 5% (2%..5%), far 1% (1%..2%); push near +0.03 (+0.01..+0.03), far +0.00 (-0.00..+0.01); overlap near +0.11 (-0.05..+0.10), far +0.04 (-0.02..+0.02)
+   OP4              1 pieces   133 mm2, input power 1% slow 1% fast; 14 near and 96 far patches, plain distance 97 mm
+     slow: size 2% (1%..3%), dist 70 (69-86); near size 7% (4%..8%), far 1% (1%..2%); push near +0.07 (+0.01..+0.07), far +0.01 (-0.01..+0.01); overlap near +0.52 (-0.19..+0.06), far +0.48 (-0.12..+0.11)
+     fast: size 3% (2%..3%), dist 76 (77-85); near size 7% (5%..8%), far 2% (2%..2%); push near +0.06 (+0.02..+0.06), far +0.00 (-0.00..+0.01); overlap near +0.10 (-0.13..+0.09), far -0.03 (-0.09..+0.03)
+   Ig               1 pieces    72 mm2, input power 1% slow 0% fast; 14 near and 102 far patches, plain distance 103 mm
+     slow: size 1% (1%..1%), dist 82 (82-93); near size 1% (1%..3%), far 0% (0%..1%); push near +0.01 (+0.00..+0.03), far +0.00 (-0.00..+0.01); overlap near +0.24 (-0.04..+0.14), far +0.26 (-0.07..+0.11)
+     fast: size 1% (1%..1%), dist 83 (84-95); near size 2% (1%..2%), far 0% (0%..1%); push near +0.01 (-0.00..+0.01), far +0.00 (-0.00..+0.00); overlap near +0.13 (-0.11..+0.08), far +0.06 (-0.04..+0.00)
+   PoI1             3 pieces   287 mm2, input power 2% slow 2% fast; 21 near and 90 far patches, plain distance 95 mm
+     slow: size 2% (2%..4%), dist 67 (68-72); near size 5% (6%..8%), far 1% (2%..3%); push near +0.01 (+0.04..+0.07), far +0.00 (+0.01..+0.01); overlap near +0.36 (-0.01..+0.09), far +0.35 (-0.06..+0.04)
+     fast: size 3% (2%..4%), dist 74 (75-81); near size 6% (4%..8%), far 2% (1%..3%); push near +0.04 (+0.02..+0.06), far +0.00 (-0.00..+0.01); overlap near -0.02 (-0.06..+0.06), far -0.03 (-0.07..+0.05)
+   PoI2             4 pieces   286 mm2, input power 3% slow 3% fast; 23 near and 93 far patches, plain distance 96 mm
+     slow: size 2% (2%..3%), dist 72 (75-84); near size 4% (3%..5%), far 1% (1%..2%); push near +0.02 (+0.02..+0.03), far +0.01 (+0.00..+0.01); overlap near +0.36 (-0.05..+0.06), far +0.34 (-0.09..+0.06)
+     fast: size 3% (2%..3%), dist 74 (78-84); near size 7% (4%..5%), far 2% (1%..2%); push near +0.05 (+0.01..+0.03), far +0.00 (-0.00..+0.01); overlap near +0.02 (-0.06..+0.06), far -0.05 (-0.06..+0.06)
+   PI               2 pieces   210 mm2, input power 1% slow 1% fast; 19 near and 98 far patches, plain distance 102 mm
+     slow: size 1% (1%..2%), dist 72 (71-85); near size 2% (2%..5%), far 0% (0%..2%); push near -0.01 (+0.01..+0.04), far -0.00 (+0.00..+0.01); overlap near +0.12 (-0.05..+0.02), far +0.13 (-0.06..+0.02)
+     fast: size 1% (1%..3%), dist 88 (77-90); near size 3% (3%..5%), far 1% (1%..2%); push near +0.01 (+0.01..+0.04), far +0.00 (-0.00..+0.01); overlap near -0.02 (-0.01..+0.12), far -0.00 (-0.02..+0.08)
+   AAIC             2 pieces   156 mm2, input power 1% slow 1% fast; 16 near and 101 far patches, plain distance 106 mm
+     slow: size 0% (1%..2%), dist 82 (78-87); near size 1% (2%..4%), far 0% (1%..1%); push near +0.00 (+0.01..+0.03), far +0.00 (+0.00..+0.01); overlap near +0.02 (-0.04..+0.04), far +0.05 (-0.00..+0.04)
+     fast: size 1% (1%..2%), dist 81 (85-91); near size 3% (2%..4%), far 1% (1%..2%); push near +0.02 (+0.00..+0.03), far +0.00 (-0.00..+0.01); overlap near +0.08 (-0.06..+0.15), far -0.04 (-0.07..+0.05)
+   AVI              2 pieces   175 mm2, input power 2% slow 4% fast; 18 near and 97 far patches, plain distance 106 mm
+     slow: size 0% (1%..2%), dist 84 (84-86); near size 1% (2%..3%), far 0% (1%..1%); push near +0.00 (+0.01..+0.02), far -0.00 (-0.00..+0.01); overlap near +0.05 (-0.03..+0.07), far +0.04 (-0.10..+0.09)
+     fast: size 3% (1%..3%), dist 79 (85-94); near size 7% (2%..5%), far 2% (1%..2%); push near +0.04 (-0.00..+0.02), far -0.00 (-0.00..+0.01); overlap near -0.03 (-0.09..+0.02), far -0.09 (-0.04..+0.03)
+   Pir              1 pieces   128 mm2, input power 1% slow 0% fast; 18 near and 102 far patches, plain distance 106 mm
+     slow: size 0% (0%..1%), dist 82 (79-88); near size 0% (1%..2%), far 0% (0%..1%); push near -0.00 (+0.01..+0.01), far -0.00 (+0.00..+0.00); overlap near +0.03 (-0.03..+0.04), far +0.03 (-0.02..+0.06)
+     fast: size 1% (0%..2%), dist 79 (83-93); near size 1% (1%..3%), far 0% (0%..1%); push near +0.01 (-0.00..+0.02), far +0.00 (-0.00..+0.00); overlap near +0.10 (-0.07..+0.09), far -0.00 (-0.03..+0.03)
+   RSC              4 pieces   400 mm2, input power 5% slow 16% fast; 27 near and 82 far patches, plain distance 85 mm
+     slow: size 3% (4%..6%), dist 73 (48-56); near size 5% (13%..17%), far 3% (2%..3%); push near -0.04 (+0.03..+0.12), far -0.02 (-0.01..-0.00); overlap near -0.27 (-0.12..+0.08), far -0.25 (-0.18..+0.03)
+     fast: size 13% (6%..22%), dist 61 (59-66); near size 29% (14%..42%), far 8% (4%..15%); push near +0.27 (+0.08..+0.40), far +0.02 (-0.01..+0.09); overlap near -0.24 (-0.05..+0.06), far -0.12 (-0.02..+0.02)
+   ProS             2 pieces   164 mm2, input power 2% slow 1% fast; 15 near and 106 far patches, plain distance 113 mm
+     slow: size 2% (1%..2%), dist 95 (72-78); near size 3% (4%..8%), far 1% (1%..1%); push near +0.03 (+0.03..+0.07), far +0.01 (-0.00..+0.00); overlap near +0.28 (-0.05..+0.05), far +0.33 (-0.06..+0.04)
+     fast: size 2% (2%..2%), dist 77 (77-92); near size 5% (4%..6%), far 1% (1%..2%); push near +0.04 (+0.02..+0.05), far -0.00 (-0.00..+0.00); overlap near +0.02 (-0.02..+0.10), far -0.04 (-0.03..+0.02)
+   PreS             3 pieces   280 mm2, input power 3% slow 3% fast; 19 near and 99 far patches, plain distance 99 mm
+     slow: size 8% (3%..7%), dist 81 (62-70); near size 18% (11%..20%), far 6% (2%..4%); push near +0.15 (+0.05..+0.14), far +0.06 (-0.00..+0.01); overlap near +0.54 (-0.07..+0.13), far +0.60 (-0.12..+0.13)
+     fast: size 4% (3%..6%), dist 70 (68-75); near size 11% (9%..15%), far 2% (2%..4%); push near +0.07 (+0.06..+0.12), far -0.01 (+0.01..+0.02); overlap near -0.21 (-0.06..+0.09), far -0.17 (-0.05..+0.06)
+   OFC              4 pieces   605 mm2, input power 4% slow 4% fast; 17 near and 106 far patches, plain distance 115 mm
+     slow: size 5% (10%..13%), dist 82 (72-81); near size 13% (22%..36%), far 3% (6%..8%); push near -0.00 (+0.21..+0.35), far -0.02 (+0.01..+0.04); overlap near -0.31 (-0.00..+0.07), far -0.65 (-0.00..+0.12)
+     fast: size 6% (8%..12%), dist 78 (72-85); near size 20% (21%..29%), far 4% (4%..8%); push near +0.15 (+0.20..+0.28), far -0.01 (+0.01..+0.04); overlap near -0.18 (-0.12..+0.09), far -0.13 (-0.07..+0.07)
+   pOFC             2 pieces   204 mm2, input power 4% slow 1% fast; 13 near and 111 far patches, plain distance 115 mm
+     slow: size 2% (1%..4%), dist 91 (82-88); near size 4% (4%..9%), far 1% (1%..3%); push near +0.02 (+0.02..+0.08), far +0.01 (-0.00..+0.02); overlap near -0.20 (-0.09..+0.06), far +0.13 (-0.10..+0.11)
+     fast: size 1% (1%..3%), dist 73 (84-91); near size 5% (3%..9%), far 1% (1%..3%); push near +0.03 (+0.01..+0.06), far +0.00 (-0.00..+0.01); overlap near -0.06 (-0.05..+0.01), far -0.05 (-0.06..+0.00)
+   25               1 pieces   165 mm2, input power 5% slow 1% fast; 8 near and 120 far patches, plain distance 128 mm
+     slow: size 2% (3%..12%), dist 93 (81-93); near size 12% (13%..44%), far 2% (2%..7%); push near +0.02 (+0.12..+0.44), far -0.01 (-0.00..+0.04); overlap near -0.25 (-0.09..+0.06), far -0.09 (-0.13..+0.06)
+     fast: size 1% (2%..5%), dist 94 (82-95); near size 5% (8%..17%), far 1% (1%..3%); push near +0.01 (+0.06..+0.15), far -0.00 (+0.00..+0.02); overlap near -0.16 (-0.10..+0.13), far -0.06 (-0.04..+0.07)
+   s32              1 pieces   162 mm2, input power 1% slow 2% fast; 11 near and 117 far patches, plain distance 130 mm
+     slow: size 1% (4%..6%), dist 95 (85-103); near size 5% (10%..15%), far 1% (2%..4%); push near +0.00 (+0.09..+0.13), far -0.01 (-0.00..+0.02); overlap near -0.17 (-0.01..+0.15), far -0.52 (-0.07..+0.16)
+     fast: size 3% (3%..6%), dist 88 (78-100); near size 14% (8%..24%), far 2% (2%..4%); push near +0.10 (+0.05..+0.23), far -0.00 (+0.00..+0.01); overlap near -0.16 (-0.07..+0.13), far -0.13 (-0.05..+0.04)
+   EC               2 pieces   160 mm2, input power 1% slow 1% fast; 11 near and 110 far patches, plain distance 108 mm
+     slow: size 0% (1%..2%), dist 74 (65-87); near size 2% (5%..6%), far 0% (0%..1%); push near +0.01 (+0.03..+0.04), far +0.00 (-0.00..+0.01); overlap near +0.00 (-0.07..+0.02), far +0.03 (-0.11..+0.01)
+     fast: size 1% (1%..2%), dist 83 (78-93); near size 4% (2%..6%), far 1% (1%..2%); push near +0.03 (-0.01..+0.05), far -0.00 (-0.00..+0.01); overlap near -0.10 (-0.08..+0.03), far -0.06 (-0.04..+0.03)
+   PeEc             4 pieces   340 mm2, input power 3% slow 1% fast; 15 near and 99 far patches, plain distance 103 mm
+     slow: size 1% (2%..4%), dist 67 (58-77); near size 2% (8%..11%), far 0% (1%..2%); push near +0.00 (+0.06..+0.10), far -0.00 (+0.00..+0.02); overlap near -0.06 (-0.03..+0.05), far -0.05 (-0.02..+0.06)
+     fast: size 2% (1%..4%), dist 78 (78-88); near size 5% (4%..9%), far 1% (1%..3%); push near +0.04 (+0.00..+0.05), far -0.00 (-0.00..+0.02); overlap near -0.05 (-0.05..+0.00), far -0.06 (-0.04..+0.03)
+   TGv              2 pieces   247 mm2, input power 2% slow 1% fast; 13 near and 110 far patches, plain distance 112 mm
+     slow: size 1% (2%..3%), dist 102 (78-81); near size 2% (9%..11%), far 1% (1%..2%); push near -0.01 (+0.06..+0.09), far -0.01 (+0.01..+0.01); overlap near -0.26 (-0.02..+0.05), far -0.28 (-0.04..+0.08)
+     fast: size 2% (2%..4%), dist 87 (87-97); near size 8% (6%..10%), far 2% (2%..3%); push near +0.04 (+0.01..+0.08), far -0.00 (+0.00..+0.01); overlap near -0.29 (-0.18..+0.02), far -0.04 (-0.06..+0.03)
+   TGd              6 pieces   546 mm2, input power 4% slow 2% fast; 17 near and 103 far patches, plain distance 105 mm
+     slow: size 1% (3%..5%), dist 76 (65-74); near size 2% (8%..14%), far 0% (1%..3%); push near -0.02 (+0.07..+0.13), far -0.00 (+0.01..+0.02); overlap near -0.14 (-0.04..+0.03), far -0.08 (-0.02..+0.07)
+     fast: size 2% (2%..5%), dist 78 (75-85); near size 7% (6%..12%), far 2% (1%..4%); push near +0.03 (+0.03..+0.10), far -0.00 (-0.00..+0.01); overlap near -0.27 (-0.14..+0.08), far -0.06 (-0.06..+0.01)
+
+   Within each pathway group: its wave power when driven alone, over what its pieces would give without coherence (median patch and bin; >1 its pieces add up, <1 they cancel). In brackets the 3 timing-only controls
+     slow: LGN_V1 5.74 (0.82-0.96); MGv_A1 1.00 (1.00-1.00); VPL_S1 3.19 (0.96-1.03); VPI_S2 1.96 (0.94-0.95); VPMpc_taste 1.04 (0.99-1.00); olfactory 1.00 (1.00-1.00); AVAM_retrospl 0.80 (0.89-1.03); amygdala 1.29 (0.85-1.06)
+     fast: LGN_V1 1.70 (0.82-0.97); MGv_A1 1.00 (1.00-1.00); VPL_S1 1.35 (0.93-0.97); VPI_S2 1.46 (0.85-1.09); VPMpc_taste 1.94 (0.89-1.18); olfactory 1.00 (1.00-1.00); AVAM_retrospl 1.03 (0.93-1.11); amygdala 0.88 (0.80-0.99)
+
+3. Flow up the principal gradient. Per frequency: the flow's component up the gradient summed over patches, over the summed size of the flow (total = flow-weighted mean cosine); each group's credit adds to the total
+   Hz      total: fitted (controls) independent |    LGN_V1     MGv_A1     VPL_S1     VPI_S2  VPMpc_tas  olfactory  AVAM_retr   amygdala
+   0.0045  +0.32 (+0.07..+0.23) +0.11          |    +0.135     -0.000     +0.140     +0.049     +0.001     +0.001     +0.030     -0.038
+   0.0076  +0.32 (+0.07..+0.24) +0.11          |    +0.134     -0.000     +0.142     +0.051     +0.001     +0.001     +0.030     -0.036
+   0.0106  +0.33 (+0.03..+0.18) +0.10          |    +0.134     -0.000     +0.146     +0.053     +0.001     +0.001     +0.030     -0.033
+   0.0151  +0.34 (+0.07..+0.18) +0.10          |    +0.133     -0.000     +0.151     +0.055     +0.001     +0.001     +0.029     -0.028
+   0.0212  +0.35 (+0.05..+0.16) +0.09          |    +0.134     -0.000     +0.155     +0.054     -0.000     +0.000     +0.029     -0.023
+   0.0288  +0.34 (-0.05..+0.12) +0.08          |    +0.137     -0.001     +0.152     +0.048     -0.002     -0.000     +0.028     -0.021
+   0.0409  +0.30 (-0.02..+0.16) +0.07          |    +0.152     -0.001     +0.122     +0.030     -0.004     -0.001     +0.030     -0.026
+   0.0590  +0.25 (+0.04..+0.18) +0.07          |    +0.156     -0.001     +0.110     +0.014     -0.007     -0.001     +0.021     -0.038
+   0.0848  +0.26 (-0.05..+0.10) +0.07          |    +0.047     -0.004     +0.240     +0.067     -0.006     -0.001     +0.003     -0.087
+   0.1226  +0.14 (-0.03..+0.18) -0.03          |    +0.049     +0.012     +0.130     +0.059     +0.009     +0.001     -0.072     -0.052
+   0.1756  +0.12 (-0.04..+0.10) +0.02          |    +0.045     +0.018     +0.143     +0.030     -0.008     +0.002     -0.081     -0.028
+   0.2513  +0.12 (+0.11..+0.18) +0.15          |    +0.011     +0.005     +0.167     +0.031     -0.017     +0.000     -0.039     -0.040
+   0.3452  +0.20 (+0.07..+0.16) +0.15          |    +0.037     -0.000     +0.279     +0.022     -0.004     -0.001     -0.077     -0.056
+   0.4936  +0.25 (+0.13..+0.21) +0.17          |    +0.042     +0.004     +0.249     +0.037     -0.003     +0.001     -0.019     -0.061
+   all, slow: LGN_V1 +0.137 (+0.046..+0.066) ind +0.062; MGv_A1 -0.001 (+0.001..+0.003) ind +0.002; VPL_S1 +0.144 (+0.107..+0.168) ind +0.126; VPI_S2 +0.049 (+0.019..+0.039) ind +0.028; VPMpc_taste -0.000 (-0.008..-0.003) ind -0.003; olfactory +0.000 (-0.000..+0.001) ind +0.000; AVAM_retrospl +0.029 (+0.000..+0.008) ind +0.004; amygdala -0.029 (-0.128..-0.104) ind -0.127; TOTAL +0.329 (+0.079..+0.132) ind +0.092
+   all, fast: LGN_V1 +0.039 (+0.017..+0.042) ind +0.036; MGv_A1 +0.006 (+0.002..+0.008) ind +0.008; VPL_S1 +0.201 (+0.107..+0.140) ind +0.163; VPI_S2 +0.041 (+0.017..+0.039) ind +0.034; VPMpc_taste -0.005 (-0.004..+0.001) ind -0.003; olfactory +0.000 (+0.000..+0.001) ind +0.000; AVAM_retrospl -0.047 (-0.052..+0.000) ind -0.057; amygdala -0.054 (-0.085..-0.062) ind -0.095; TOTAL +0.181 (+0.041..+0.107) ind +0.088
+   fifth1, slow: LGN_V1 +0.194 (+0.098..+0.130) ind +0.152; MGv_A1 +0.001 (-0.011..-0.004) ind -0.006; VPL_S1 +0.197 (+0.241..+0.332) ind +0.286; VPI_S2 +0.040 (+0.011..+0.034) ind +0.024; VPMpc_taste -0.001 (-0.009..-0.002) ind -0.004; olfactory -0.000 (-0.003..+0.000) ind -0.001; AVAM_retrospl +0.026 (+0.002..+0.018) ind +0.012; amygdala -0.026 (-0.078..-0.058) ind -0.079; TOTAL +0.432 (+0.326..+0.372) ind +0.385
+   fifth1, fast: LGN_V1 +0.079 (+0.031..+0.076) ind +0.079; MGv_A1 -0.014 (-0.025..-0.003) ind -0.022; VPL_S1 +0.301 (+0.186..+0.264) ind +0.325; VPI_S2 +0.025 (+0.017..+0.047) ind +0.038; VPMpc_taste -0.006 (-0.005..+0.001) ind -0.003; olfactory -0.000 (-0.002..+0.002) ind -0.000; AVAM_retrospl -0.031 (-0.074..+0.023) ind -0.060; amygdala -0.031 (-0.059..-0.025) ind -0.060; TOTAL +0.323 (+0.158..+0.303) ind +0.297
+   fifth2, slow: LGN_V1 +0.087 (+0.025..+0.057) ind +0.045; MGv_A1 -0.001 (+0.008..+0.020) ind +0.013; VPL_S1 +0.164 (+0.185..+0.254) ind +0.229; VPI_S2 +0.064 (+0.039..+0.074) ind +0.064; VPMpc_taste -0.003 (-0.023..-0.011) ind -0.013; olfactory -0.000 (-0.003..-0.001) ind -0.001; AVAM_retrospl +0.015 (-0.042..-0.015) ind -0.033; amygdala -0.012 (-0.127..-0.093) ind -0.140; TOTAL +0.314 (+0.121..+0.253) ind +0.164
+   fifth2, fast: LGN_V1 -0.016 (+0.005..+0.027) ind +0.012; MGv_A1 +0.035 (+0.009..+0.046) ind +0.049; VPL_S1 +0.286 (+0.123..+0.184) ind +0.212; VPI_S2 +0.103 (+0.035..+0.081) ind +0.076; VPMpc_taste -0.026 (-0.013..-0.008) ind -0.017; olfactory -0.001 (-0.001..+0.003) ind -0.000; AVAM_retrospl -0.056 (-0.046..+0.002) ind -0.032; amygdala -0.016 (-0.080..-0.034) ind -0.065; TOTAL +0.308 (+0.061..+0.280) ind +0.235
+   fifth3, slow: LGN_V1 +0.184 (+0.073..+0.104) ind +0.104; MGv_A1 -0.002 (-0.002..+0.001) ind +0.000; VPL_S1 +0.164 (+0.130..+0.217) ind +0.171; VPI_S2 +0.065 (+0.034..+0.071) ind +0.051; VPMpc_taste +0.002 (-0.011..-0.002) ind -0.005; olfactory +0.001 (+0.000..+0.006) ind +0.001; AVAM_retrospl +0.045 (+0.013..+0.050) ind +0.025; amygdala -0.052 (-0.409..-0.350) ind -0.419; TOTAL +0.407 (-0.083..-0.037) ind -0.072
+   fifth3, fast: LGN_V1 +0.061 (+0.011..+0.063) ind +0.060; MGv_A1 +0.000 (-0.004..+0.003) ind -0.002; VPL_S1 +0.242 (+0.112..+0.204) ind +0.222; VPI_S2 +0.052 (+0.005..+0.034) ind +0.018; VPMpc_taste +0.005 (-0.004..+0.009) ind -0.001; olfactory +0.004 (-0.003..+0.007) ind +0.001; AVAM_retrospl -0.122 (-0.174..+0.005) ind -0.179; amygdala -0.092 (-0.190..-0.087) ind -0.171; TOTAL +0.151 (-0.095..+0.047) ind -0.053
+   fifth4, slow: LGN_V1 +0.142 (+0.035..+0.051) ind +0.042; MGv_A1 -0.002 (+0.002..+0.007) ind +0.003; VPL_S1 +0.129 (+0.055..+0.090) ind +0.059; VPI_S2 +0.070 (+0.012..+0.035) ind +0.024; VPMpc_taste +0.003 (-0.004..+0.002) ind +0.001; olfactory +0.001 (+0.001..+0.004) ind +0.001; AVAM_retrospl +0.057 (+0.014..+0.027) ind +0.022; amygdala -0.070 (-0.328..-0.222) ind -0.362; TOTAL +0.328 (-0.184..-0.045) ind -0.210
+   fifth4, fast: LGN_V1 +0.026 (+0.005..+0.025) ind +0.024; MGv_A1 +0.014 (+0.001..+0.018) ind +0.016; VPL_S1 +0.155 (+0.039..+0.065) ind +0.071; VPI_S2 +0.046 (+0.016..+0.052) ind +0.033; VPMpc_taste +0.002 (-0.001..+0.006) ind +0.006; olfactory -0.000 (-0.003..+0.003) ind +0.000; AVAM_retrospl -0.005 (-0.020..+0.021) ind -0.010; amygdala -0.158 (-0.215..-0.131) ind -0.278; TOTAL +0.079 (-0.111..-0.002) ind -0.137
+   fifth5, slow: LGN_V1 +0.053 (+0.011..+0.020) ind +0.018; MGv_A1 +0.001 (-0.001..+0.001) ind -0.000; VPL_S1 +0.020 (+0.010..+0.024) ind +0.012; VPI_S2 -0.002 (+0.003..+0.008) ind +0.004; VPMpc_taste -0.002 (-0.001..+0.001) ind -0.001; olfactory -0.000 (-0.000..+0.000) ind +0.000; AVAM_retrospl +0.011 (-0.006..+0.006) ind -0.004; amygdala +0.007 (+0.070..+0.169) ind +0.159; TOTAL +0.087 (+0.113..+0.205) ind +0.188
+   fifth5, fast: LGN_V1 +0.041 (+0.005..+0.032) ind +0.016; MGv_A1 -0.000 (-0.002..+0.004) ind +0.001; VPL_S1 +0.033 (+0.011..+0.033) ind +0.024; VPI_S2 -0.006 (+0.006..+0.017) ind +0.014; VPMpc_taste +0.002 (-0.009..+0.001) ind +0.000; olfactory +0.000 (-0.001..+0.002) ind +0.000; AVAM_retrospl -0.035 (-0.026..+0.007) ind -0.022; amygdala +0.001 (+0.017..+0.051) ind +0.026; TOTAL +0.036 (+0.029..+0.109) ind +0.059
+   every patch counted equally (credit over the summed size of the groups' credits):
+     slow: LGN_V1 +0.087 (+0.034..+0.046); MGv_A1 +0.000 (+0.000..+0.001); VPL_S1 +0.128 (+0.087..+0.102); VPI_S2 +0.028 (+0.009..+0.012); VPMpc_taste -0.002 (-0.007..-0.002); olfactory +0.001 (-0.000..+0.001); AVAM_retrospl +0.012 (+0.002..+0.006); amygdala -0.014 (-0.080..-0.069); total +0.239
+     fast: LGN_V1 +0.024 (+0.018..+0.029); MGv_A1 +0.002 (+0.001..+0.004); VPL_S1 +0.082 (+0.069..+0.088); VPI_S2 +0.019 (+0.005..+0.019); VPMpc_taste -0.004 (-0.004..+0.001); olfactory +0.001 (+0.000..+0.001); AVAM_retrospl -0.006 (+0.000..+0.010); amygdala -0.033 (-0.062..-0.043); total +0.085
