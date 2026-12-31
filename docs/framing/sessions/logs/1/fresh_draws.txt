@@ -1,0 +1,53 @@
+  nobp_sm6_s3_box draw 5000: +0.7602
+  gm_c2 draw 5000: +0.7629
+  gm_c1 draw 5000: +0.7608
+  nobp_sm6_s3_box draw 5001: +0.7515
+  gm_c2 draw 5001: +0.7633
+  gm_c1 draw 5001: +0.7568
+  nobp_sm6_s3_box draw 5002: +0.7530
+  gm_c2 draw 5002: +0.7692
+  nobp_sm6_s3_box draw 5003: +0.7585
+  gm_c1 draw 5002: +0.7635
+  gm_c2 draw 5003: +0.7598
+  nobp_sm6_s3_box draw 5004: +0.7586
+  gm_c1 draw 5003: +0.7612
+  gm_c2 draw 5004: +0.7688
+  nobp_sm6_s3_box draw 5005: +0.7564
+  gm_c1 draw 5004: +0.7683
+  gm_c2 draw 5005: +0.7606
+  nobp_sm6_s3_box draw 5006: +0.7502
+  gm_c1 draw 5005: +0.7670
+  gm_c2 draw 5006: +0.7561
+  nobp_sm6_s3_box draw 5007: +0.7575
+  gm_c1 draw 5006: +0.7585
+  gm_c2 draw 5007: +0.7637
+  nobp_sm6_s3_box draw 5008: +0.7594
+  gm_c2 draw 5008: +0.7665
+  gm_c1 draw 5007: +0.7653
+  nobp_sm6_s3_box draw 5009: +0.7628
+  gm_c1 draw 5008: +0.7637
+  gm_c2 draw 5009: +0.7577
+  nobp_sm6_s3_box draw 5010: +0.7537
+  gm_c2 draw 5010: +0.7661
+  gm_c1 draw 5009: +0.7672
+  nobp_sm6_s3_box draw 5011: +0.7577
+  gm_c1 draw 5010: +0.7632
+  gm_c2 draw 5011: +0.7611
+  nobp_sm6_s3_box draw 5012: +0.7543
+  gm_c1 draw 5011: +0.7639
+  gm_c2 draw 5012: +0.7604
+  nobp_sm6_s3_box draw 5013: +0.7443
+  gm_c1 draw 5012: +0.7551
+  gm_c2 draw 5013: +0.7591
+  nobp_sm6_s3_box draw 5014: +0.7594
+  gm_c2 draw 5014: +0.7623
+  gm_c1 draw 5013: +0.7573
+  nobp_sm6_s3_box draw 5015: +0.7587
+  gm_c2 draw 5015: +0.7645
+  gm_c1 draw 5014: +0.7651
+  gm_c1 draw 5015: +0.7634
+  nobp_sm6_s3_box              +0.7560 +- 0.0046 (sd over 16 draws)
+  gm_c2                        +0.7626 +- 0.0038 (sd over 16 draws)
+  minus nobp_sm6_s3_box        +0.0066, sd of the paired differences 0.0054, standard error 0.0014, higher in 15 of 16 draws
+  gm_c1                        +0.7625 +- 0.0039 (sd over 16 draws)
+  minus nobp_sm6_s3_box        +0.0065, sd of the paired differences 0.0036, standard error 0.0009, higher in 16 of 16 draws

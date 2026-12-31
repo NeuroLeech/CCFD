@@ -1,0 +1,58 @@
+{
+ "tag": "gm_c2",
+ "map_coefs": "speed:myelin=0.0655,speed:thickness=0.0172,speed:sulc=-0.0614,damping:myelin=0.0031,damping:thickness=-0.2874,damping:sulc=0.3223",
+ "weights": {
+  "speed:myelin": 0.0655,
+  "speed:thickness": 0.0172,
+  "speed:sulc": -0.0614,
+  "damping:myelin": 0.0031,
+  "damping:thickness": -0.2874,
+  "damping:sulc": 0.3223
+ },
+ "median_speed_mm_s": 26.5,
+ "median_decay_s": 8.3333,
+ "command": "python3 fit/best_fit.py --oversample 4 --impulse-decays 7 --pad 4096 --nfreq 192 --bold-smooth --regions hybrid --split 50 --nvert 2000 --val-vert 0 --solver factor --rank 20 --seconds 577 --workers 3 --hybrid-file results/xspec_asc_first_area_100.npz --fc-path results/fc/nobp/group-RBCNKI100nobp_hemi-L_space-fsaverage5_mask-glasser_spearmanfc.npy --smooth-fwhm 6 --decimate mean --maxfun 150 --draws 4 --decay-s 8.3333 --spread-mm-s 4.5 --map-coefs=\"speed:myelin=0.0655,speed:thickness=0.0172,speed:sulc=-0.0614,damping:myelin=0.0031,damping:thickness=-0.2874,damping:sulc=0.3223\" --map-clip iqr --maps-median-match --tag gm_c2",
+ "scores_note": "Spearman between simulated and real FC, double-centred, 9,305 vertices, 577 s per draw. solve_fit is the solver's own fit; the four draws are the pipeline's; the 16 fresh draws (seeds 5000-5015, shared by all media) played no part in choosing the media.",
+ "scores": {
+  "solve_fit": 0.8117,
+  "four_draws_mean": 0.7601,
+  "four_draws_sd": 0.0034,
+  "fresh_16_mean": 0.7626,
+  "fresh_16_sd": 0.0038,
+  "minus_uniform": 0.0066,
+  "minus_uniform_standard_error": 0.0014,
+  "higher_in_draws": "15 of 16",
+  "cheap_fit": 0.8016,
+  "cheap_held_out": 0.7766
+ },
+ "uniform": {
+  "tag": "nobp_sm6_s3_box",
+  "scores": {
+   "solve_fit": 0.8087,
+   "four_draws_mean": 0.7568,
+   "four_draws_sd": 0.0014,
+   "fresh_16_mean": 0.756,
+   "fresh_16_sd": 0.0046,
+   "cheap_fit": 0.7976,
+   "cheap_held_out": 0.7694
+  }
+ },
+ "other_medium_on_fresh_draws": {
+  "tag": "gm_c1",
+  "map_coefs": "speed:myelin=0.1724,speed:thickness=0.1115,speed:sulc=-0.0612,damping:myelin=0.4500,damping:thickness=0.4500,damping:sulc=-0.4500",
+  "scores": {
+   "solve_fit": 0.8112,
+   "four_draws_mean": 0.7598,
+   "four_draws_sd": 0.0041,
+   "fresh_16_mean": 0.7625,
+   "fresh_16_sd": 0.0039,
+   "minus_uniform": 0.0065,
+   "minus_uniform_standard_error": 0.0009,
+   "higher_in_draws": "16 of 16",
+   "cheap_fit": 0.8019,
+   "cheap_held_out": 0.7793
+  },
+  "command": "python3 fit/best_fit.py --oversample 4 --impulse-decays 7 --pad 4096 --nfreq 192 --bold-smooth --regions hybrid --split 50 --nvert 2000 --val-vert 0 --solver factor --rank 20 --seconds 577 --workers 3 --hybrid-file results/xspec_asc_first_area_100.npz --fc-path results/fc/nobp/group-RBCNKI100nobp_hemi-L_space-fsaverage5_mask-glasser_spearmanfc.npy --smooth-fwhm 6 --decimate mean --maxfun 150 --draws 4 --decay-s 8.3333 --spread-mm-s 4.5 --map-coefs=\"speed:myelin=0.1724,speed:thickness=0.1115,speed:sulc=-0.0612,damping:myelin=0.4500,damping:thickness=0.4500,damping:sulc=-0.4500\" --map-clip iqr --maps-median-match --tag gm_c1"
+ },
+ "choice": "gm_c2 has the higher mean on the fresh draws, by 0.0001: the two are level. The rule was set before the fresh draws (logs/1/decisions.md)."
+}
