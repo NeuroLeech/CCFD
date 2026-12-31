@@ -168,3 +168,13 @@
    148 bo    [ 0.17  0.11 -0.05  0.45  0.45 -0.45]  fit 0.80112 held 0.77820 | best 0.80188 (n 122) uniform 0.79760  [46.2/2.2/67.3 s; 104 min]
    149 bo    [ 0.17  0.11 -0.05  0.45  0.45 -0.45]  fit 0.80112 held 0.77820 | best 0.80188 (n 122) uniform 0.79760  [45.2/2.2/69.4 s; 104 min]
    150 bo    [ 0.45  0.45  0.05  0.45  0.45 -0.45]  fit 0.78348 held 0.76752 | best 0.80188 (n 122) uniform 0.79760  [96.0/2.0/67.0 s; 105 min]
+   151 bo    [ 0.17  0.11 -0.05  0.45  0.45 -0.45]  fit 0.80103 held 0.77782 | best 0.80188 (n 122) uniform 0.79760  [44.9/2.3/66.7 s; 107 min]
+   152 bo    [ 0.17  0.11 -0.05  0.45  0.45 -0.45]  fit 0.80103 held 0.77782 | best 0.80188 (n 122) uniform 0.79760  [46.8/2.2/69.5 s; 107 min]
+   153 bo    [ 0.17  0.11 -0.05  0.45  0.45 -0.45]  fit 0.80103 held 0.77782 | best 0.80188 (n 122) uniform 0.79760  [50.6/2.2/68.1 s; 107 min]
+   154 bo    [-0.45 -0.09  0.45  0.45 -0.45 -0.45]  fit 0.73311 held 0.68893 | best 0.80188 (n 122) uniform 0.79760  [94.6/2.2/68.8 s; 108 min]
+   155 bo    [ 0.17  0.11 -0.05  0.45  0.45 -0.45]  fit 0.80097 held 0.77797 | best 0.80188 (n 122) uniform 0.79760  [44.8/2.2/69.1 s; 110 min]
+   156 bo    [ 0.17  0.11 -0.05  0.45  0.45 -0.45]  fit 0.80137 held 0.77830 | best 0.80188 (n 122) uniform 0.79760  [45.1/2.2/69.3 s; 110 min]
+   157 bo    [ 0.17  0.11 -0.05  0.45  0.45 -0.45]  fit 0.80137 held 0.77839 | best 0.80188 (n 122) uniform 0.79760  [45.7/2.2/68.7 s; 110 min]
+   158 bo    [ 0.17  0.11 -0.05  0.45  0.45 -0.45]  fit 0.80137 held 0.77839 | best 0.80188 (n 122) uniform 0.79760  [46.3/2.2/70.6 s; 110 min]
+/usr/local/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-2msim0bj', '/mp-6ior7p2z', '/mp-hng60u6c', '/mp-hx17nizr', '/mp-ku8mcsc5', '/mp-jpaedlkn'}
+  warnings.warn(
