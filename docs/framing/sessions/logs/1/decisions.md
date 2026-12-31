@@ -9,7 +9,7 @@ Recorded before the search ran:
 - **Held-out score**: the Spearman of the same solve's predicted FC on 1,000 vertices that neither
   this solve nor the full one uses. Recorded for every candidate, not searched on.
 - **Search**: Bayesian optimisation (Gaussian process, expected improvement) after the ten known
-  media and 40 quasi-random starts; 250 candidates. Chosen over CMA-ES because the score has no
+  media and 40 quasi-random starts; 250 candidates, proposed in batches of four. Chosen over CMA-ES because the score has no
   random part, there are only six weights, and a few hundred candidates is the budget.
 - **The five for the full pipeline**: the three best by cheap fit and the two best by held-out
   score, each at least 0.10 away (largest difference in any weight) from those already taken, so

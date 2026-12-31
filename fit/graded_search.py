@@ -269,50 +269,79 @@ def cmd_rank(a):
               f"Pearson {np.corrcoef(A[:, 0], A[:, j])[0, 1]:+.3f}")
 
 
-def cmd_search(a):
+_S = {}
+
+
+def _init(nvert, maxfun):
+    _S.update(setup=Setup(nvert), maxfun=maxfun)
+
+
+def _score(job):
+    n, how, x = job
+    r = _S["setup"].score(x, _S["maxfun"]); r.update(n=n, how=how)
+    return r
+
+
+def propose(done, q, seed):
+    """q candidates by expected improvement. After each pick the model takes its own prediction
+    there as if observed, so the picks of one batch spread out."""
+    import warnings
     from scipy.optimize import minimize
-    from scipy.stats import norm, qmc
+    from scipy.stats import norm
     from sklearn.gaussian_process import GaussianProcessRegressor as GP
     from sklearn.gaussian_process.kernels import Matern, ConstantKernel, WhiteKernel
-    S = Setup(a.nvert)
-    done = [json.loads(l) for l in open(a.out)] if os.path.exists(a.out) else []
-    start = [k[1] for k in KNOWN]
-    start += (qmc.scale(qmc.Sobol(6, seed=a.seed).random(64), -LIM, LIM)[:a.initial]).round(4).tolist()
-    rng = np.random.default_rng(a.seed)
-    t0 = time.time()
-    while len(done) < a.evals:
-        n = len(done)
-        if n < len(start):
-            x, how = start[n], "start"
-        else:
-            X = np.array([d["x"] for d in done]) / LIM
-            y = np.array([d["rho"] for d in done])
-            m, s = y.mean(), y.std()
-            gp = GP(ConstantKernel(1.0, (1e-2, 1e3)) * Matern(np.ones(6), (0.05, 50), nu=2.5)
-                    + WhiteKernel(1e-4, (1e-8, 1e-1)), n_restarts_optimizer=1, random_state=n)
-            gp.fit(X, (y - m) / s)
-            best = ((y - m) / s).max()
+    warnings.filterwarnings("ignore")
+    rng = np.random.default_rng(seed)
+    X = np.array([d["x"] for d in done]) / LIM
+    y = np.array([d["rho"] for d in done]); y = (y - y.mean()) / y.std()
+    k = ConstantKernel(1.0, (1e-2, 1e3)) * Matern(np.ones(6), (0.05, 50), nu=2.5) + WhiteKernel(1e-4, (1e-8, 1e-1))
+    k = GP(k, n_restarts_optimizer=2, random_state=seed).fit(X, y).kernel_
+    out = []
+    for _ in range(q):
+        gp = GP(k, optimizer=None).fit(X, y)
 
-            def ei(q):
-                mu, sd = gp.predict(np.atleast_2d(q), return_std=True)
-                sd = np.maximum(sd, 1e-9); z = (mu - best) / sd
-                return (mu - best) * norm.cdf(z) + sd * norm.pdf(z)
-            C = np.concatenate([rng.uniform(-1, 1, (4000, 6)),
-                                np.clip(X[np.argsort(-y)[:5]].repeat(200, 0)
-                                        + rng.normal(0, .1, (1000, 6)), -1, 1)])
-            v = ei(C)
-            tops = [C[i] for i in np.argsort(-v)[:4]]
-            res = [minimize(lambda q: -np.log(ei(q)[0] + 1e-300), q0, bounds=[(-1, 1)] * 6,
-                            method="L-BFGS-B", options=dict(maxiter=30)) for q0 in tops]
-            q = min(res, key=lambda r: r.fun).x
-            x, how = (q * LIM).round(4).tolist(), "bo"
-        r = S.score(x, a.maxfun); r.update(n=n, how=how)
+        def ei(p):
+            mu, sd = gp.predict(np.atleast_2d(p), return_std=True)
+            sd = np.maximum(sd, 1e-9); z = (mu - y.max()) / sd
+            return (mu - y.max()) * norm.cdf(z) + sd * norm.pdf(z)
+        C = np.concatenate([rng.uniform(-1, 1, (4000, 6)),
+                            np.clip(X[np.argsort(-y)[:5]].repeat(200, 0) + rng.normal(0, .1, (1000, 6)), -1, 1)])
+        v = ei(C)
+        res = [minimize(lambda p: -np.log(ei(p)[0] + 1e-300), C[i], bounds=[(-1, 1)] * 6, method="L-BFGS-B",
+                        options=dict(maxiter=30)) for i in np.argsort(-v)[:4]]
+        p = min(res, key=lambda r: r.fun).x
+        out.append((p * LIM).round(4).tolist())
+        X = np.concatenate([X, p[None]]); y = np.append(y, gp.predict(p[None]))
+    return out
+
+
+def cmd_search(a):
+    import multiprocessing as mp
+    from scipy.stats import qmc
+    done = [json.loads(l) for l in open(a.out)] if os.path.exists(a.out) else []
+    start = [k[1] for k in KNOWN] + qmc.scale(qmc.Sobol(6, seed=a.seed).random(64), -LIM, LIM)[:a.initial].round(4).tolist()
+    for k in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "NUMBA_NUM_THREADS"):
+        os.environ[k] = "1"
+    t0 = time.time()
+
+    def record(r):
         done.append(r)
         with open(a.out, "a") as fh:
             fh.write(json.dumps(r) + "\n")
-        b = max(done, key=lambda d: d["rho"])
-        print(f"  {n:4d} {how:5s} {np.round(r['x'], 2)}  fit {r['rho']:.5f} held {r['held']:.5f} | best {b['rho']:.5f} "
-              f"(n {b['n']}) uniform {done[0]['rho']:.5f}  [{(time.time() - t0) / 60:.0f} min]", flush=True)
+        b = max(done, key=lambda d: d["rho"]); u = [d["rho"] for d in done if d["n"] == 0]
+        print(f"  {len(done):4d} {r['how']:5s} {np.round(r['x'], 2)}  fit {r['rho']:.5f} held {r['held']:.5f} | best "
+              f"{b['rho']:.5f} (n {b['n']}) uniform {u[0] if u else float('nan'):.5f}  "
+              f"[{r['t_imp']}/{r['t_fft']}/{r['t_solve']} s; {(time.time() - t0) / 60:.0f} min]", flush=True)
+
+    with mp.get_context("spawn").Pool(a.workers, initializer=_init, initargs=(a.nvert, a.maxfun)) as pool:
+        have = {d["n"] for d in done}
+        for r in pool.imap_unordered(_score, [(i, "start", x) for i, x in enumerate(start) if i not in have]):
+            record(r)
+        while len(done) < a.evals:
+            n = len(done)
+            jobs = [(n + i, "bo", x) for i, x in enumerate(propose(done, a.workers, n))]
+            for r in pool.imap_unordered(_score, jobs):
+                record(r)
 
 
 def main():
@@ -323,6 +352,7 @@ def main():
     ap.add_argument("--evals", type=int, default=250)
     ap.add_argument("--initial", type=int, default=40)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--workers", type=int, default=4, help="candidates scored at once, one thread each")
     ap.add_argument("--out", default=os.path.join(ROOT, "docs/framing/sessions/logs/1/search.jsonl"))
     a = ap.parse_args()
     dict(check=cmd_check, solvecheck=cmd_solvecheck, rank=cmd_rank, search=cmd_search)[a.cmd](a)
