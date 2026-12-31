@@ -1,0 +1,16 @@
+    rest          acq-645    1235 runs,  1156 pass motion QC, median FD 0.113
+    CHECKERBOARD  acq-645    1206 runs,  1138 pass motion QC, median FD 0.110
+    BREATHHOLD    acq-1400   1210 runs,   585 pass motion QC, median FD 0.209
+    548 subjects pass on all 3 scans
+  cohort rebuilt: 100 subjects
+  10 drawn with seed 0; 0 skipped for having no archive
+  s01: checksum good, 5 of 5 surfaces extracted
+  s02: checksum good, 5 of 5 surfaces extracted
+  s03: checksum good, 5 of 5 surfaces extracted
+  s04: checksum good, 5 of 5 surfaces extracted
+  s05: checksum good, 5 of 5 surfaces extracted
+  s06: checksum good, 5 of 5 surfaces extracted
+  s07: checksum good, 5 of 5 surfaces extracted
+  s08: checksum good, 5 of 5 surfaces extracted
+  s09: checksum good, 5 of 5 surfaces extracted
+  s10: checksum good, 5 of 5 surfaces extracted
