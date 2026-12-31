@@ -5,3 +5,4 @@
   smoothing: FWHM 8.0 frames, kernel length 29
   reduced solve: 1000 vertices, 150 evaluations, rank 20
   medium                              full score  cheap fit  held-out   seconds imp/fft/solve
+  uniform                       0.7568 +- 0.0014    0.79763   0.76927   26.1/18.5/118.9

@@ -1,0 +1,8 @@
+  frames at TR/4 = 0.1613 s; save 12 steps/frame, damping 0.001613/step
+    spread 4.42 mm/s, decay 8.3 s (52 frames), reach 37 mm
+    reference medium: 3.04 mm/s, 97.7 s, reach 297 mm;  BOLD 1/e decay 9.0 s
+  low-pass FWHM 8.00 frames (= 2 TR = 1.290 s), cutting at the fMRI Nyquist 0.775 Hz
+  smoothing: FWHM 8.0 frames, kernel length 29
+  transfer function, relative difference from xspec.transfer: 4.8e-07
+  600 vertices, 10 evaluations: single precision 0.723268 (2 s), xspec.solve_factor 0.723268 (4 s)
+  600 vertices, 60 evaluations: single precision 0.793340 (16 s), xspec.solve_factor 0.793340 (27 s)

@@ -6,3 +6,5 @@
   reduced solve: 600 vertices, 60 evaluations, rank 20
   medium                              full score  cheap fit  held-out   seconds imp/fft/solve
   uniform                       0.7568 +- 0.0014    0.79334   0.76009   49.6/22.0/24.2
+  older weights                 0.7388 +- 0.0046    0.77411   0.73926   44.3/11.6/22.8
+  speed:myelin -0.30            0.7358 +- 0.0031    0.77177   0.73396   46.1/13.9/32.9
