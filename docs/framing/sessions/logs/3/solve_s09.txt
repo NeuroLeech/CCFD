@@ -1,0 +1,12 @@
+  medium on s09: 15 steps/frame of 0.2756 mm (smallest edge 0.808 mm), wave speed 25.63 mm/s, decay 8.333 s, edge absorption at the rim 7.465 s, inertial period 7675 s
+  smoothing: FWHM 8.0 frames, kernel length 29
+  transfer (135, 2000, 100) [369s]
+      nfev     30  rho +0.77609242  |grad|*|L| 3.4591e-01
+      nfev     60  rho +0.79457840  |grad|*|L| 1.5610e-01
+      nfev     90  rho +0.80193715  |grad|*|L| 1.3938e-01
+      nfev    120  rho +0.80591539  |grad|*|L| 7.3080e-02
+      nfev    150  rho +0.80856821  |grad|*|L| 1.4461e-01
+    factored solve: rank 20, corr = +0.808635, 151 evaluations (STOP: TOTAL NO. OF F,G EVALUATIONS EXCEEDS LIMIT)
+  solved, fit 0.8086 on the 2000 solve vertices [590s]
+  smoothing: FWHM 8.0 frames, kernel length 29
+  RESULT solve s09: fit 0.8086, realised FC +0.7550 +- 0.0016 (4 draws), effective rank 22.7 [751s]
