@@ -1,0 +1,2 @@
+ref grclip100_nolag, runs , sheet graded as start, Ld 100, 577 s, seeds 100-103
+input | drive rms per step | terms | mean score, sd over draws | shallowest (H+h)/H | each draw

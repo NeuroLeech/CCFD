@@ -1,1 +1,2 @@
   low-pass FWHM 8.00 frames (= 2 TR = 1.290 s), cutting at the fMRI Nyquist 0.775 Hz
+mirror +0.6770 +- 0.0003
