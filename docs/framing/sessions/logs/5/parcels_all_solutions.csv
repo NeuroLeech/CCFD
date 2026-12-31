@@ -1,0 +1,28 @@
+parcel,pathway,pieces,size_slow_reference,size_slow_reference_vs_ctl,size_fast_reference,size_fast_reference_vs_ctl,overlap_slow_reference,overlap_slow_reference_vs_ctl,overlap_fast_reference,overlap_fast_reference_vs_ctl,up_slow_reference,up_slow_reference_vs_ctl,up_fast_reference,up_fast_reference_vs_ctl
+V1,visual (V1),17,0.248,above,0.079,within,0.376,above,-0.371,below,0.093,above,0.068,above
+A1,auditory (A1),1,0.011,within,0.026,above,-0.121,below,-0.191,below,0.001,within,0.004,within
+3a,somatosensory (S1),6,0.050,above,0.081,above,0.234,above,-0.487,below,0.036,above,0.045,above
+3b,somatosensory (S1),7,0.080,above,0.121,above,0.146,above,-0.541,below,0.052,above,0.114,above
+1,somatosensory (S1),6,0.070,above,0.061,within,0.164,above,-0.418,below,0.049,within,0.041,above
+2,somatosensory (S1),10,0.094,above,0.069,within,0.301,above,-0.563,below,0.060,above,-0.006,below
+OP1,S2 / insula,3,0.031,above,0.023,below,0.185,above,-0.144,below,0.018,above,0.010,within
+OP2-3,S2 / insula,3,0.013,within,0.015,within,0.081,above,-0.123,below,0.007,within,0.005,within
+OP4,S2 / insula,1,0.027,within,0.019,within,0.276,above,-0.124,below,0.018,above,0.002,within
+Ig,S2 / insula,1,0.006,below,0.010,within,0.058,above,-0.080,below,0.003,within,0.001,above
+PoI1,S2 / insula,3,0.032,within,0.037,within,0.129,above,-0.335,below,0.007,above,-0.004,below
+PoI2,S2 / insula,4,0.023,within,0.041,above,0.129,above,-0.288,below,0.006,above,0.014,above
+PI,S2 / insula,2,0.012,below,0.021,within,0.067,above,-0.179,below,0.001,above,-0.003,within
+AAIC,taste,2,0.008,below,0.017,within,-0.065,below,-0.232,below,-0.000,within,-0.001,within
+AVI,taste,2,0.010,below,0.037,within,0.088,above,-0.268,below,-0.001,within,-0.016,below
+Pir,olfactory,1,0.007,below,0.012,within,-0.028,within,-0.126,below,0.001,above,0.005,above
+RSC,retrosplenial,4,0.031,below,0.073,within,0.147,above,-0.185,below,0.002,above,-0.025,below
+ProS,retrosplenial,2,0.022,above,0.027,within,0.011,within,-0.243,below,0.002,within,-0.013,below
+PreS,retrosplenial,3,0.076,above,0.022,within,0.264,above,-0.171,below,0.022,above,-0.006,below
+OFC,amygdalocortical,4,0.037,below,0.059,below,-0.214,below,-0.374,below,-0.013,above,-0.031,within
+pOFC,amygdalocortical,2,0.010,below,0.020,within,0.094,above,-0.155,below,0.004,above,-0.002,below
+25,amygdalocortical,1,0.021,below,0.012,within,0.076,above,-0.156,below,0.005,above,-0.002,within
+s32,amygdalocortical,1,0.020,below,0.038,within,-0.238,below,-0.327,below,0.000,above,0.006,above
+EC,amygdalocortical,2,0.011,below,0.014,within,-0.008,within,-0.178,below,-0.000,within,-0.005,below
+PeEc,amygdalocortical,4,0.017,below,0.020,within,-0.058,below,-0.231,below,0.002,above,0.004,above
+TGv,amygdalocortical,2,0.015,below,0.024,below,-0.153,below,-0.165,below,-0.002,above,-0.012,below
+TGd,amygdalocortical,6,0.020,below,0.022,within,-0.114,below,-0.191,below,-0.007,above,-0.001,above

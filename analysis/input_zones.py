@@ -181,6 +181,13 @@ class Zones:
         rest = np.maximum(self.pw[..., None] - own - X, 0)
         return X / np.maximum(2 * np.sqrt(own * rest), 1e-30)
 
+    def within(self, level):
+        """a group's wave power at a patch when driven alone, over what its pieces would
+        give with no coherence between them: above 1 its own pieces add up, below 1 they
+        cancel each other. Drives that keep the fitted loudness only (not random)."""
+        own = getattr(self, f"{level}_own_pow")
+        return own / own[DRIVES.index("independent")][None]
+
     def upflow(self, level, mask=None):
         """(drive, freq, group): the group's flow up the gradient summed over the patches,
         over the summed size of the net flow there. Groups add to the flow-weighted mean
@@ -194,6 +201,17 @@ class Zones:
         over the summed sizes of all groups' credits up the gradient there"""
         c = self.credit(level, "up")
         return (c / np.abs(c).sum(-1, keepdims=True)).mean(2)
+
+
+def switch(tag, tau):
+    """where reinforcing and cancelling patches are equally common, Hz (nan if not run)"""
+    f = os.path.join(RESULTS, f"interplay_combine_all_{tag}.npz")
+    if not os.path.exists(f):
+        return np.nan
+    from phase_reach import _last_cross
+    z = np.load(f, allow_pickle=True)
+    c = np.array([[r["cat"] for r in rr] for rr in z["rows"]])
+    return _last_cross(z["hz"] * tau, (c == "reinforcing").mean(1) - (c == "cancelling").mean(1)) / tau
 
 
 def bands(z):
@@ -329,6 +347,15 @@ def cmd_report(a):
                 say(f"     {b}: size {pc(v[0])}, dist {v[1][0]:.0f} ({v[1][1]:.0f}-{v[1][2]:.0f}); near size "
                     f"{pc(v[2])}, far {pc(v[3])}; push near {fl(v[4])}, far {fl(v[5])}; overlap near "
                     f"{fl(v[6])}, far {fl(v[7])}")
+
+    say("\n   Within each pathway group: its wave power when driven alone, over what its pieces would give "
+        "without coherence (median patch and bin; >1 its pieces add up, <1 they cancel). In brackets the 3 "
+        "timing-only controls")
+    wi = z.within("path"); ti = [DRIVES.index(f"timing{s}") for s in range(3)]
+    for b, fm in bands(z):
+        v = np.median(wi[:, fm], (1, 2))
+        say(f"     {b}: " + "; ".join(f"{n} {v[0, g]:.2f} ({v[ti, g].min():.2f}-{v[ti, g].max():.2f})"
+                                       for g, n in enumerate(z.paths)))
 
     # ---- gradient
     say("\n3. Flow up the principal gradient. Per frequency: the flow's component up the gradient summed "

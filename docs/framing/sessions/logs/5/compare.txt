@@ -1,0 +1,75 @@
+The main observations on reference, tested the same way on each solution. In brackets: range over the solution's own six controls.
+
+D1  Slow: less of the contribution opposes the net flow than under every control (most slow bins)
+    holds on 1 of 1
+    reference     yes  6 of 7 bins
+
+D2  Fast: more of it opposes the net flow than under every control (most fast bins)
+    holds on 1 of 1
+    reference     yes  6 of 6 bins
+
+D3  Contributing pieces are about as far away as under the controls (within 5 mm of their range in every bin)
+    holds on 1 of 1
+    reference     yes  82-95 mm; furthest outside the range 2 mm
+
+D4  Pieces pushing against the net flow are further away than those pushing with it, in every bin
+    holds on 1 of 1
+    reference     yes  by 10 to 25 mm (controls, mean 24 mm)
+
+Z1  Slow: visual and somatosensory are the two largest groups, each larger than under every control
+    holds on 1 of 1
+    reference     yes  visual (V1) 0.31 (0.15..0.19), somatosensory (S1) 0.33 (0.21..0.23)
+
+Z2  Amygdalocortical is smaller than under every control, slow and fast
+    holds on 1 of 1
+    reference     yes  slow amygdalocortical 0.07 (0.28..0.33); fast amygdalocortical 0.14 (0.21..0.29)
+
+Z3  Slow: the waves of visual, somatosensory, S2/insula and retrosplenial arrive in step with the rest, near and far, more than under every control
+    holds on 1 of 1
+    reference     yes  far visual (V1) +0.37 (-0.04..+0.09), somatosensory (S1) +0.35 (-0.02..+0.08), S2 / insula +0.37 (-0.07..+0.05), retrosplenial +0.32 (-0.06..+0.01)
+
+Z4  Slow, near: amygdalocortical waves oppose the rest, more than under every control
+    holds on 1 of 1
+    reference     yes  amygdalocortical -0.24 (-0.03..+0.05)
+
+Z5  Fast: the waves of every group but olfactory oppose the rest, near and far, more than under every control
+    holds on 1 of 1
+    reference     yes  14 of 14 group-by-distance cells; near visual (V1) -0.41 (-0.12..+0.04), auditory (A1) -0.38 (-0.11..+0.16), somatosensory (S1) -0.26 (-0.09..+0.10), S2 / insula -0.40 (-0.11..+0.09), taste -0.41 (-0.19..+0.11), retrosplenial -0.46 (-0.13..+0.08), amygdalocortical -0.41 (-0.05..+0.04)
+
+Z6  Slow: visual and somatosensory push with the net flow at patches over 80 mm away, more than under every control
+    holds on 1 of 1
+    reference     yes  visual (V1) +0.14 (-0.02..+0.02), somatosensory (S1) +0.16 (-0.06..-0.03)
+
+Z7  Slow: amygdalocortical pieces cancel among themselves (power below that of incoherent pieces)
+    holds on 1 of 1
+    reference     yes  0.45 of the incoherent power (1.07..1.07)
+
+G1  Slow: the flow runs up the gradient, more than under every control
+    holds on 1 of 1
+    reference     yes  +0.37 (+0.09..+0.14), independent +0.16; above every control in 7 of 7 bins
+
+G2  Fast: the flow runs up the gradient, more than under every control
+    holds on 1 of 1
+    reference     yes  +0.19 (+0.07..+0.12), independent +0.20; above every control in 2 of 6 bins
+
+G3  Somatosensory is the largest up-gradient contributor and visual the second, slow and fast
+    holds on 1 of 1
+    reference     yes  slow: somatosensory (S1) +0.198, visual (V1) +0.093, S2 / insula +0.062; fast: somatosensory (S1) +0.193, visual (V1) +0.068, S2 / insula +0.026
+
+G4  Slow: visual, somatosensory and S2/insula each push more up the gradient than under every control
+    holds on 1 of 1
+    reference     yes  visual (V1) +0.093 (+0.044..+0.059), somatosensory (S1) +0.198 (+0.137..+0.170), S2 / insula +0.062 (+0.025..+0.041)
+
+G5  Slow: amygdalocortical pushes down the gradient under the controls, and less than half as hard under the fit
+    holds on 1 of 1
+    reference     yes  amygdalocortical -0.011 (-0.131..-0.113)
+
+G6  Retrosplenial pushes up the gradient when slow and down when fast, each beyond every control
+    holds on 1 of 1
+    reference     yes  slow retrosplenial +0.026 (-0.002..+0.003); fast retrosplenial -0.044 (-0.024..+0.003)
+
+G7  Slow: the excess over the controls is in the middle of the gradient (third and fourth fifths)
+    holds on 1 of 1
+    reference     yes  fifth 1 +0.45 (+0.28..+0.39), fifth 2 +0.37 (+0.17..+0.24), fifth 3 +0.43 (-0.10..+0.02), fifth 4 +0.40 (-0.09..+0.01), fifth 5 +0.10 (+0.10..+0.14)
+
+Agreement of the group summaries and maps with reference (Pearson r)
