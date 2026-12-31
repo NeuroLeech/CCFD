@@ -1,0 +1,37 @@
+  frames at TR/4 = 0.1613 s; save 12 steps/frame, damping 0.001613/step
+    spread 4.42 mm/s, decay 8.3 s (52 frames), reach 37 mm
+    reference medium: 3.04 mm/s, 97.7 s, reach 297 mm;  BOLD 1/e decay 9.0 s
+  low-pass FWHM 8.00 frames (= 2 TR = 1.290 s), cutting at the fMRI Nyquist 0.775 Hz
+  smoothing: FWHM 8.0 frames, kernel length 29
+  frames at TR/4 = 0.1613 s; save 12 steps/frame, damping 0.001613/step
+    spread 4.42 mm/s, decay 8.3 s (52 frames), reach 37 mm
+    reference medium: 3.04 mm/s, 97.7 s, reach 297 mm;  BOLD 1/e decay 9.0 s
+  low-pass FWHM 8.00 frames (= 2 TR = 1.290 s), cutting at the fMRI Nyquist 0.775 Hz
+  smoothing: FWHM 8.0 frames, kernel length 29
+  frames at TR/4 = 0.1613 s; save 12 steps/frame, damping 0.001613/step
+    spread 4.42 mm/s, decay 8.3 s (52 frames), reach 37 mm
+    reference medium: 3.04 mm/s, 97.7 s, reach 297 mm;  BOLD 1/e decay 9.0 s
+  low-pass FWHM 8.00 frames (= 2 TR = 1.290 s), cutting at the fMRI Nyquist 0.775 Hz
+  smoothing: FWHM 8.0 frames, kernel length 29
+  frames at TR/4 = 0.1613 s; save 12 steps/frame, damping 0.001613/step
+    spread 4.42 mm/s, decay 8.3 s (52 frames), reach 37 mm
+    reference medium: 3.04 mm/s, 97.7 s, reach 297 mm;  BOLD 1/e decay 9.0 s
+  low-pass FWHM 8.00 frames (= 2 TR = 1.290 s), cutting at the fMRI Nyquist 0.775 Hz
+  smoothing: FWHM 8.0 frames, kernel length 29
+     1 start [0. 0. 0. 0. 0. 0.]  fit 0.79760 held 0.76943 | best 0.79760 (n 0) uniform 0.79760  [57.8/3.1/106.5 s; 3 min]
+     2 start [-0.15  0.    0.    0.    0.    0.  ]  fit 0.78922 held 0.75832 | best 0.79760 (n 0) uniform 0.79760  [66.1/3.0/110.1 s; 3 min]
+     3 start [-0.3  0.   0.   0.   0.   0. ]  fit 0.77932 held 0.74864 | best 0.79760 (n 0) uniform 0.79760  [78.8/3.4/106.4 s; 3 min]
+     4 start [-0.3  -0.05  0.01 -0.03  0.35  0.35]  fit 0.78269 held 0.75556 | best 0.79760 (n 0) uniform 0.79760  [85.4/3.5/105.3 s; 3 min]
+     5 start [0.15 0.   0.   0.   0.   0.  ]  fit 0.79571 held 0.77458 | best 0.79760 (n 0) uniform 0.79760  [68.1/3.0/108.2 s; 6 min]
+     6 start [ 0.   0.   0.   0.  -0.3  0. ]  fit 0.79784 held 0.76947 | best 0.79784 (n 6) uniform 0.79760  [53.1/3.2/109.1 s; 6 min]
+     7 start [ 0.    0.    0.    0.   -0.15  0.  ]  fit 0.79778 held 0.76913 | best 0.79784 (n 6) uniform 0.79760  [55.2/3.2/108.0 s; 6 min]
+     8 start [0.3 0.  0.  0.  0.  0. ]  fit 0.78649 held 0.77349 | best 0.79784 (n 6) uniform 0.79760  [72.8/3.2/110.5 s; 6 min]
+     9 start [0.   0.   0.   0.   0.15 0.  ]  fit 0.79729 held 0.76891 | best 0.79784 (n 6) uniform 0.79760  [52.5/3.2/93.7 s; 8 min]
+    10 start [0.  0.  0.  0.  0.3 0. ]  fit 0.79722 held 0.76903 | best 0.79784 (n 6) uniform 0.79760  [54.7/3.0/99.1 s; 9 min]
+    11 start [-0.01 -0.33  0.13  0.09  0.08 -0.21]  fit 0.77769 held 0.75936 | best 0.79784 (n 6) uniform 0.79760  [99.6/3.3/98.7 s; 9 min]
+    12 start [ 0.32  0.39 -0.12 -0.12 -0.32  0.05]  fit 0.78089 held 0.76667 | best 0.79784 (n 6) uniform 0.79760  [147.3/3.0/88.6 s; 10 min]
+    13 start [ 0.09 -0.05  0.26  0.27 -0.09  0.31]  fit 0.77453 held 0.75586 | best 0.79784 (n 6) uniform 0.79760  [94.1/3.0/79.3 s; 11 min]
+    14 start [-0.25  0.22 -0.27 -0.41  0.29 -0.38]  fit 0.77000 held 0.74784 | best 0.79784 (n 6) uniform 0.79760  [118.9/2.9/79.6 s; 12 min]
+    15 start [ 0.21  0.03  0.05  0.39 -0.17  0.13]  fit 0.79136 held 0.77242 | best 0.79784 (n 6) uniform 0.79760  [82.4/2.7/67.5 s; 12 min]
+    16 start [-0.34 -0.21 -0.04 -0.31  0.43 -0.08]  fit 0.77984 held 0.75781 | best 0.79784 (n 6) uniform 0.79760  [85.9/2.4/75.8 s; 13 min]
+    17 start [-0.12  0.31  0.35  0.2   0.22 -0.23]  fit 0.77139 held 0.73554 | best 0.79784 (n 6) uniform 0.79760  [100.9/2.3/77.3 s; 15 min]
