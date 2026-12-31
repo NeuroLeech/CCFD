@@ -575,7 +575,7 @@ def demo_both(ctx, a):
     M, R = measure(Z), measure(zr)
     base = np.array([M[2, 0], M[3, 1]])[:, None]                  # each target aimed at alone
     M[2:4] /= base; R[2:4] /= base
-    own, equal, where, lam = _best_sweep(ctx, sel, np.c_[Z, zr][sel])
+    own, equal, where, lam = _best_sweep(ctx, sel, np.c_[Z, zr[:, :100]][sel])
     ttls = ["aimed at the near target", "aimed at the far target", "aimed at both at once"]
 
     print(f"  {n} inputs, {hz:.4f} Hz, cycle {T:.2f} s")
@@ -589,8 +589,7 @@ def demo_both(ctx, a):
     print("  adds up = |sum of the waves| / sum of their sizes, mean over the 10 mm patch")
     print("  wave size = mean over the patch, at equal total drive power, 1 = aimed there alone")
     hd = f"    {'':34s}{'adds up':>15s}{'':>14s}{'wave size':>17s}"
-    print(hd + f"
-    {'':34s}{'near':>7s}{'far':>8s}{'rest':>7s}{'hemi':>7s}{'near':>9s}{'far':>8s}")
+    print(hd + f"\n    {'':34s}{'near':>7s}{'far':>8s}{'rest':>7s}{'hemi':>7s}{'near':>9s}{'far':>8s}")
     rows = list(zip(ttls, M.T)) + [("random timing, mean of 500", R.mean(1)),
                                    ("random timing, 5th percentile", np.percentile(R, 5, axis=1)),
                                    ("random timing, 95th percentile", np.percentile(R, 95, axis=1))]
@@ -608,7 +607,7 @@ def demo_both(ctx, a):
         print(f"    {nm:34s} own {own[j]:.3f}  equal {equal[j]:.3f}  point {ctx.c.names[ctx.c.lab[v]]}"
               f", {Ps[0]['dist'][v]:.0f} mm from near, {Ps[1]['dist'][v]:.0f} from far; "
               f"wavelength {lam[j]:+.0f} mm ({abs(lam[j]) * hz:.0f} mm/s)")
-    print(f"    {'random timing, mean of 500':34s} own {own[3:].mean():.3f}  (5-95% "
+    print(f"    {'random timing, mean of 100':34s} own {own[3:].mean():.3f}  (5-95% "
           f"{np.percentile(own[3:], 5):.3f}-{np.percentile(own[3:], 95):.3f})")
     print("  the one free choice in adding the aims: how much later the far target peaks (cycles)")
     print("  than the near one (the figure uses 0)")
