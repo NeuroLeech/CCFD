@@ -1,0 +1,24 @@
+== two
+/home/user/CCFD/viz/demo_steering.py:280: RuntimeWarning: invalid value encountered in divide
+  bal = np.abs(np.abs(hA) - np.abs(hB)) / (np.abs(hA) + np.abs(hB))
+    timing in step                 : adds up 0.29 at the patch
+    timing B a quarter cycle later : adds up 0.86 at the patch
+    timing B half a cycle later    : adds up 0.94 at the patch
+  wrote ../../../tmp/claude-0/s/881749404317/scratchpad/old/demo_two_0.251Hz.png
+== near
+    TIMING sends energy UP the strip             : along +133, across -53, outward +76.9
+    TIMING sends energy DOWN the strip           : along -129, across -12.8, outward +72.3
+    TIMING makes the patch RADIATE               : along -9.54, across -55.1, outward +119
+    STRENGTH (all in step): louder at the bottom : along +94.7, across -24.3, outward +7.26
+    STRENGTH (all in step): louder at the top    : along -93.3, across -14.9, outward +15.7
+  wrote ../../../tmp/claude-0/s/881749404317/scratchpad/old/demo_near_0.251Hz.png
+== far
+    timed to arrive together at target 1    : adds up 0.97 / 0.28 at targets 1 / 2, median 0.38 elsewhere; wave size 0.60 / 0.22, median 0.35
+    timed to arrive together at target 2    : adds up 0.36 / 0.98 at targets 1 / 2, median 0.36 elsewhere; wave size 0.22 / 0.76, median 0.32
+    random timing                           : adds up 0.08 / 0.14 at targets 1 / 2, median 0.13 elsewhere; wave size 0.05 / 0.11, median 0.12
+  wrote ../../../tmp/claude-0/s/881749404317/scratchpad/old/demo_far_0.251Hz.png
+  wrote ../../../tmp/claude-0/s/881749404317/scratchpad/old/demo_far_0.251Hz.mp4
+== slowfast
+    0.0212 Hz: added-up fraction, median 0.97, 5-95% 0.93-0.99
+    0.2513 Hz: added-up fraction, median 0.23, 5-95% 0.07-0.44
+  wrote ../../../tmp/claude-0/s/881749404317/scratchpad/old/demo_slowfast.png
