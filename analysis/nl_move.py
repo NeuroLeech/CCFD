@@ -92,31 +92,40 @@ def main():
             curves[nm, s] = r
             say(f"  {s:4d} | " + " | ".join(" ".join(f"{v:+.3f}" for v in q) for q in r))
 
-    unit = lambda S: S / np.einsum("fkk->", S).real
+    unit = lambda S: S / np.linalg.norm(S)          # |difference| of two then depends on their S correlation alone
     e = steps[-1]
     D = {"nonlinear - start": unit(nl[e]) - unit(S0), "linear - start": unit(lin[e]) - unit(S0),
          "nonlinear - linear": unit(nl[e]) - unit(lin[e])}
-    say(f"\nwhere the change lies at step {e} (each S scaled to unit total power): share of |change|^2")
+    say(f"\nwhere the change lies at step {e} (each S scaled to unit norm): share of |change|^2")
     for nm, d in D.items():
         tot = np.linalg.norm(d) ** 2
         say(f"  {nm:20s} size |change|/|start| {np.sqrt(tot) / np.linalg.norm(unit(S0)):.3f};  "
             + ";  ".join(f"{b[2]} {np.linalg.norm(d[(hz >= b[0]) & (hz < b[1])]) ** 2 / tot:.0%}" for b in BANDS[1:]))
 
+    say(f"\npower by band, share of each input's total: start, nonlinear, linear; and at the start, the share of "
+        "|S|^2 that is off-diagonal, i.e. shared between inputs")
+    off = ~np.eye(len(tags), dtype=bool)
+    for lo, hi, nm in BANDS[1:]:
+        k = (hz >= lo) & (hz < hi)
+        say(f"  {nm:14s} " + ", ".join(f"{np.einsum('fkk->', x[k]).real / np.einsum('fkk->', x).real:.1%}"
+                                       for x in (S0, nl[e], lin[e]))
+            + f"; {(np.abs(S0[k][:, off]) ** 2).sum() / (np.abs(S0[k]) ** 2).sum():.1%}")
     say(f"\nby input at step {e}: |change of its row of S| / |its row at the start|, all frequencies")
     base = np.linalg.norm(unit(S0), axis=(0, 2))
     row = {nm: np.linalg.norm(d, axis=(0, 2)) / base for nm, d in D.items()}
-    pw = lambda S: np.einsum("fkk->k", unit(S)).real
+    kb = (hz >= 0.01) & (hz < 0.08)                 # input power within the scored band, summing to 1
+    pw = lambda S: np.einsum("fkk->k", S[kb]).real / np.einsum("fkk->", S[kb]).real
     db = {"nonlinear": 10 * np.log10(pw(nl[e]) / pw(S0)), "linear": 10 * np.log10(pw(lin[e]) / pw(S0))}
     gs = np.array([group(t) for t in tags])
-    say("  group: inputs, share of starting power | median row change nonlinear, linear, between them | "
-        "power change of the group (dB) nonlinear, linear")
+    say("  group: inputs, share of starting 0.01-0.08 Hz power | median row change nonlinear, linear, between them | "
+        "0.01-0.08 Hz power change of the group (dB) nonlinear, linear")
     for g in sorted(set(gs), key=lambda g: -np.median(row["nonlinear - linear"][gs == g])):
         m = gs == g
         say(f"  {g:30s} {m.sum():3d}, {pw(S0)[m].sum():4.0%} | "
             + ", ".join(f"{np.median(row[n][m]):.2f}" for n in D) + " | "
             + ", ".join(f"{10 * np.log10(pw(x)[m].sum() / pw(S0)[m].sum()):+.2f}" for x in (nl[e], lin[e])))
     say("  the ten inputs that differ most between the two runs: row change nonlinear, linear, between; "
-        "power change (dB) nonlinear, linear")
+        "0.01-0.08 Hz power change (dB) nonlinear, linear")
     for i in np.argsort(-row["nonlinear - linear"])[:10]:
         say(f"  {tags[i]:12s} " + ", ".join(f"{row[n][i]:.2f}" for n in D)
             + f"; {db['nonlinear'][i]:+.2f}, {db['linear'][i]:+.2f}")
