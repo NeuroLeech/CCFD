@@ -108,7 +108,7 @@ Each input was scored in both media on the same fresh draws, not used in the fit
 
 *8 draws at 577 s (standard deviations 0.009–0.016), 4 at 2,308 s. Shallowest depth is the lowest value anywhere, as a fraction of resting depth. A mean that omits a dry draw should not be compared with a full one: on the 7 shared draws the start input scores 0.0025 lower in the nonlinear medium.*
 
-Going from the linear to the nonlinear medium over 2,308 s costs the start input 0.0019, the linear run's input 0.0014 and the nonlinear run's input 0.0004. The sign is the same in nearly every draw. The other two gradings are still being rescored at this length; to be added.
+Going from the linear to the nonlinear medium over 2,308 s costs the start input 0.0019, the linear run's input 0.0014 and the nonlinear run's input 0.0004. The sign is the same in nearly every draw. The other two gradings give the same order: 0.0021, 0.0015 and 0.0004 in the linear run's grading, and 0.0032, 0.0021 and 0.0005 in the starting grading. In the nonlinear medium the nonlinear run's input scores above the linear run's by 0.0007, 0.0007 and 0.0006 on average in the three gradings, and in all four draws each time.
 
 ## 5. A stronger nonlinearity
 
