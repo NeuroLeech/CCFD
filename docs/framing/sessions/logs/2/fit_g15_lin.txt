@@ -1,0 +1,8 @@
+  target group-RBCNKI100_hemi-L_space-fsaverage5_mask-glasser_spearmanfc.npy; observable: (0.01, 0.08), frames snapshot, surface smoothing 0 mm
+  low-pass FWHM 8.00 frames (= 2 TR = 1.290 s), cutting at the fMRI Nyquist 0.775 Hz
+  ref grclip100_nolag: 100 pieces, 135 solved frequencies, 1000 vertices
+  realise 3578 frames (577s) = 14312 steps, chunk 116, amp 0.003, nl_flux 0, nl_adv 0, Ld 100.0, maps x1, speed x1 (save 4), device cpu
+  H 0.3987-2.3486, dt 0.2248, inertial period 113s (0.20 of the realisation)
+  init warm: |G|_F 1, RMS entry 0.000861 -> Adam lr 1.72e-05
+  medium free, COEFFICIENTS bounded to +-0.45 (x0.64-x1.57 per map sd): a [-0.3  -0.05  0.01] b [-0.03  0.35  0.35]
+  iteration 0 medium: H 0.399-2.349 (5.9x) against the fixed 0.399-2.349 (5.9x) it was solved in, damping x8.9, map lr 0.0137
