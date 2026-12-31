@@ -4,3 +4,8 @@
   s03                nominal 25.63 mm/s, 14 steps/frame; measured front 27.1 mm/s (quartiles 26.8-27.2), r(distance, arrival) 0.990
   s04                nominal 25.63 mm/s, 13 steps/frame; measured front 27.2 mm/s (quartiles 27.0-27.5), r(distance, arrival) 0.992
   s05                nominal 25.63 mm/s, 15 steps/frame; measured front 27.1 mm/s (quartiles 26.9-27.4), r(distance, arrival) 0.990
+  s06                nominal 25.63 mm/s, 14 steps/frame; measured front 27.3 mm/s (quartiles 26.9-27.5), r(distance, arrival) 0.988
+  s07                nominal 25.63 mm/s, 16 steps/frame; measured front 27.1 mm/s (quartiles 26.7-27.6), r(distance, arrival) 0.988
+  s08                nominal 25.63 mm/s, 15 steps/frame; measured front 27.2 mm/s (quartiles 26.8-27.4), r(distance, arrival) 0.989
+  s09                nominal 25.63 mm/s, 15 steps/frame; measured front 27.1 mm/s (quartiles 26.7-27.3), r(distance, arrival) 0.988
+  s10                nominal 25.63 mm/s, 12 steps/frame; measured front 27.2 mm/s (quartiles 26.9-27.4), r(distance, arrival) 0.992
