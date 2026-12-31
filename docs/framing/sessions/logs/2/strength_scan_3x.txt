@@ -1,2 +1,9 @@
 ref nobp_sm6_mapsmm_s3_box, runs , sheet graded as start, Ld 150, 577 s, seeds 100-103
 input | drive rms per step | terms | mean score, sd over draws | shallowest (H+h)/H | each draw
+start      | 0.0003 | linear    | +0.7074 0.0050 | nan | +0.7116 +0.7031 +0.7018 +0.7132
+start      | 0.0003 | nonlinear | +0.7074 0.0051 | 0.86 | +0.7118 +0.7030 +0.7018 +0.7132
+start      | 0.001 | nonlinear | +0.7076 0.0052 | 0.57 | +0.7125 +0.7025 +0.7023 +0.7131
+start      | 0.002 | nonlinear | +0.7078 0.0053 | 0.23 | +0.7132 +0.7015 +0.7034 +0.7129
+start      | 0.003 | nonlinear | +nan nan | -1.00 | +nan +nan +nan +nan
+start      | 0.004 | nonlinear | +nan nan | -1.00 | +nan +nan +nan +nan
+start      | 0.006 | nonlinear | +nan nan | -1.00 | +nan +nan +nan +nan
