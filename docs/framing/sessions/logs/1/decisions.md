@@ -26,3 +26,13 @@ Changed while the search ran:
   and the search model kept re-testing it. From candidate 159 on, each proposal must differ by at
   least 0.10 in some weight from everything already tried. The target of 250 stays, so the search has
   about 165 distinct media, not 250.
+
+Set after three of the five full scores were in (0.7598, 0.7601, 0.7592; uniform 0.7568), before the
+other two and before any fresh draw:
+
+- **Fresh draws**: the two media with the highest mean over the pipeline's own four draws go to the
+  fresh draws with the uniform medium: 16 draws, seeds 5000-5015, the same seeds for all three.
+  Sixteen rather than the minimum of eight because the differences are about the size of the scatter
+  between draws.
+- **Winner**: the one of those two with the higher mean over the fresh draws, whatever its difference
+  from uniform turns out to be.
