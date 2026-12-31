@@ -112,8 +112,8 @@ static void bwd(const M*m,S*s,const R*u0,const R*h0,const R*uo,const R*ho,R*lu,R
 }
 static void drive(const M*m,const R*a,R*h){ for(int q=0;q<m->nP;q++) h[m->Pv[q]]+=a[m->Pk[q]]*m->Pw[q]; }
 
-/* traj (nsteps+1)x(nE+nV) or NULL. Returns the shallowest (H + nlf h)/H met, or a value < 0 at once
-   when the sheet runs dry (frames are then left unfinished). */
+/* traj (nsteps+1)x(nE+nV) or NULL. Returns the shallowest (H + h)/H met (1 without the
+   flux term), or -1 at once when the sheet runs dry or the field blows up (frames unfinished). */
 double swe_forward(const M*m,int n,int K,const R*A,const R*H,const R*de,const R*dv,int save,int mean,
                    int nk,const int*keep,R*F,R*traj,double*peak){
   S s=mk(m); const int nE=m->nE,nV=m->nV; R*u=calloc(nE,4),*h=calloc(nV,4),*acc=calloc(nV,4);
@@ -130,7 +130,9 @@ double swe_forward(const M*m,int n,int K,const R*A,const R*H,const R*de,const R*
       for(int k=0;k<nk;k++) o[k]=x[keep[k]]*c; row++;
       if(mean){ memset(acc,0,4*nV); cnt=0; } }
   }
-  if(traj && lo>=0){ R*q=traj+(size_t)n*(nE+nV); memcpy(q,u,4*nE); memcpy(q+nE,h,4*nV); }
+  if(traj && lo!=-1){ R*q=traj+(size_t)n*(nE+nV); memcpy(q,u,4*nE); memcpy(q+nE,h,4*nV); }
+  /* without the flux term depth never enters, so h below -H is not a dry sheet */
+  if(m->nlf==0 && lo!=-1) lo=1;
   *peak=pk; free(u);free(h);free(acc);fr(&s); return lo;
 }
 void swe_backward(const M*m,int n,int K,const R*A,const R*H,const R*de,const R*dv,int save,int mean,

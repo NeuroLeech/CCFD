@@ -6,13 +6,3 @@
   init warm: |G|_F 1, RMS entry 0.000861 -> Adam lr 1.72e-05
   medium free, COEFFICIENTS bounded to +-0.45 (x0.64-x1.57 per map sd): a [-0.3  -0.05  0.01] b [-0.03  0.35  0.35]
   iteration 0 medium: H 0.399-2.349 (5.9x) against the fixed 0.399-2.349 (5.9x) it was solved in, damping x8.9, map lr 0.0137
-  iteration 0 realised: sim +0.6016 +- 0.0055
-  convex S realised the repo's way, same length: sim +0.5816 +- 0.0161   (interpolation gap +0.0200)
-        dumped G at iteration 0
-     1  surrogate +0.6265  [14.8s]
-     2  surrogate +0.6329  [13.2s]
-     3  surrogate +0.6357  [13.2s]
-     4  surrogate +0.6396  [12.7s]
-     5  surrogate +0.6508  [13.8s]
-     6  surrogate +0.6439  [12.5s]
-     7  surrogate +0.6288  [13.0s]

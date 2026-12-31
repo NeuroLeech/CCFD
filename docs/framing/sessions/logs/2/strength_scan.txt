@@ -1,2 +1,9 @@
 ref grclip100_nolag, runs , sheet graded as start, Ld 100, 577 s, seeds 100-103
 input | drive rms per step | terms | mean score, sd over draws | shallowest (H+h)/H | each draw
+start      | 0.003 | linear    | +0.5910 0.0154 | nan | +0.5860 +0.5752 +nan +0.6119
+start      | 0.003 | nonlinear | +0.5893 0.0161 | -1.00 | +0.5844 +0.5725 +nan +0.6111
+start      | 0.005 | nonlinear | +nan nan | -1.00 | +nan +nan +nan +nan
+start      | 0.007 | nonlinear | +nan nan | -1.00 | +nan +nan +nan +nan
+start      | 0.01 | nonlinear | +nan nan | -1.00 | +nan +nan +nan +nan
+start      | 0.014 | nonlinear | +nan nan | -1.00 | +nan +nan +nan +nan
+start      | 0.02 | nonlinear | +nan nan | -1.00 | +nan +nan +nan +nan
