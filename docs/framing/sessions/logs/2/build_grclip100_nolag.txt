@@ -15,3 +15,8 @@
   impulse responses over 1000 of 9374 vertices (0.41 GiB, 9.4x smaller than full width)
     filter response over the kept bins: 0.000-1.000, 37 of 135 bins above 0.5
   transfer: 135 frequencies x 100 channels from a 4096-frame window [287s]
+  solve: pearson vs raw +0.7322, spearman vs raw +0.6939
+  convergence: objective 0.7059 after 400 accepted steps of 400; last 5 gains +4.8e-05, +4.5e-05, +4.3e-05, +4.2e-05
+  draws 2-2 scored over 1 workers
+
+  realised over 14313 frames, 2 draws: sim +0.6655 +- 0.0033   gap 0.084   rank 18.7
