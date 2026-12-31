@@ -3,3 +3,6 @@ input | drive rms per step | terms | mean score, sd over draws | shallowest (H+h
 start      | 0.003 | linear    | +0.6373 0.0052 | nan | +0.6406 +0.6369 +0.6425 +0.6290
 start      | 0.003 | nonlinear | +0.6353 0.0053 | 0.09 | +0.6377 +0.6360 +0.6409 +0.6267
 nonlinear  | 0.003 | linear    | +0.6723 0.0037 | nan | +0.6740 +0.6714 +0.6769 +0.6668
+nonlinear  | 0.003 | nonlinear | +0.6719 0.0037 | 0.53 | +0.6733 +0.6715 +0.6765 +0.6663
+linear     | 0.003 | linear    | +0.6726 0.0036 | nan | +0.6742 +0.6719 +0.6771 +0.6672
+linear     | 0.003 | nonlinear | +0.6712 0.0036 | 0.26 | +0.6722 +0.6713 +0.6757 +0.6656
