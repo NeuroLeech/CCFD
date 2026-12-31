@@ -7,8 +7,9 @@ Measures as in docs/framing/logs/a5/a5_compare.py, over all solved frequencies:
   phase      mean cosine of the phase difference of S_ij, weighted by |S1_ij| |S2_ij|
 
 Writes to docs/framing/sessions/logs/3/: compare_pairs.csv (every pair of solves),
-compare_pieces.csv (per input piece: how alike its row of S is to the fsaverage one, and its
-share of the input power) and prints the summary.
+compare_pieces.csv and compare_regions.csv (per input piece, and per Glasser parcel holding the
+pieces: how alike its rows of S are to the fsaverage ones, and its share of the input power) and
+prints the summary.
 
   python fit/geometry_compare.py
 """
@@ -88,23 +89,34 @@ def main():
                                   allow_pickle=True)["tags"]]
     R = F["fsaverage5"]
 
-    def row(a):
-        num = np.einsum("fij,fij->i", np.conj(R["S"]), a["S"]).real
-        den = np.sqrt((np.abs(R["S"]) ** 2).sum((0, 2)) * (np.abs(a["S"]) ** 2).sum((0, 2)))
-        return num / den
+    def rows_like(a, G):
+        """Per group (rows of the 0/1 matrix G): the S measure over the group's rows alone."""
+        num = G @ np.einsum("fij,fij->i", np.conj(R["S"]), a["S"]).real
+        return num / np.sqrt((G @ (np.abs(R["S"]) ** 2).sum((0, 2)))
+                             * (G @ (np.abs(a["S"]) ** 2).sum((0, 2))))
 
-    def share(a, z):
+    def share(a, z, G):
         p = np.asarray(z["w"], float) @ a["d"]
-        return p / p.sum()
+        return G @ (p / p.sum())
+    import individual_mesh
+    c = individual_mesh.load("fsaverage5")
+    x = np.load(os.path.join(RESULTS, "xspec_asc_first_area_100.npz"), allow_pickle=True)
+    own = np.array([np.bincount(c.lab[x["labels"] == i]).argmax() for i in range(len(tg))])
+    parcels = sorted(set(own.tolist()))
+    print(f"\n  {len(tg)} pieces in {len(parcels)} Glasser parcels")
     others = [t for t in F if t != "fsaverage5"]
-    with open(os.path.join(OUT, "compare_pieces.csv"), "w", newline="") as f:
-        w = csv.writer(f)
-        w.writerow(["piece", "share_fsaverage5"] + [f"row_{t}" for t in others]
-                   + [f"share_{t}" for t in others])
-        cols = [share(R, meta["fsaverage5"])] + [row(F[t]) for t in others] \
-            + [share(F[t], meta[t]) for t in others]
-        for i, nm in enumerate(tg):
-            w.writerow([nm] + [f"{c[i]:.4f}" for c in cols])
+    short = lambda n: n.replace("L_", "").replace("_ROI", "")
+    for nm, names, G in (("pieces", tg, np.eye(len(tg))),
+                         ("regions", [short(c.names[q]) for q in parcels],
+                          np.array([(own == q).astype(float) for q in parcels]))):
+        cols = [G.sum(1).astype(int), share(R, meta["fsaverage5"], G)] \
+            + [rows_like(F[t], G) for t in others] + [share(F[t], meta[t], G) for t in others]
+        with open(os.path.join(OUT, f"compare_{nm}.csv"), "w", newline="") as f:
+            w = csv.writer(f)
+            w.writerow([nm[:-1], "pieces", "share_fsaverage5"] + [f"row_{t}" for t in others]
+                       + [f"share_{t}" for t in others])
+            for i, n in enumerate(names):
+                w.writerow([n, cols[0][i]] + [f"{v[i]:.4f}" for v in cols[1:]])
 
 
 if __name__ == "__main__":
