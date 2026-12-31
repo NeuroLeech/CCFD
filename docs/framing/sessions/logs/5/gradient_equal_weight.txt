@@ -1,0 +1,12 @@
+box slow equal-weight total 0.267 (0.062..0.098)
+box fast equal-weight total 0.083 (0.044..0.071)
+    slow {'fitted': 0.37, 'independent': 0.16, 'random0': 0.14, 'random1': 0.11, 'random2': 0.09, 'timing0': 0.11, 'timing1': 0.14, 'timing2': 0.14}
+    fast {'fitted': 0.19, 'independent': 0.2, 'random0': 0.09, 'random1': 0.09, 'random2': 0.07, 'timing0': 0.12, 'timing1': 0.1, 'timing2': 0.11}
+seed1_box slow equal-weight total 0.250 (0.061..0.093)
+seed1_box fast equal-weight total 0.081 (0.043..0.071)
+    slow {'fitted': 0.37, 'independent': 0.17, 'random0': 0.14, 'random1': 0.11, 'random2': 0.09, 'timing0': 0.16, 'timing1': 0.16, 'timing2': 0.15}
+    fast {'fitted': 0.19, 'independent': 0.19, 'random0': 0.09, 'random1': 0.09, 'random2': 0.06, 'timing0': 0.1, 'timing1': 0.11, 'timing2': 0.1}
+grad_box slow equal-weight total 0.239 (0.059..0.081)
+grad_box fast equal-weight total 0.085 (0.062..0.078)
+    slow {'fitted': 0.33, 'independent': 0.09, 'random0': 0.12, 'random1': 0.13, 'random2': 0.12, 'timing0': 0.09, 'timing1': 0.08, 'timing2': 0.1}
+    fast {'fitted': 0.18, 'independent': 0.09, 'random0': 0.11, 'random1': 0.1, 'random2': 0.1, 'timing0': 0.04, 'timing1': 0.09, 'timing2': 0.09}

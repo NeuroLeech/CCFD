@@ -46,7 +46,7 @@ def fig_distance(a, z):
     ax[0].set_title("Mean distance of contributing pieces", loc="left"); ax[0].set_ylabel("mm (median patch)")
     ax[0].axhline(np.median(z.D.mean(0)), color=INK2, lw=0.8, ls="--")
     ax[0].text(z.hz[-1], np.median(z.D.mean(0)) + 1, "all pieces, equal weight", ha="right", fontsize=7.5, color=INK2)
-    ax[0].set_ylim(50, 120); ax[0].legend(frameon=False, fontsize=7.5, loc="lower right", ncol=3, columnspacing=0.8, handlelength=1.4)
+    ax[0].set_ylim(30, 120); ax[0].legend(frameon=False, fontsize=7.5, loc="lower left")
     for k, t, x in ((1, f"Share from pieces within {NEAR:.0f} mm", "near"), (2, f"Share from pieces beyond {FAR:.0f} mm", "far")):
         _line(ax[k], z.hz, 100 * d[x]); ax[k].set_title(t, loc="left"); ax[k].set_ylabel("% of contributions"); ax[k].set_ylim(0, 100)
     _line(ax[3], z.hz, 100 * d["opposing"]); ax[3].set_ylim(0, 50)
