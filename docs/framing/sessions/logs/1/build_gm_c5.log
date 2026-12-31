@@ -1,0 +1,35 @@
+[FCTarget] group-RBCNKI100nobp_hemi-L_space-fsaverage5_mask-glasser_spearmanfc.npy
+           9305 vertices (69 of cortex.nV unmatched), 1999771 edges, metric=spearman, centre=double, burn=50
+  profiles read from the file (100 channels); --profile taper not applied
+  hybrid input: 100 channels, 1880 driven vertices, 9409 mm2 (17.3% of cortex), from xspec_asc_first_area_100.npz
+  frames at TR/4 = 0.1613 s; save 12 steps/frame, damping 0.001613/step
+    spread 4.42 mm/s, decay 8.3 s (52 frames), reach 37 mm
+    reference medium: 3.04 mm/s, 97.7 s, reach 297 mm;  BOLD 1/e decay 9.0 s
+  low-pass FWHM 8.00 frames (= 2 TR = 1.290 s), cutting at the fMRI Nyquist 0.775 Hz
+  clock: frame 0.1613s, impulse window 384 frames (62s, decay 52 frames), pad 4096, realise 3578 frames (577s)
+  designed grading speed:myelin=0.2953,speed:thickness=0.2135,speed:sulc=-0.0493,damping:myelin=0.4500,damping:thickness=0.4500,damping:sulc=0.4500: a [ 0.295  0.214 -0.049], b [0.45 0.45 0.45] (maps myelin, thickness, sulc)
+  maps median-matched: median speed per step x0.484 and damping x1.680 of the flat medium's; save 12 -> 25 steps/frame, base damping 1.613e-03 -> 4.606e-04 per step (median speed off by +0.8% from rounding)
+  frames are the mean of the field over each frame's 25 steps, not a snapshot (anti-alias; impulses and realisation alike)
+  maps clipped (iqr): speed 0.506-2.012 (4.0x), depth 0.256-4.049 (15.8x), damping 0.00086-0.02427 (28.2x)
+  rotation: inertial period 3684 s (0.024 rad per decay time), Rossby radius 9413 mm; edge absorption at the rim: time 3.583 s (3.9x the bulk damping rate)
+  100 pieces, save 25 steps/frame, per-step damping 4.61e-04, rotation 1.10e-05, sponge 1.80e-03, impulse window 384 frames (decay 87)
+  smoothing: FWHM 8.0 frames, kernel length 29
+  impulse responses over 9332 of 9374 vertices (1.33 GiB, 1.0x smaller than full width)
+  smoothed 6 mm: H read from 9332 vertices onto 2000
+  transfer: 135 frequencies x 100 channels from a 4096-frame window [520s]
+      nfev     15  rho +0.73286487  |grad|*|L| 4.9001e-01
+      nfev     30  rho +0.76636368  |grad|*|L| 1.8934e-01
+      nfev     45  rho +0.78183487  |grad|*|L| 2.1190e-01
+      nfev     60  rho +0.79011478  |grad|*|L| 1.5011e-01
+      nfev     75  rho +0.79544034  |grad|*|L| 1.4202e-01
+      nfev     90  rho +0.79920822  |grad|*|L| 1.0580e-01
+      nfev    105  rho +0.80205665  |grad|*|L| 1.7539e-01
+      nfev    120  rho +0.80420402  |grad|*|L| 1.0855e-01
+      nfev    135  rho +0.80585495  |grad|*|L| 8.9446e-02
+      nfev    150  rho +0.80711570  |grad|*|L| 1.9187e-01
+    factored solve: rank 20, corr = +0.807214, 151 evaluations (STOP: TOTAL NO. OF F,G EVALUATIONS EXCEEDS LIMIT)
+  solve: pearson vs raw +0.8196, spearman vs raw +0.7960
+  convergence: objective 0.8072 after 146 accepted steps of 150; last 5 gains +2.1e-03, +1.7e-03, +1.3e-03, +9.8e-05
+  draws 2-4 scored over 3 workers
+
+  realised over 3578 frames, 4 draws: sim +0.7577 +- 0.0055   gap 0.073   rank 17.6
