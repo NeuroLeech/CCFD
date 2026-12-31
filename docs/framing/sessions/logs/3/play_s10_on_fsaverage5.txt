@@ -1,0 +1,3 @@
+  medium on fsaverage5: 12 steps/frame of 0.3445 mm (smallest edge 0.993 mm), wave speed 25.63 mm/s, decay 8.333 s, edge absorption at the rim 7.465 s, inertial period 7675 s
+  smoothing: FWHM 8.0 frames, kernel length 29
+  RESULT play input s10 on fsaverage5: realised FC +0.4880 +- 0.0138 (4 draws), effective rank 26.5
