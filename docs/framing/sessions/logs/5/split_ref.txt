@@ -1,0 +1,2 @@
+  nobp_sm6_s3_box: 100 pieces; parcels that are no piece's majority: none; piece purity min 0.50, median 1.00
+    transfer: frame 0/640
