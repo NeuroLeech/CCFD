@@ -1,0 +1,3 @@
+strength 0.003: C shallowest (H+h)/H 0.25; torch finite throughout, lowest (H+h)/H in finite frames 0.25
+strength 0.004: C shallowest (H+h)/H 0.00; torch finite throughout, lowest (H+h)/H in finite frames 0.00
+strength 0.005: C stops, dry; torch not finite from frame 330 of 3578, lowest (H+h)/H in finite frames -55886228.00

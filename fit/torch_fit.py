@@ -617,6 +617,10 @@ def main():
                          "re-scored with 6")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--tag", default=None, help="results/torchfit_<tag>.npz")
+    ap.add_argument("--resume", action="store_true",
+                    help="write the whole optimiser state to results/torchfit_<tag>_state.pt every "
+                         "5 steps, and pick up from it if it is there: a fit cut off part-way "
+                         "continues exactly as it would have run")
     ap.add_argument("--dump", default="", dest="dump",
                     help="comma-separated iterations at which to write the CURRENT G to "
                          "results/torchfit_<tag>_it<n>.npz, in the same layout as the "
@@ -770,13 +774,19 @@ def main():
                   f"{fit.Hf.max():.3f} = {fit.Hf.max()/fit.Hf.min():.1f}x fixed), "
                   f"damping x{float(s0f.max()/s0f.min()):.1f}, map lr {a.map_lr*mrms:.3g}")
 
-    m0, s0 = efit.realised(G, seeds=tuple(range(a.eval_draws)))
-    print(f"  iteration 0 realised: sim {m0:+.4f} +- {s0:.4f}", flush=True)
+    state_f = os.path.join(RESULTS, f"torchfit_{a.tag}_state.pt")
+    saved = (torch.load(state_f, weights_only=False)
+             if a.resume and a.tag and os.path.exists(state_f) else None)
+    if saved is None:
+        m0, s0 = efit.realised(G, seeds=tuple(range(a.eval_draws)))
+        print(f"  iteration 0 realised: sim {m0:+.4f} +- {s0:.4f}", flush=True)
+    else:
+        m0 = np.nan
     # A non-finite baseline must not become `best`: `m > nan` is False for every m, so
     # a NaN seed silently disables best-tracking for the whole run.
     seed0 = ((m0, G.detach().cpu().numpy().copy(), 0, timing_state()) if np.isfinite(m0)
              else (-np.inf, None, 0, {}))
-    if a.init == "warm":
+    if a.init == "warm" and saved is None:
         # The one thing the G-vs-S interpolation difference could cost. Same S, same
         # length, same seeds, realised the repo's way instead of this module's. On the
         # EVALUATION object, the one m0 came from: with --eval-seconds the training length
@@ -845,10 +855,25 @@ def main():
 
     opt = (torch.optim.SGD(groups) if a.optimizer == "sgd" else torch.optim.Adam(groups))
     hist, best = [], seed0        # iteration 0 competes, or the first eval always wins
-    dump(0)
-    nskip = 0
+    nskip, first = 0, 1
     prev_state = None
-    for it in range(1, a.iters + 1):
+    if saved is None:
+        dump(0)
+    else:
+        with torch.no_grad():
+            for q, v in zip([q for gr in opt.param_groups for q in gr["params"]], saved["params"]):
+                q.copy_(v)
+        opt.load_state_dict(saved["opt"])
+        torch.set_rng_state(saved["rng"])
+        hist, best, nskip, prev_state = saved["hist"], saved["best"], saved["nskip"], saved["prev"]
+        first = saved["it"] + 1
+        print(f"  resumed after step {saved['it']}", flush=True)
+    for it in range(first, a.iters + 1):
+        if a.resume and a.tag and it > first and (it - 1) % 5 == 0:
+            torch.save(dict(it=it - 1, opt=opt.state_dict(), rng=torch.get_rng_state(), hist=hist,
+                            params=[q.detach() for gr in opt.param_groups for q in gr["params"]],
+                            best=best, nskip=nskip, prev=prev_state), state_f + ".tmp")
+            os.replace(state_f + ".tmp", state_f)
         t0 = time.time()
         opt.zero_grad()
         obj, z0, zl = step_objective()

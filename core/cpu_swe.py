@@ -6,7 +6,8 @@ steps, too slow through torch autograd on a CPU to run a fit and its control in 
 day. `run` takes the arguments of torch_swe.run and returns the same (frames, None, None), and
 its gradient reaches the drive A, the depth H and the damping sw.sig_v / sw.sig_e.
 
-The whole trajectory is held during a gradient: 4 (nE + nV) bytes a step, 2.1 GB at 577 s.
+A gradient holds the whole trajectory, 4 (nE + nV) bytes a step, 2.1 GB at 577 s; runs past
+MAX_TRAJ are checkpointed instead, for one more forward pass.
 Where (H + h) goes negative the frames come back as NaN, as the torch run's do soon after.
 
   python core/cpu_swe.py        # agreement with torch_swe: frames and every gradient
@@ -43,10 +44,11 @@ def _lib():
         L = ctypes.CDLL(so)
         P, I = ctypes.c_void_p, ctypes.c_int
         L.swe_forward.restype = ctypes.c_double
-        L.swe_forward.argtypes = [P, I, I, _f, _f, _f, _f, I, I, I, _i, _f, P,
+        L.swe_forward.argtypes = [P, I, I, _f, _f, I, _f, _f, _f, _f, I, I, I, _i, _f, P,
                                   ctypes.POINTER(ctypes.c_double)]
         L.swe_backward.restype = None
-        L.swe_backward.argtypes = [P, I, I, _f, _f, _f, _f, I, I, I, _i, _f, P, _f, _d, _d, _d]
+        L.swe_backward.argtypes = [P, I, I, I, _f, _f, I, _f, _f, _f, _f, I, I, I, _i, _f, P, _f, _d,
+                                   _d, _d]
         _LIB = L
     return _LIB
 
@@ -85,6 +87,7 @@ def _model(sw, P, dt, g):
     return m, a
 
 
+MAX_TRAJ = 2.5e9    # bytes of trajectory a gradient may hold; see _Run.forward
 LAST = {}          # the last run's shallowest (H + h)/H and peak h/H
 
 
@@ -96,29 +99,54 @@ class _Run(torch.autograd.Function):
         de, dv = 1.0 / (1.0 + m.dt * _np(se)), 1.0 / (1.0 + m.dt * _np(sv))
         n, K = An.shape
         F = np.zeros(((n + save - 1) // save, len(keep)), np.float32)
-        traj = np.empty((n + 1, m.nE + m.nV), np.float32) if need else None
-        pk = ctypes.c_double()
-        lo = _lib().swe_forward(ctypes.byref(m), n, K, An, Hn, de, dv, save, mean, len(keep),
-                                keep, F, traj.ctypes.data if need else None, ctypes.byref(pk))
-        LAST.update(shallowest=lo, peak=pk.value)
+        # A gradient needs every state. Up to MAX_TRAJ bytes they are kept; past it only the state
+        # at the start of each stretch is, and backward re-runs one stretch at a time.
+        w, cut = m.nE + m.nV, [0, n]
+        if need and 4 * w * n > MAX_TRAJ:
+            seg = max(1, int(MAX_TRAJ / (4 * w) / 4) // save) * save
+            cut = [0] + list(range(1 + seg, n, seg)) + [n]
+        keep_all = need and len(cut) == 2
+        traj = np.empty((n + 1, w), np.float32) if keep_all else None
+        u, h, lo, peak, starts = np.zeros(m.nE, np.float32), np.zeros(m.nV, np.float32), 1.0, 0.0, []
+        for t0, t1 in zip(cut[:-1], cut[1:]):
+            starts.append((u.copy(), h.copy()) if need else None)
+            pk = ctypes.c_double()
+            lo = min(lo, _lib().swe_forward(
+                ctypes.byref(m), t0, t1 - t0, u, h, K, An[t0:t1], Hn, de, dv, save, mean, len(keep),
+                keep, F, traj.ctypes.data if keep_all else None, ctypes.byref(pk)))
+            peak = max(peak, pk.value)
+            if lo < 0:
+                break
+        LAST.update(shallowest=lo, peak=peak)
         if lo < 0:
             F[:] = np.nan
-        ctx.saved = (An, Hn, de, dv, traj, lo)
+        ctx.saved = (An, Hn, de, dv, traj, lo, cut, starts)
         ctx.pack = pack
         return torch.from_numpy(F)
 
     @staticmethod
     def backward(ctx, gF):
         m, arrs, save, mean, keep, _ = ctx.pack
-        An, Hn, de, dv, traj, lo = ctx.saved
+        An, Hn, de, dv, traj, lo, cut, starts = ctx.saved
         ctx.saved = None
         gA = np.zeros_like(An)
         gH, gsv, gse = np.zeros(m.nV), np.zeros(m.nV), np.zeros(m.nE)
         if lo < 0:
             gA[:] = np.nan
         else:
-            _lib().swe_backward(ctypes.byref(m), *An.shape, An, Hn, de, dv, save, mean, len(keep),
-                                keep, _np(gF), traj.ctypes.data, gA, gH, gse, gsv)
+            gF, (n, K), w = _np(gF), An.shape, m.nE + m.nV
+            F = np.zeros_like(gF)
+            lu, lh = np.zeros(m.nE, np.float32), np.zeros(m.nV, np.float32)
+            buf = traj if traj is not None else np.empty((max(np.diff(cut)) + 1, w), np.float32)
+            for j in range(len(cut) - 2, -1, -1):
+                t0, t1 = cut[j], cut[j + 1]
+                if traj is None:
+                    _lib().swe_forward(ctypes.byref(m), t0, t1 - t0, *starts[j], K, An[t0:t1], Hn, de,
+                                       dv, save, mean, len(keep), keep, F, buf.ctypes.data,
+                                       ctypes.byref(ctypes.c_double()))
+                _lib().swe_backward(ctypes.byref(m), t0, t1 - t0, n, lu, lh, K, An[t0:t1], Hn, de, dv,
+                                    save, mean, len(keep), keep, gF, buf.ctypes.data, gA[t0:t1],
+                                    gH, gse, gsv)
         T = lambda a: torch.from_numpy(a.astype(np.float32))
         return torch.from_numpy(gA), T(gH), T(gsv), T(gse), None
 
@@ -138,15 +166,18 @@ def run(sw, A, P, dt, g, H, save=1, chunk=0, keep=None, decimate="snapshot"):
 
 def main():
     import time
+    global MAX_TRAJ
     import torch_swe
-    c, s, dt, g, Hf, P, A = torch_swe._setup(nsteps=400)
+    c, s, dt, g, Hf, P, A = torch_swe._setup(nsteps=250)
     s.f = np.full_like(s.f, 1 / 20.0)                       # rotation large enough to matter
     keep = np.arange(0, c.nV, 7)
     rng = np.random.default_rng(0)
     rel = lambda a, b: float(np.abs(a - b).max() / np.abs(b).max())
     for nlf, nla, mean, mult in ((0, 0, 0, 1), (1, 1, 0, 40), (1, 0, 1, 40), (0, 1, 1, 40)):
         res = []
-        for eng, dty in ((torch_swe, torch.float64), (torch_swe, torch.float32), (None, torch.float32)):
+        for eng, dty, cap in ((torch_swe, torch.float64, 0), (torch_swe, torch.float32, 0),
+                              (None, torch.float32, 2.5e9), (None, torch.float32, 1.5e7)):
+            MAX_TRAJ = cap
             sw = torch_swe.TorchSWE(s, dtype=dty, nl_flux=nlf, nl_adv=nla, cortex=c)
             T = lambda a: torch.tensor(np.asarray(a), dtype=dty, requires_grad=True)
             At, H = T(A * mult), T(Hf)
@@ -158,12 +189,12 @@ def main():
             ((F * w).sum() + 50 * (F ** 2).sum()).backward()
             res.append([F.detach().numpy()] + [q.grad.numpy() for q in (At, H, sw.sig_v, sw.sig_e)]
                        + [time.time() - t0])
-        ref, t32, cc = res
+        ref, t32, cc, ck = res
         print(f"flux {nlf} advection {nla} {'mean' if mean else 'snapshot'} frames, drive x{mult}: "
               f"shallowest {LAST['shallowest']:.2f}, peak h/H {LAST['peak']:.2f}")
         for k, nm in enumerate(("frames", "dA", "dH", "dsig_v", "dsig_e")):
             print(f"   {nm:7s} against float64 torch: C {rel(cc[k], ref[k]):.1e}   "
-                  f"float32 torch {rel(t32[k], ref[k]):.1e}")
+                  f"C checkpointed {rel(ck[k], ref[k]):.1e}   float32 torch {rel(t32[k], ref[k]):.1e}")
         print(f"   {len(A)} steps, forward and backward: torch float32 {t32[-1]:.2f}s, C {cc[-1]:.2f}s",
               flush=True)
 

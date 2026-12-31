@@ -1,9 +1,9 @@
-ref grclip100_nolag, runs , sheet graded as start, Ld 100, 577 s, seeds 100-103
+ref grclip100_nolag, runs , sheet graded as start, Ld 100, 577 s, seeds 100-105
 input | drive rms per step | terms | mean score, sd over draws | shallowest (H+h)/H | each draw
-start      | 0.003 | linear    | +0.5910 0.0154 | nan | +0.5860 +0.5752 +nan +0.6119
-start      | 0.003 | nonlinear | +0.5893 0.0161 | -1.00 | +0.5844 +0.5725 +nan +0.6111
-start      | 0.005 | nonlinear | +nan nan | -1.00 | +nan +nan +nan +nan
-start      | 0.007 | nonlinear | +nan nan | -1.00 | +nan +nan +nan +nan
-start      | 0.01 | nonlinear | +nan nan | -1.00 | +nan +nan +nan +nan
-start      | 0.014 | nonlinear | +nan nan | -1.00 | +nan +nan +nan +nan
-start      | 0.02 | nonlinear | +nan nan | -1.00 | +nan +nan +nan +nan
+start      | 0.001 | linear    | +0.5969 0.0171 | nan | +0.5860 +0.5752 +0.5831 +0.6119 +0.6009 +0.6241
+start      | 0.001 | nonlinear | +0.5963 0.0171 | 0.61 | +0.5863 +0.5751 +0.5813 +0.6122 +0.5999 +0.6232
+start      | 0.002 | nonlinear | +0.5950 0.0173 | 0.21 | +0.5858 +0.5741 +0.5784 +0.6121 +0.5984 +0.6212
+start      | 0.003 | nonlinear | +0.5964 0.0166 | -1.00 | +0.5844 +0.5725 +nan +0.6111 +0.5963 +0.6177
+start      | 0.0035 | nonlinear | +0.5949 0.0163 | -1.00 | +0.5834 +0.5713 +nan +0.6100 +0.5949 +0.6151
+start      | 0.004 | nonlinear | +0.5967 0.0146 | -1.00 | +0.5821 +nan +nan +nan +nan +0.6114
+start      | 0.005 | nonlinear | +nan nan | -1.00 | +nan +nan +nan +nan +nan +nan

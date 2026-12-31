@@ -1,28 +1,28 @@
 flux 0 advection 0 snapshot frames, drive x1: shallowest 1.00, peak h/H 0.00
-   frames  against float64 torch: C 3.9e-06   float32 torch 5.3e-06
-   dA      against float64 torch: C 7.8e-06   float32 torch 1.1e-05
-   dH      against float64 torch: C 3.9e-06   float32 torch 5.7e-06
-   dsig_v  against float64 torch: C 7.1e-06   float32 torch 1.0e-05
-   dsig_e  against float64 torch: C 6.6e-06   float32 torch 1.0e-05
-   400 steps, forward and backward: torch float32 77.20s, C 0.58s
-flux 1 advection 1 snapshot frames, drive x40: shallowest 0.82, peak h/H 0.09
-   frames  against float64 torch: C 4.5e-06   float32 torch 6.6e-06
-   dA      against float64 torch: C 8.7e-06   float32 torch 1.2e-05
-   dH      against float64 torch: C 6.0e-06   float32 torch 9.7e-06
-   dsig_v  against float64 torch: C 8.7e-06   float32 torch 1.3e-05
-   dsig_e  against float64 torch: C 1.0e-05   float32 torch 1.5e-05
-   400 steps, forward and backward: torch float32 119.06s, C 0.80s
-flux 1 advection 0 mean frames, drive x40: shallowest 0.82, peak h/H 0.08
-   frames  against float64 torch: C 4.6e-06   float32 torch 6.8e-06
-   dA      against float64 torch: C 8.7e-06   float32 torch 1.2e-05
-   dH      against float64 torch: C 6.2e-06   float32 torch 8.6e-06
-   dsig_v  against float64 torch: C 8.8e-06   float32 torch 1.3e-05
-   dsig_e  against float64 torch: C 8.4e-06   float32 torch 1.2e-05
-   400 steps, forward and backward: torch float32 38.15s, C 0.50s
-flux 0 advection 1 mean frames, drive x40: shallowest 0.81, peak h/H 0.08
-   frames  against float64 torch: C 3.9e-06   float32 torch 5.5e-06
-   dA      against float64 torch: C 8.6e-06   float32 torch 1.2e-05
-   dH      against float64 torch: C 4.8e-06   float32 torch 7.5e-06
-   dsig_v  against float64 torch: C 8.3e-06   float32 torch 1.2e-05
-   dsig_e  against float64 torch: C 1.0e-05   float32 torch 1.5e-05
-   400 steps, forward and backward: torch float32 193.57s, C 0.74s
+   frames  against float64 torch: C 2.9e-06   C checkpointed 2.9e-06   float32 torch 3.8e-06
+   dA      against float64 torch: C 4.3e-06   C checkpointed 4.3e-06   float32 torch 6.1e-06
+   dH      against float64 torch: C 3.1e-06   C checkpointed 3.1e-06   float32 torch 4.3e-06
+   dsig_v  against float64 torch: C 3.2e-06   C checkpointed 3.2e-06   float32 torch 4.8e-06
+   dsig_e  against float64 torch: C 3.2e-06   C checkpointed 3.2e-06   float32 torch 4.5e-06
+   250 steps, forward and backward: torch float32 2.75s, C 1.28s
+flux 1 advection 1 snapshot frames, drive x40: shallowest 0.87, peak h/H 0.09
+   frames  against float64 torch: C 3.1e-06   C checkpointed 3.1e-06   float32 torch 4.5e-06
+   dA      against float64 torch: C 5.5e-06   C checkpointed 5.5e-06   float32 torch 8.0e-06
+   dH      against float64 torch: C 5.3e-06   C checkpointed 5.3e-06   float32 torch 6.6e-06
+   dsig_v  against float64 torch: C 5.8e-06   C checkpointed 5.8e-06   float32 torch 8.5e-06
+   dsig_e  against float64 torch: C 4.4e-06   C checkpointed 4.4e-06   float32 torch 7.4e-06
+   250 steps, forward and backward: torch float32 5.96s, C 0.52s
+flux 1 advection 0 mean frames, drive x40: shallowest 0.87, peak h/H 0.08
+   frames  against float64 torch: C 3.1e-06   C checkpointed 3.1e-06   float32 torch 4.4e-06
+   dA      against float64 torch: C 6.0e-06   C checkpointed 6.0e-06   float32 torch 7.8e-06
+   dH      against float64 torch: C 4.8e-06   C checkpointed 4.8e-06   float32 torch 7.1e-06
+   dsig_v  against float64 torch: C 5.7e-06   C checkpointed 5.7e-06   float32 torch 8.3e-06
+   dsig_e  against float64 torch: C 4.8e-06   C checkpointed 4.8e-06   float32 torch 7.0e-06
+   250 steps, forward and backward: torch float32 2.89s, C 0.34s
+flux 0 advection 1 mean frames, drive x40: shallowest 1.00, peak h/H 0.08
+   frames  against float64 torch: C 2.8e-06   C checkpointed 2.8e-06   float32 torch 4.0e-06
+   dA      against float64 torch: C 5.7e-06   C checkpointed 5.7e-06   float32 torch 7.8e-06
+   dH      against float64 torch: C 4.6e-06   C checkpointed 4.6e-06   float32 torch 6.5e-06
+   dsig_v  against float64 torch: C 5.9e-06   C checkpointed 5.9e-06   float32 torch 8.5e-06
+   dsig_e  against float64 torch: C 5.0e-06   C checkpointed 5.0e-06   float32 torch 7.1e-06
+   250 steps, forward and backward: torch float32 4.36s, C 0.52s

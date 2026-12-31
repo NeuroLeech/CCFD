@@ -112,12 +112,15 @@ static void bwd(const M*m,S*s,const R*u0,const R*h0,const R*uo,const R*ho,R*lu,R
 }
 static void drive(const M*m,const R*a,R*h){ for(int q=0;q<m->nP;q++) h[m->Pv[q]]+=a[m->Pk[q]]*m->Pw[q]; }
 
-/* traj (nsteps+1)x(nE+nV) or NULL. Returns the shallowest (H + h)/H met (1 without the
+/* Steps t0 .. t0+n-1 of a run of N, from state u,h (updated in place); A is this stretch's drive, F and
+   gF the whole run's frames. A stretch must start at 0 or just after a saved frame. Backward takes and
+   returns the cotangents lu,lh of the state at its end and start.
+   traj (n+1)x(nE+nV) or NULL. Returns the shallowest (H + h)/H met (1 without the
    flux term), or -1 at once when the sheet runs dry or the field blows up (frames unfinished). */
-double swe_forward(const M*m,int n,int K,const R*A,const R*H,const R*de,const R*dv,int save,int mean,
+double swe_forward(const M*m,int t0,int n,R*u,R*h,int K,const R*A,const R*H,const R*de,const R*dv,int save,int mean,
                    int nk,const int*keep,R*F,R*traj,double*peak){
-  S s=mk(m); const int nE=m->nE,nV=m->nV; R*u=calloc(nE,4),*h=calloc(nV,4),*acc=calloc(nV,4);
-  int cnt=0,row=0; double lo=1; double pk=0;
+  S s=mk(m); const int nE=m->nE,nV=m->nV; R*acc=calloc(nV,4);
+  int cnt=0,row=(t0+save-1)/save; double lo=1; double pk=0;
   for(int t=0;t<n;t++){
     drive(m,A+(size_t)t*K,h);
     if(traj){ R*q=traj+(size_t)t*(nE+nV); memcpy(q,u,4*nE); memcpy(q+nE,h,4*nV); }
@@ -126,21 +129,21 @@ double swe_forward(const M*m,int n,int K,const R*A,const R*H,const R*de,const R*
     if(mn<lo) lo=mn; if(mx>pk) pk=mx;
     if(!(h[0]<1e6f && h[0]>-1e6f) || (m->nlf!=0 && lo<0)){ lo=-1; break; }
     if(mean){ for(int v=0;v<nV;v++) acc[v]+=h[v]; cnt++; }
-    if(t%save==0){ R*o=F+(size_t)row*nk; R c=mean?1.0f/cnt:1; const R*x=mean?acc:h;
+    if((t0+t)%save==0){ R*o=F+(size_t)row*nk; R c=mean?1.0f/cnt:1; const R*x=mean?acc:h;
       for(int k=0;k<nk;k++) o[k]=x[keep[k]]*c; row++;
       if(mean){ memset(acc,0,4*nV); cnt=0; } }
   }
   if(traj && lo!=-1){ R*q=traj+(size_t)n*(nE+nV); memcpy(q,u,4*nE); memcpy(q+nE,h,4*nV); }
   /* without the flux term depth never enters, so h below -H is not a dry sheet */
   if(m->nlf==0 && lo!=-1) lo=1;
-  *peak=pk; free(u);free(h);free(acc);fr(&s); return lo;
+  *peak=pk; free(acc);fr(&s); return lo;
 }
-void swe_backward(const M*m,int n,int K,const R*A,const R*H,const R*de,const R*dv,int save,int mean,
+void swe_backward(const M*m,int t0,int n,int N,R*lu,R*lh,int K,const R*A,const R*H,const R*de,const R*dv,int save,int mean,
                   int nk,const int*keep,const R*gF,const R*traj,R*gA,double*gH,double*gse,double*gsv){
-  S s=mk(m); const int nE=m->nE,nV=m->nV; R*lu=calloc(nE,4),*lh=calloc(nV,4),*ho=malloc(4*nV);
+  S s=mk(m); const int nE=m->nE,nV=m->nV; R*ho=malloc(4*nV);
   for(int t=n-1;t>=0;t--){
-    int row=mean?(t+save-1)/save:t/save;                 /* the frame step t contributes to */
-    if((mean && (size_t)row*save<(size_t)n) || (!mean && t%save==0)){
+    const int T=t0+t; int row=mean?(T+save-1)/save:T/save;                 /* the frame step t contributes to */
+    if((mean && (size_t)row*save<(size_t)N) || (!mean && T%save==0)){
       R c=mean?(row==0?1.0f:1.0f/save):1; const R*q=gF+(size_t)row*nk;
       for(int k=0;k<nk;k++) lh[keep[k]]+=c*q[k]; }
     const R*in=traj+(size_t)t*(nE+nV),*out=in+nE+nV;
@@ -150,5 +153,5 @@ void swe_backward(const M*m,int n,int K,const R*A,const R*H,const R*de,const R*d
     R*ga=gA+(size_t)t*K; for(int k=0;k<K;k++) ga[k]=0;
     for(int q=0;q<m->nP;q++) ga[m->Pk[q]]+=lh[m->Pv[q]]*m->Pw[q];
   }
-  free(lu);free(lh);free(ho);fr(&s);
+  free(ho);fr(&s);
 }
