@@ -9,3 +9,4 @@
     factored solve: rank 20, corr = +0.811504, 151 evaluations (STOP: TOTAL NO. OF F,G EVALUATIONS EXCEEDS LIMIT)
   solved, fit 0.8115 on the 2000 solve vertices [738s]
   smoothing: FWHM 8.0 frames, kernel length 29
+  RESULT solve s01: fit 0.8115, realised FC +0.7554 +- 0.0059 (4 draws), effective rank 21.4 [967s]
