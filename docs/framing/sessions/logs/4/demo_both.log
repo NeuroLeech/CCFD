@@ -1,1 +1,43 @@
     transfer: frame 0/640
+  44 inputs, 0.2513 Hz, cycle 3.98 s
+    near target: vertex 8654, L_PFop_ROI, nearest input 14.1 mm; distance to the 44 inputs: median 47, range 14-94 mm; patch overlaps input: False
+    far  target: vertex 2575, L_9-46d_ROI, nearest input 47.6 mm; distance to the 44 inputs: median 106, range 54-162 mm; patch overlaps input: False
+    the two targets are 128 mm apart along the cortex
+  adds up = |sum of the waves| / sum of their sizes, mean over the 10 mm patch
+  wave size = mean over the patch, at equal total drive power, 1 = aimed there alone
+                                              adds up                      wave size
+                                         near     far   rest   hemi     near     far
+    aimed at the near target            0.962   0.464  0.392  0.373    1.000   0.480
+    aimed at the far target             0.565   0.970  0.375  0.339    0.588   1.000
+    aimed at both at once               0.872   0.849  0.443  0.400    0.885   0.790
+    random timing, mean of 500          0.149   0.152  0.147  0.145    0.155   0.156
+    random timing, 5th percentile       0.055   0.049  0.098  0.099    0.057   0.050
+    random timing, 95th percentile      0.274   0.289  0.207  0.200    0.285   0.298
+    cost of doing both: near adds up -9%, far -13%; wave size near -11%, far -21%
+    strengths when aimed at both: 0.05 to 1.18 (1 = either single aim); 3 of 44 inputs below 0.5
+  share of the drive's power a plain sweep of delays explains (one point, any speed)
+    own = sweep given the pattern's own strengths; equal = sweep at equal strengths
+    aimed at the near target           own 0.907  equal 0.907  point L_PFop_ROI, 3 mm from near, 130 from far; wavelength +104 mm (26 mm/s)
+    aimed at the far target            own 0.938  equal 0.938  point L_p47r_ROI, 109 mm from near, 24 from far; wavelength +104 mm (26 mm/s)
+    aimed at both at once              own 0.870  equal 0.781  point L_45_ROI, 102 mm from near, 40 from far; wavelength +125 mm (31 mm/s)
+    random timing, mean of 100         own 0.203  (5-95% 0.151-0.268)
+  the one free choice in adding the aims: how much later the far target peaks (cycles)
+  than the near one (the figure uses 0)
+     0.00: adds up near 0.872 far 0.849; wave size near 0.885 far 0.790; sweep explains 0.870
+     0.08: adds up near 0.870 far 0.837; wave size near 0.846 far 0.736; sweep explains 0.887
+     0.17: adds up near 0.863 far 0.815; wave size near 0.775 far 0.663; sweep explains 0.891
+     0.25: adds up near 0.774 far 0.691; wave size near 0.654 far 0.573; sweep explains 0.816
+     0.33: adds up near 0.602 far 0.591; wave size near 0.491 far 0.522; sweep explains 0.779
+     0.42: adds up near 0.554 far 0.636; wave size near 0.458 far 0.616; sweep explains 0.767
+     0.50: adds up near 0.730 far 0.770; wave size near 0.626 far 0.767; sweep explains 0.837
+     0.58: adds up near 0.828 far 0.839; wave size near 0.775 far 0.852; sweep explains 0.866
+     0.67: adds up near 0.861 far 0.860; wave size near 0.856 far 0.878; sweep explains 0.865
+     0.75: adds up near 0.874 far 0.869; wave size near 0.894 far 0.876; sweep explains 0.876
+     0.83: adds up near 0.873 far 0.861; wave size near 0.908 far 0.858; sweep explains 0.874
+     0.92: adds up near 0.871 far 0.852; wave size near 0.904 far 0.829; sweep explains 0.872
+  wrote docs/figures/demos/demo_both_0.251Hz.png
+  wrote docs/figures/sessions/4/demo_both_0.251Hz.mp4
+
+real	18m18.860s
+user	17m35.347s
+sys	1m39.195s
