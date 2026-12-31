@@ -282,9 +282,11 @@ def _score(job):
     return r
 
 
-def propose(done, q, seed):
+def propose(done, q, seed, gap=0.10):
     """q candidates by expected improvement. After each pick the model takes its own prediction
-    there as if observed, so the picks of one batch spread out."""
+    there as if observed, so the picks of one batch spread out. Every pick differs from every
+    medium already tried by at least `gap` in some weight: without this the search settles on one
+    point and repeats it, because repeats differ by the solve's own numerical scatter (~0.0005)."""
     import warnings
     from scipy.optimize import minimize
     from scipy.stats import norm
@@ -304,12 +306,15 @@ def propose(done, q, seed):
             mu, sd = gp.predict(np.atleast_2d(p), return_std=True)
             sd = np.maximum(sd, 1e-9); z = (mu - y.max()) / sd
             return (mu - y.max()) * norm.cdf(z) + sd * norm.pdf(z)
-        C = np.concatenate([rng.uniform(-1, 1, (4000, 6)),
-                            np.clip(X[np.argsort(-y)[:5]].repeat(200, 0) + rng.normal(0, .1, (1000, 6)), -1, 1)])
+        far = lambda P: np.abs(P[:, None] - X[None]).max(2).min(1) >= gap / LIM - 1e-9
+        C = np.concatenate([rng.uniform(-1, 1, (4000, 6))] + [
+            np.clip(X[np.argsort(-y)[:5]].repeat(400, 0) + rng.normal(0, s, (2000, 6)), -1, 1) for s in (.1, .3)])
+        C = C[far(C)]
         v = ei(C)
         res = [minimize(lambda p: -np.log(ei(p)[0] + 1e-300), C[i], bounds=[(-1, 1)] * 6, method="L-BFGS-B",
                         options=dict(maxiter=30)) for i in np.argsort(-v)[:4]]
-        p = min(res, key=lambda r: r.fun).x
+        res = [r for r in res if far(r.x[None])[0]]
+        p = min(res, key=lambda r: r.fun).x if res else C[np.argmax(v)]
         out.append((p * LIM).round(4).tolist())
         X = np.concatenate([X, p[None]]); y = np.append(y, gp.predict(p[None]))
     return out

@@ -18,3 +18,11 @@ Recorded before the search ran:
   steps per frame in speed-graded media (A6 README). Changing it would break comparison with
   the known scores.
 - **Rotation** is left out of the cheap score only (inertial period 7675 s against an 8.33 s decay).
+
+Changed while the search ran:
+
+- **Spacing between proposals** (after 158 candidates): about 85 of candidates 60-158 were near-copies
+  of one point (within 0.03 in every weight). The same medium re-solved varies by about 0.0005 in fit,
+  and the search model kept re-testing it. From candidate 159 on, each proposal must differ by at
+  least 0.10 in some weight from everything already tried. The target of 250 stays, so the search has
+  about 165 distinct media, not 250.
