@@ -143,7 +143,7 @@ def density(ax, x, y, title, fig):
              slope=float(np.polyfit(x, y, 1)[0]), sd_real=float(x.std()), sd_sim=float(y.std()))
     ax.set_title(f"{title}\n{len(x):,} pairs; Spearman {r['spearman']:.3f}, Pearson {r['pearson']:.3f}", loc="left", fontsize=9)
     ax.set_xlabel("real FC"); ax.set_ylabel("simulated FC")
-    ax.legend(frameon=False, fontsize=7.5, loc="upper left")
+    ax.legend(frameon=False, fontsize=7.5, loc="lower right")
     fig.colorbar(hb, ax=ax, shrink=.8, label="pairs per hexagon")
     return r
 
