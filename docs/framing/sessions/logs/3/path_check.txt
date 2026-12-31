@@ -1,0 +1,3 @@
+fit/geometry_fit.py on fsaverage against fit/best_fit.py (nobp_sm6_s3_box): the two solved cross-spectra
+S are identical (largest absolute difference 0.0), as are the fit 0.8087, realised FC +0.7568 +- 0.0014
+and effective rank 18.6.
