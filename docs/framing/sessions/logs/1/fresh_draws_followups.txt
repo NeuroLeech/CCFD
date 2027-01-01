@@ -1,0 +1,89 @@
+  nobp_sm6_s3_box draw 5000: +0.7602
+  gm_c2_nosulc draw 5000: +0.7605
+  gm_c2 draw 5000: +0.7629
+  nobp_sm6_s3_box draw 5001: +0.7515
+  gm_c2_decay5 draw 5000: +0.7589
+  gm_c2_decay15 draw 5000: +0.7453
+  gm_c2_nosulc draw 5001: +0.7515
+  gm_c2 draw 5001: +0.7633
+  gm_c2_decay5 draw 5001: +0.7593
+  nobp_sm6_s3_box draw 5002: +0.7530
+  gm_c2_decay15 draw 5001: +0.7502
+  gm_c2 draw 5002: +0.7692
+  gm_c2_nosulc draw 5002: +0.7649
+  gm_c2_decay5 draw 5002: +0.7625
+  gm_c2_decay15 draw 5002: +0.7594
+  nobp_sm6_s3_box draw 5003: +0.7585
+  gm_c2 draw 5003: +0.7598
+  gm_c2_nosulc draw 5003: +0.7527
+  gm_c2_decay5 draw 5003: +0.7559
+  nobp_sm6_s3_box draw 5004: +0.7586
+  gm_c2_decay15 draw 5003: +0.7528
+  gm_c2 draw 5004: +0.7688
+  gm_c2_nosulc draw 5004: +0.7638
+  gm_c2_decay5 draw 5004: +0.7613
+  nobp_sm6_s3_box draw 5005: +0.7564
+  gm_c2_decay15 draw 5004: +0.7518
+  gm_c2 draw 5005: +0.7606
+  gm_c2_nosulc draw 5005: +0.7592
+  gm_c2_decay5 draw 5005: +0.7588
+  gm_c2_decay15 draw 5005: +0.7534
+  nobp_sm6_s3_box draw 5006: +0.7502
+  gm_c2 draw 5006: +0.7561
+  gm_c2_nosulc draw 5006: +0.7532
+  gm_c2_decay5 draw 5006: +0.7561
+  gm_c2_decay15 draw 5006: +0.7459
+  nobp_sm6_s3_box draw 5007: +0.7575
+  gm_c2 draw 5007: +0.7637
+  gm_c2_nosulc draw 5007: +0.7609
+  gm_c2_decay5 draw 5007: +0.7586
+  gm_c2_decay15 draw 5007: +0.7575
+  nobp_sm6_s3_box draw 5008: +0.7594
+  gm_c2 draw 5008: +0.7665
+  gm_c2_nosulc draw 5008: +0.7627
+  gm_c2_decay5 draw 5008: +0.7629
+  gm_c2_decay15 draw 5008: +0.7600
+  nobp_sm6_s3_box draw 5009: +0.7628
+  gm_c2 draw 5009: +0.7577
+  gm_c2_nosulc draw 5009: +0.7591
+  gm_c2_decay5 draw 5009: +0.7531
+  gm_c2_decay15 draw 5009: +0.7478
+  nobp_sm6_s3_box draw 5010: +0.7537
+  gm_c2 draw 5010: +0.7661
+  gm_c2_nosulc draw 5010: +0.7576
+  gm_c2_decay5 draw 5010: +0.7581
+  gm_c2_decay15 draw 5010: +0.7497
+  nobp_sm6_s3_box draw 5011: +0.7577
+  gm_c2 draw 5011: +0.7611
+  gm_c2_nosulc draw 5011: +0.7576
+  gm_c2_decay5 draw 5011: +0.7460
+  gm_c2_decay15 draw 5011: +0.7552
+  nobp_sm6_s3_box draw 5012: +0.7543
+  gm_c2 draw 5012: +0.7604
+  gm_c2_nosulc draw 5012: +0.7567
+  gm_c2_decay5 draw 5012: +0.7552
+  gm_c2_decay15 draw 5012: +0.7545
+  nobp_sm6_s3_box draw 5013: +0.7443
+  gm_c2 draw 5013: +0.7591
+  gm_c2_nosulc draw 5013: +0.7599
+  gm_c2_decay5 draw 5013: +0.7596
+  gm_c2_decay15 draw 5013: +0.7425
+  nobp_sm6_s3_box draw 5014: +0.7594
+  gm_c2 draw 5014: +0.7623
+  gm_c2_nosulc draw 5014: +0.7576
+  gm_c2_decay5 draw 5014: +0.7622
+  gm_c2_decay15 draw 5014: +0.7569
+  nobp_sm6_s3_box draw 5015: +0.7587
+  gm_c2 draw 5015: +0.7645
+  gm_c2_nosulc draw 5015: +0.7637
+  gm_c2_decay5 draw 5015: +0.7585
+  gm_c2_decay15 draw 5015: +0.7552
+  nobp_sm6_s3_box              +0.7560 +- 0.0046 (sd over 16 draws)
+  gm_c2                        +0.7626 +- 0.0038 (sd over 16 draws)
+  minus nobp_sm6_s3_box        +0.0066, sd of the paired differences 0.0054, standard error 0.0014, higher in 15 of 16 draws
+  gm_c2_nosulc                 +0.7589 +- 0.0040 (sd over 16 draws)
+  minus nobp_sm6_s3_box        +0.0028, sd of the paired differences 0.0053, standard error 0.0013, higher in 11 of 16 draws
+  gm_c2_decay5                 +0.7579 +- 0.0042 (sd over 16 draws)
+  minus nobp_sm6_s3_box        +0.0019, sd of the paired differences 0.0066, standard error 0.0016, higher in 11 of 16 draws
+  gm_c2_decay15                +0.7524 +- 0.0052 (sd over 16 draws)
+  minus nobp_sm6_s3_box        -0.0036, sd of the paired differences 0.0054, standard error 0.0013, higher in 4 of 16 draws
