@@ -1,0 +1,8 @@
+paired differences over 16 fresh draws (from fresh_draws_followups.json)
+  gm_c2 minus nobp_sm6_s3_box    +0.0066, standard error 0.0014, higher in 15 of 16
+  gm_c2 minus gm_c2_nosulc       +0.0038, standard error 0.0008, higher in 14 of 16
+  gm_c2 minus gm_c2_decay5       +0.0047, standard error 0.0009, higher in 15 of 16
+  gm_c2 minus gm_c2_decay15      +0.0103, standard error 0.0011, higher in 16 of 16
+uniform and gm_c2 identical in the two files: True
+search: 250 candidates, 155 at least 0.10 apart; of those 71 above uniform on the cheap fit, 16 within 0.001 of the best
+their weights, min: [ 0.07  0.01 -0.11 -0.17 -0.45 -0.45] max: [ 0.21  0.19 -0.04  0.45  0.45  0.32]
