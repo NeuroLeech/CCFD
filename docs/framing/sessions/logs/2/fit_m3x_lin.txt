@@ -180,3 +180,76 @@
    148  surrogate +0.7732  [66.1s]
    149  surrogate +0.7738  [68.9s]
         dumped G at iteration 150
+  target group-RBCNKI100nobp_hemi-L_space-fsaverage5_mask-glasser_spearmanfc.npy; observable: no passband, frames mean, surface smoothing 6 mm
+  low-pass FWHM 8.00 frames (= 2 TR = 1.290 s), cutting at the fMRI Nyquist 0.775 Hz
+/home/user/CCFD/fit/torch_fit.py:202: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:953.)
+  self.Ksm = torch.sparse_coo_tensor(
+  ref nobp_sm6_mapsmm_s3_box: 100 pieces, 135 solved frequencies, 2000 vertices
+  realise 3578 frames (577s) = 64404 steps, chunk 252, amp 0.002, nl_flux 0, nl_adv 0, Ld 150.0, maps x1, speed x1 (save 18), device cpu
+  H 0.3987-2.3486, dt 0.2248, inertial period 38s (0.07 of the realisation)
+  init warm: |G|_F 1, RMS entry 0.000861 -> Adam lr 1.72e-05
+  medium free, COEFFICIENTS bounded to +-0.45 (x0.64-x1.57 per map sd): a [-0.3  -0.05  0.01] b [-0.03  0.35  0.35]
+  iteration 0 medium: H 0.399-2.349 (5.9x) against the fixed 0.399-2.349 (5.9x) it was solved in, damping x11.6, map lr 0.0137
+  resumed after step 145
+   146  surrogate +0.7672  [71.5s]
+   147  surrogate +0.7714  [71.2s]
+   148  surrogate +0.7732  [71.9s]
+   149  surrogate +0.7738  [69.1s]
+        dumped G at iteration 150
+   150  surrogate +0.7729  [69.2s]  [H 0.41-2.28 (5.5x), sig x16.6, a [-0.288 -0.048  0.012] b [0.282 0.225 0.44 ]]   realised sim +0.7288 +- 0.0034  *
+   151  surrogate +0.7727  [70.4s]
+   152  surrogate +0.7724  [72.4s]
+   153  surrogate +0.7759  [73.9s]
+   154  surrogate +0.7724  [71.0s]
+   155  surrogate +0.7726  [68.7s]
+   156  surrogate +0.7699  [72.4s]
+   157  surrogate +0.7704  [68.9s]
+   158  surrogate +0.7755  [70.2s]
+   159  surrogate +0.7737  [73.4s]
+   160  surrogate +0.7709  [72.0s]
+   161  surrogate +0.7707  [72.0s]
+   162  surrogate +0.7714  [70.3s]
+   163  surrogate +0.7704  [73.6s]
+   164  surrogate +0.7774  [84.2s]
+   165  surrogate +0.7746  [75.0s]
+   166  surrogate +0.7732  [74.0s]
+   167  surrogate +0.7682  [74.4s]
+   168  surrogate +0.7694  [70.4s]
+   169  surrogate +0.7738  [73.0s]
+   170  surrogate +0.7743  [75.5s]
+   171  surrogate +0.7720  [76.1s]
+   172  surrogate +0.7720  [79.6s]
+   173  surrogate +0.7761  [73.6s]
+   174  surrogate +0.7719  [68.7s]
+        dumped G at iteration 175
+   175  surrogate +0.7708  [67.8s]  [H 0.41-2.27 (5.5x), sig x16.2, a [-0.288 -0.05   0.008] b [0.304 0.184 0.442]]   realised sim +0.7319 +- 0.0035  *
+   176  surrogate +0.7720  [72.4s]
+   177  surrogate +0.7698  [71.7s]
+   178  surrogate +0.7736  [75.0s]
+   179  surrogate +0.7768  [76.3s]
+   180  surrogate +0.7720  [68.0s]
+   181  surrogate +0.7777  [74.6s]
+   182  surrogate +0.7710  [73.7s]
+   183  surrogate +0.7791  [82.1s]
+   184  surrogate +0.7753  [73.7s]
+   185  surrogate +0.7768  [73.9s]
+   186  surrogate +0.7725  [94.4s]
+   187  surrogate +0.7789  [93.9s]
+   188  surrogate +0.7744  [77.1s]
+   189  surrogate +0.7707  [75.1s]
+   190  surrogate +0.7751  [72.5s]
+   191  surrogate +0.7715  [69.7s]
+   192  surrogate +0.7751  [73.6s]
+   193  surrogate +0.7755  [73.2s]
+   194  surrogate +0.7762  [74.5s]
+   195  surrogate +0.7760  [74.1s]
+   196  surrogate +0.7753  [74.0s]
+   197  surrogate +0.7766  [73.2s]
+   198  surrogate +0.7720  [73.7s]
+   199  surrogate +0.7770  [72.8s]
+        dumped G at iteration 200
+   200  surrogate +0.7748  [71.6s]  [H 0.41-2.27 (5.5x), sig x15.2, a [-0.289 -0.046  0.011] b [0.314 0.139 0.443]]   realised sim +0.7325 +- 0.0034  *
+
+  best realised sim +0.7325 at iteration 200
+  solved S vs convex S: corr +0.9842
+  wrote results/torchfit_m3x_lin.npz
