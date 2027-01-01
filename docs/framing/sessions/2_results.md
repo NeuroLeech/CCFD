@@ -4,7 +4,7 @@
 
 **Can the model take nonlinear dynamics and still fit?** Yes, up to the drive strength at which the sheet runs dry. In the README's set-up (graded medium, bandpassed target, drive 15 times the base strength), 200 steps of gradient descent through the nonlinear simulation raised the score from +0.599 to +0.635 over 577 s of simulated time.
 
-**Does the fitted input move away from the linear solution because the medium is nonlinear?** It moves, but it moves as far when the nonlinear terms are switched off. After 200 steps the input's cross-spectra correlate 0.947 with the starting solution in the nonlinear run and 0.947 in the linear control. In 0.01–0.08 Hz, the only band the target sees, both are at 0.979 and the two fitted inputs correlate 1.000 with each other.
+**Does the fitted input move away from the linear solution because the medium is nonlinear?** It moves, but it moves as far when the nonlinear terms are switched off. After 200 steps the input's cross-spectra correlate 0.947 with the starting solution in the nonlinear run and 0.947 in the linear control. In 0.01–0.08 Hz, the band the target is filtered to, both are at 0.979 and the two fitted inputs correlate 1.000 with each other.
 
 The two fitted inputs do differ outside that band. The nonlinear run puts 36% of its power above 0.2 Hz, against 21% in the linear control and 17% at the start, and its field is about 0.6 times as large at the same total drive. Across all frequencies the two inputs correlate 0.990.
 
@@ -12,7 +12,7 @@ The two fitted inputs do differ outside that band. The nonlinear run puts 36% of
 
 **Stronger drive.** The sheet runs dry before the score clearly falls. There was therefore no strength at which to repeat the comparison.
 
-**Current set-up (3x speed, unfiltered target).** Still running; to be added.
+**Current set-up (3x speed, unfiltered target, graded medium).** The model fits with the nonlinear terms on here too: +0.706 to +0.732. The linear control's input moved slightly further from the start than the nonlinear run's (S correlation 0.984 against 0.989), and the two fitted inputs correlate 0.996. In the swap the linear run's input scores 0.002–0.005 higher in both media.
 
 There is one run of each kind, from one seed, so the size of a difference that chance alone would give between two runs is not known.
 
@@ -67,7 +67,7 @@ At step 200:
 | 0.08–0.2 Hz | 0.938 | 0.927 | 0.994 | 26.3 / 22.4 / 28.1% |
 | above 0.2 Hz | 0.658 | 0.626 | 0.671 | 17.2 / 35.5 / 21.3% |
 
-Of the squared difference between the two fitted inputs, 71% lies above 0.2 Hz, 27% in 0.08–0.2 Hz and 1% in the scored band. In a linear medium the target cannot see anything above 0.2 Hz, so the linear control's changes there do not affect its score.
+Of the squared difference between the two fitted inputs, 71% lies above 0.2 Hz, 27% in 0.08–0.2 Hz and 1% in the scored band. The target is filtered to 0.01–0.08 Hz, so in a linear medium input above 0.2 Hz has next to no effect on the score.
 
 **Which regions change most.** The same ones in both runs: the correlation over inputs is 0.99.
 
@@ -127,7 +127,46 @@ The sheet runs dry before the score clearly falls, so stages 2–4 were not repe
 
 ## 6. The current set-up: 3x speed, unfiltered target
 
-Still running; to be added.
+This uses the graded 3x solve `nobp_sm6_mapsmm_s3_box`, rebuilt here at +0.7388 ± 0.0046, which matches its record. The target is not bandpassed, so all frequencies up to 0.775 Hz count, and 69% of the starting input's power lies above 0.2 Hz.
+
+**Drive strength.** Scores of the starting input barely change with the nonlinear terms on: +0.7074 linear, then +0.7074, +0.7076 and +0.7078 at strengths 0.0003, 0.001 and 0.002 (4 draws, 577 s). At 0.003 and above every draw ran dry. The fits use 0.002.
+
+**Scores over the descent** (577 s, 6 draws, each in its own medium; neither run had a failed update):
+
+| step | nonlinear | linear control |
+|---|---|---|
+| 0 | +0.7063 ± 0.0039 | +0.7051 ± 0.0053 |
+| 50 | +0.7075 ± 0.0021 | +0.7129 ± 0.0037 |
+| 100 | +0.7159 ± 0.0064 | +0.7195 ± 0.0052 |
+| 150 | +0.7276 ± 0.0022 | +0.7288 ± 0.0034 |
+| 200 | **+0.7315 ± 0.0028** | **+0.7325 ± 0.0034** |
+
+Both were still rising slowly at step 200. The descents build the drive from the solve in a slightly different way from the solver's own scoring and use faster rotation, so their step 0 is not the solve's +0.7388.
+
+**How far the input moved.**
+
+![How far the input moves, 3x speed](../../figures/sessions/2/input_move_3x.png)
+
+| step 200 | S | power | coherence | phase |
+|---|---|---|---|---|
+| nonlinear against start | 0.989 | 0.994 | 0.910 | 0.995 |
+| linear against start | 0.984 | 0.993 | 0.878 | 0.993 |
+| nonlinear against linear | 0.996 | 0.996 | 0.947 | 0.999 |
+
+Both inputs moved less than in the README's set-up. The power shares by band are the same in the two fitted inputs to 0.1 percentage points (71.1% above 0.2 Hz), so the extra high-frequency power seen in section 3 does not appear here. Above 0.2 Hz lies 99% of the squared difference between the two. Retrosplenial (median change 0.24 nonlinear, 0.30 linear) and amygdalocortical inputs (0.21, 0.25) change most, and the correlation over inputs between the runs is 0.98 ([map](../../figures/sessions/2/input_move_map_3x.png)).
+
+**The fields** differ more than the inputs do. At the same moments, the nonlinear fit's field correlates 0.795 with the linear fit's (0.907 for the scored signal), at 0.89 times the amplitude. Each field here has its own input, grading and medium. With the starting input in both media the field correlation is 0.942 (0.969 for the scored signal). [Stills](../../figures/sessions/2/fields_3x.png), [clip](../../figures/sessions/2/fields_3x.mp4).
+
+**The swap** (577 s, 8 fresh draws, the nonlinear run's grading; no draw ran dry):
+
+| input | linear medium | nonlinear medium | shallowest depth |
+|---|---|---|---|
+| start | +0.7023 ± 0.0056 | +0.7036 ± 0.0051 | 0.24 |
+| nonlinear run's | +0.7333 ± 0.0029 | +0.7338 ± 0.0029 | 0.29 |
+| linear run's | +0.7357 ± 0.0031 | +0.7356 ± 0.0033 | 0.12 |
+
+The linear run's input scores higher than the nonlinear run's in both media, in all 8 draws and in all three gradings: by 0.0023–0.0048 in the linear medium and 0.0018–0.0038 in the nonlinear one. The gap is smaller in the nonlinear medium. As in section 4, the nonlinear run's input keeps the sheet further from running dry.
+
 
 ## Defaults chosen, and why
 
@@ -153,7 +192,7 @@ Everything is in [logs/2](logs/2). The solves (about 30 MB each) are not in git;
 | 3 | `move_15x.txt`, `.npz`; `fields_15x.txt` | `analysis/nl_move.py`, `viz/nl_move_fig.py`, `viz/nl_fields.py` |
 | 4 | `swap_15x_*.txt`, `swap2308_15x_*.txt` | `queue_a.sh`, `queue_b.sh` (`analysis/nl_swap.py`) |
 | 5 | `strength_scan.txt` | `analysis/nl_swap.py` with several `--amp` values |
-| 6 | `build_mapsmm_s3_box.txt`, `strength_scan_3x.txt`, `fit_m3x_*.txt`, `move_3x.txt`, `swap_3x_*.txt`, `fields_3x.txt` | `queue_a.sh`, `queue_c.sh`, `descend.sh nobp_sm6_mapsmm_s3_box 2e-3 m3x --ld 150` |
+| 6 | `build_mapsmm_s3_box.txt`, `strength_scan_3x.txt`, `fit_m3x_*.txt`, `move_3x.txt`, `swap_3x_*.txt`, `fields_3x.txt` | `queue_a.sh`, `queue_c.sh`, `descend.sh nobp_sm6_mapsmm_s3_box 2e-3 m3x --ld 150` (same command again to resume), `queue_d.sh` |
 
 ## Ideas, not done
 
