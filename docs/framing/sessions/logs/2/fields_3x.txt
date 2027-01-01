@@ -1,0 +1,4 @@
+start input, linear against start input, nonlinear, field: correlation +0.942, |difference| / |linear| 0.341, nonlinear amplitude / linear 1.00
+start input, linear against start input, nonlinear, scored observable: correlation +0.969, |difference| / |linear| 0.252, nonlinear amplitude / linear 1.03
+linear fit against nonlinear fit, field: correlation +0.795, |difference| / |linear| 0.613, nonlinear amplitude / linear 0.89
+linear fit against nonlinear fit, scored observable: correlation +0.907, |difference| / |linear| 0.420, nonlinear amplitude / linear 0.91
