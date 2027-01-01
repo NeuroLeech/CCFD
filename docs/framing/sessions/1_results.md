@@ -243,7 +243,7 @@ Uniform:
 - New code: `fit/graded_search.py` (cheap score and search), `fit/fresh_draws.py` (fresh draws),
   `viz/real_vs_sim.py` (figures). No existing code was changed, so the repository's tests were not run.
 - The cheap score uses a faster version of the wave simulation, which leaves out rotation. Its
-  responses differ from the full simulation's by 0.2% at most
+  responses differ from the full simulation's by 0.06% to 0.21% in the six channels checked
   ([check](logs/1/check_impulses.txt)).
 - Commands are in `logs/1/run_*.sh`. The solves (30 MB each) are not in git;
   `logs/1/run_full.sh <tag> <weights> [decay in s]` rebuilds any of them in about 28 minutes.
