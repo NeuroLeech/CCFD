@@ -181,6 +181,8 @@ The linear run's input scores higher than the nonlinear run's in both media, in 
 
 **One bug, fixed before any result here was used.** The C stepper's dry check also fired in linear runs, where depth has no effect, and cost the first linear control one update. That control was deleted and rerun from the start, and the first strength scan was repeated. The nonlinear run was not affected.
 
+**Tests.** The only existing file changed is `fit/torch_fit.py`. With default settings it gives exactly the same output as before on a short run (30 s, 2 steps). The repo's own tests do not use that file or the new ones; the full suite was started and stopped after 40 minutes without finishing, so it has no result.
+
 ## Where the numbers come from
 
 Everything is in [logs/2](logs/2). The solves (about 30 MB each) are not in git; the commands that rebuild them are given.
