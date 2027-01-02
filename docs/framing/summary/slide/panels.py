@@ -46,28 +46,29 @@ fig, axs = plt.subplots(2, 2, figsize=(5.5, 4.5))
 for ax, t in zip(axs.flat, (0.3, 1.5, 3.0, 5.0)):
     v = W[int(round(t / fs))]
     brain(ax, v, np.percentile(np.abs(v[front_v]), 99.5), k)
-    ax.set_title(f'{t:g} s', fontsize=17, color=MUTE, pad=2)
-fig.subplots_adjust(0, 0, 1, .94, .02, .12); fig.savefig(f'{OUT}/1_record.png', dpi=300); plt.close(fig)
+    ax.set_title(f'{t:g} s', fontsize=23, color=MUTE, pad=1)
+fig.subplots_adjust(0, 0, 1, .92, .02, .16); fig.savefig(f'{OUT}/1_record.png', dpi=300, transparent=True); plt.close(fig)
 
-# 2. the mix: six inputs as the fitted input's strongest pattern has them, at 0.1 Hz
+# 2. the mix: six inputs as the fitted input's strongest pattern has them, at 0.25 Hz. Each is the
+#    largest piece of its region, so the strengths and delays are not chosen
 idx, S = z['idx'], z['S']; hz = idx / float(z['ref']) / fs
-f = int(np.argmin(np.abs(hz - 0.1))); val, vec = np.linalg.eigh(S[f]); q = vec[:, -1]
+f = int(np.argmin(np.abs(hz - 0.25))); val, vec = np.linalg.eigh(S[f]); q = vec[:, -1]
 names = [('V1', 'visual'), ('A1', 'auditory'), ('3b', 'touch'), ('PoI', 'insula'), ('RSC', 'retrosplenial'), ('OFC', 'orbitofrontal')]
 pick = []
 for s, n in names:
     m = [i for i, t in enumerate(tags) if s in t]
-    if m: pick.append((n, m[int(np.argmax(np.abs(q[m])))]))
-fig, ax = plt.subplots(figsize=(5.5, 4.5)); T = np.linspace(0, 20, 500); cols = ['#338CED', '#F4732F', '#00B894', '#8E5BD0', '#C79A00', '#D6457A']
-amp = np.array([abs(q[i]) for _, i in pick]); amp = 0.16 + 0.30 * amp / amp.max()
+    if m: pick.append((n, m[int(np.argmax([(lab == i).sum() for i in m]))]))
+fig, ax = plt.subplots(figsize=(5.5, 4.5)); T = np.linspace(0, 2.2 / hz[f], 500); u = 20 / T[-1]; cols = ['#338CED', '#F4732F', '#00B894', '#8E5BD0', '#C79A00', '#D6457A']
+amp = np.array([abs(q[i]) for _, i in pick]); amp = 0.44 * amp / amp.max()
 for r, ((n, i), a, co) in enumerate(zip(pick, amp, cols)):
     y = len(pick) - r; lag = (-np.angle(q[i]) / (2 * np.pi * hz[f])) % (1 / hz[f])
-    ax.plot(T, y + a * np.cos(2 * np.pi * hz[f] * (T - lag)), color=co, lw=3.4, solid_capstyle='round')
-    pk = lag + (1 / hz[f] if lag < 1 else 0)
-    ax.plot([pk], [y + a], 'o', ms=9, color=co)
-    ax.text(-.8, y, n, ha='right', va='center', fontsize=17, color=INK)
-ax.text(10, .28, '… and the other 94', ha='center', va='center', fontsize=16, color=MUTE)
-ax.set_xlim(-8.6, 20.3); ax.set_ylim(0, len(pick) + .6); ax.axis('off')
-fig.subplots_adjust(0, 0, 1, 1); fig.savefig(f'{OUT}/2_mix.png', dpi=300); plt.close(fig)
+    ax.plot(T * u, y + a * np.cos(2 * np.pi * hz[f] * (T - lag)), color=co, lw=3.4, solid_capstyle='round')
+    pk = lag + (1 / hz[f] if lag * u < 1 else 0)
+    ax.plot([pk * u], [y + a], 'o', ms=9, color=co)
+    ax.text(-.8, y, n, ha='right', va='center', fontsize=23, color=INK)
+ax.text(5, .18, '… and the other 94', ha='center', va='center', fontsize=21, color=MUTE)
+ax.set_xlim(-12.6, 20.3); ax.set_ylim(0, len(pick) + .6); ax.axis('off')
+fig.subplots_adjust(0, 0, 1, 1); fig.savefig(f'{OUT}/2_mix.png', dpi=300, transparent=True); plt.close(fig)
 
 # 3. FC of the mix at the start and after fitting, and the real FC; parcels in one order
 real, C0, C1, sim = (z[n] for n in ('real', 'C0', 'C1', 'sim')); m0, m1, m2 = z['m']
@@ -79,17 +80,18 @@ def mat(ax, C, title, sub=None, colour=INK):
     ax.imshow(v, cmap='RdBu_r', vmin=-np.nanpercentile(np.abs(v), 97), vmax=np.nanpercentile(np.abs(v), 97), interpolation='nearest')
     ax.set_xticks([]); ax.set_yticks([])
     for s in ax.spines.values(): s.set_color(colour); s.set_linewidth(1.6 if colour != INK else .8)
-    ax.set_title(title, fontsize=17, color=colour, pad=6, fontweight='bold' if colour != INK else None)
+    ax.set_title(title, fontsize=22, color=colour, pad=9, fontweight='bold' if colour != INK else None)
     if sub: ax.set_xlabel(sub, fontsize=15, color=MUTE, labelpad=5)
 
 
 fig = plt.figure(figsize=(5.5, 4.5))
-mat(fig.add_axes([.02, .55, .44, .36]), C0, 'mix at the start', None)
-mat(fig.add_axes([.54, .55, .44, .36]), C1, 'mix after fitting', None)
-mat(fig.add_axes([.28, .03, .44, .36]), real, 'real FC', None, NAVY)
-fig.savefig(f'{OUT}/3_compare.png', dpi=300); plt.close(fig)
+mat(fig.add_axes([.01, .515, .47, .39]), C0, 'at the start', None)
+mat(fig.add_axes([.52, .515, .47, .39]), C1, 'after fitting', None)
+mat(fig.add_axes([.265, .005, .47, .385]), real, 'real FC', None, NAVY)
+fig.savefig(f'{OUT}/3_compare.png', dpi=300, transparent=True); plt.close(fig)
 
 # 4. a moment of the full simulation
 fr = z['frames'][40]; fig, ax = plt.subplots(figsize=(5.5, 4.1)); brain(ax, fr, np.percentile(np.abs(fr[front_v]), 99))
-fig.subplots_adjust(0, 0, 1, 1); fig.savefig(f'{OUT}/4_run.png', dpi=300); plt.close(fig)
+fig.subplots_adjust(0, 0, 1, 1); fig.savefig(f'{OUT}/4_run.png', dpi=300, transparent=True); plt.close(fig)
+print('strengths', np.round(amp / amp.max(), 2), 'delays s', [round(float((-np.angle(q[i]) / (2 * np.pi * hz[f])) % (1 / hz[f])), 2) for _, i in pick])
 print('input shown:', tags[k], '| mix:', [(n, tags[i]) for n, i in pick], 'at %.3f Hz' % hz[f], '| match start %.3f fitted %.3f simulated %.3f' % (m0, m1, m2))

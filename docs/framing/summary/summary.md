@@ -56,7 +56,7 @@ amygdalocortical. Together they make up 17% of the cortex. Nothing else is drive
 look for is how strongly each input region is driven, and when it is driven relative to the
 others.
 
-![How the input is fitted](figures/fitting.jpg)
+![How the input is fitted. The pictures are real: they come from the model and the data](figures/fitting.jpg)
 
 1. **Record each input alone.** Drive one input region briefly and record the wave it sends
    across the cortex. Do this for all 100.

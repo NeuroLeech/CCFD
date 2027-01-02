@@ -2,11 +2,11 @@ One sentence version: the cortex in the model is fixed, and we search for the in
 
 An analogy that helps: record each instrument of an orchestra alone in a concert hall. Then work out how loudly, and when, each one should play so that the sound across the whole hall matches a measurement. You never change the hall.
 
-1. Record each input alone. There are 100 small input regions, covering the cortex that the main ascending pathways reach. We drive one of them briefly and record the wave it sends across the cortex. The picture is a real one from the model.
+1. Record each input alone. There are 100 small input regions, covering the cortex that the main ascending pathways reach. We drive one of them briefly and record the wave it sends across the cortex. The picture is a real one from the model: a face area in somatosensory cortex, with each moment on its own colour scale.
 
-2. Mix them. Waves in this model add up, so once we have the 100 recordings we never need to run the model again to know what any input would do. The unknowns are how strong each input is and how its timing relates to the others, at every frequency. The six curves are taken from the fitted input.
+2. Mix them. Waves in this model add up, so once we have the 100 recordings we never need to run the model again to know what any input would do. The unknowns are how strong each input is and how its timing relates to the others, at every frequency. The six curves are taken from the fitted input at one frequency (a 4-second cycle). Height is strength, and the dot marks when each one peaks.
 
-3. Compare the FC. For any mix we can work out the FC directly and compare it with the real FC of 100 people. Then we adjust the strengths and delays to bring the two closer, and repeat. All three matrices are real: where the fitting started (random), where it ended, and the data.
+3. Compare the FC. For any mix we can work out the FC directly and compare it with the real FC of 100 people. Then we adjust the strengths and delays to bring the two closer, and repeat. All three matrices are real: where the fitting started (random, match 0.24), where it ended (match 0.79), and the data. Those two matches are calculated on the 2,000 points the fitting uses, so they differ a little from the 0.76 in step 4, which covers the whole cortex.
 
 4. Check by running it. We generate an input with the fitted strengths and timing and run it through the model from scratch. The score we quote, 0.76, always comes from this step.
 
