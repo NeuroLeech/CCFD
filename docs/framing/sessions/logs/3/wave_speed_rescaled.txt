@@ -5,3 +5,16 @@
   [s03r] lengths multiplied by 0.8531
   s03r               nominal 25.63 mm/s, 17 steps/frame; measured front 27.1 mm/s (quartiles 26.7-27.3), r(distance, arrival) 0.992
   [s04r] lengths multiplied by 0.9031
+  s04r               nominal 25.63 mm/s, 14 steps/frame; measured front 27.1 mm/s (quartiles 26.9-27.5), r(distance, arrival) 0.992
+  [s05r] lengths multiplied by 0.9009
+  s05r               nominal 25.63 mm/s, 17 steps/frame; measured front 27.1 mm/s (quartiles 26.9-27.3), r(distance, arrival) 0.992
+  [s06r] lengths multiplied by 0.8102
+  s06r               nominal 25.63 mm/s, 17 steps/frame; measured front 27.2 mm/s (quartiles 26.9-27.4), r(distance, arrival) 0.991
+  [s07r] lengths multiplied by 0.8630
+  s07r               nominal 25.63 mm/s, 18 steps/frame; measured front 27.1 mm/s (quartiles 26.8-27.5), r(distance, arrival) 0.991
+  [s08r] lengths multiplied by 0.9363
+  s08r               nominal 25.63 mm/s, 16 steps/frame; measured front 27.1 mm/s (quartiles 26.8-27.4), r(distance, arrival) 0.991
+  [s09r] lengths multiplied by 0.8419
+  s09r               nominal 25.63 mm/s, 18 steps/frame; measured front 27.0 mm/s (quartiles 26.8-27.3), r(distance, arrival) 0.990
+  [s10r] lengths multiplied by 0.9005
+  s10r               nominal 25.63 mm/s, 13 steps/frame; measured front 27.2 mm/s (quartiles 26.9-27.3), r(distance, arrival) 0.993
