@@ -57,14 +57,23 @@ else.
 - **The geometry result is kept** (2027-01-02, project lead): ten people's meshes each fit the
   group FC as well as fsaverage, but with different inputs. Results:
   [strand 3](https://github.com/NeuroLeech/CCFD/blob/claude/individual-geometry/docs/framing/sessions/3_results.md).
-  Added at the lead's request: the ten meshes rescaled to fsaverage's area and refitted, to see
-  how much of the difference is shape and how much is size.
+  Added at the lead's request: with the ten meshes rescaled to fsaverage's area, the inputs are
+  closer to the fsaverage input (median S correlation 0.60, against 0.39 at own size) but still
+  well below the no-difference level (0.95), so both size and shape matter.
 - **The bridging example becomes a sequence** (2027-01-02, project lead): one target, two
   targets (near and far), six targets, two nearby patches of opposite sign, then the fitted
   input, all drawn the same way. The opposite-sign pair comes just before the fitted input
   because it shows waves working against each other, and at this frequency most of the fitted
   input's waves cancel. Results:
   [strand 4](https://github.com/NeuroLeech/CCFD/blob/claude/bridging-example/docs/framing/sessions/4_results.md).
+- **Below 0.03 Hz the fitted input stays close to the solver's random start** (found
+  2027-01-02), so its detailed pattern there is not interpreted. The slow findings were checked
+  against twelve unfitted starts. Mostly reinforcing, rare single-source patches, the large
+  visual and somatosensory and small amygdalocortical contributions, and flow up the gradient
+  are all products of the fit. Three are not evidence about the fit: the distance of the contributing
+  inputs when slow, opposing inputs being further away, and somatosensory then visual being the
+  largest upward pushes. Details:
+  [strand 5](https://github.com/NeuroLeech/CCFD/blob/claude/fitted-solve-detail/docs/framing/sessions/5_results.md).
 - **Toy examples open the presentation.** They are built after the reruns, not from fits. They
   introduce an input-driven medium on a geometry, action at a distance, and input timing
   shaping waves like a phased array.
