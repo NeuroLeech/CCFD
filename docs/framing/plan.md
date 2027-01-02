@@ -18,6 +18,10 @@ in its own session on its own branch. The briefs, with the lead's own words, are
 | Bridging example | a hand-built input that drives a near and a far region at once | [4](sessions/4_bridging_example.md) | `claude/bridging-example` |
 | The fitted solve in detail | reinforcing and cancelling, distance, each input's zone of influence, flow along the FC gradients | [5](sessions/5_fitted_solve.md) | `claude/fitted-solve-detail` |
 
+**Status, 2027-01-02:** all five are finished and have been gone through with the project lead.
+What was decided about each is under "Decisions taken". The results are on the strands'
+branches, in `docs/framing/sessions/<n>_results.md`; nothing has been merged yet.
+
 None of them waits for another. Strands 2, 3 and 5 use the uniform reference medium, or the
 September graded one, for now. They can be repeated on the medium strand 1 finds.
 
@@ -74,6 +78,9 @@ else.
   inputs when slow, opposing inputs being further away, and somatosensory then visual being the
   largest upward pushes. Details:
   [strand 5](https://github.com/NeuroLeech/CCFD/blob/claude/fitted-solve-detail/docs/framing/sessions/5_results.md).
+- **The fitted-solve results are good enough for now** (2027-01-02, project lead). The small
+  contribution of the amygdalocortical inputs is not interpreted: fMRI signal dropout could be
+  part of it, and so could the size and shape of those regions.
 - **Toy examples open the presentation.** They are built after the reruns, not from fits. They
   introduce an input-driven medium on a geometry, action at a distance, and input timing
   shaping waves like a phased array.
