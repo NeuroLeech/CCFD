@@ -49,6 +49,11 @@ else.
   [strand 2](https://github.com/NeuroLeech/CCFD/blob/claude/nonlinear-fit/docs/framing/sessions/2_results.md).
   Earlier history: [nonlinear_history.md](nonlinear_history.md). (Parked 2026-12-01, picked up
   again 2026-12-31.)
+- **The geometry result is kept** (2027-01-02, project lead): ten people's meshes each fit the
+  group FC as well as fsaverage, but with different inputs. Results:
+  [strand 3](https://github.com/NeuroLeech/CCFD/blob/claude/individual-geometry/docs/framing/sessions/3_results.md).
+  Added at the lead's request: the ten meshes rescaled to fsaverage's area and refitted, to see
+  how much of the difference is shape and how much is size.
 - **Toy examples open the presentation.** They are built after the reruns, not from fits. They
   introduce an input-driven medium on a geometry, action at a distance, and input timing
   shaping waves like a phased array.
