@@ -12,9 +12,11 @@ pieces: how alike its rows of S are to the fsaverage ones, and its share of the 
 prints the summary.
 
   python fit/geometry_compare.py
+  python fit/geometry_compare.py rescaled   # the sheets rescaled to fsaverage's area
+                                            # -> compare_rescaled_pairs.csv, and a summary
 """
 import _path  # noqa: F401
-import csv, itertools, os
+import csv, itertools, os, sys
 import numpy as np
 
 from paths import RESULTS
@@ -119,5 +121,34 @@ def main():
                 w.writerow([n, cols[0][i]] + [f"{v[i]:.4f}" for v in cols[1:]])
 
 
+def rescaled():
+    """The inputs fitted on the rescaled sheets (s01r-s10r) against fsaverage's, each other's,
+    and the same person's at their own size; and two of them from a second random start."""
+    R = [p + "r" for p in PEOPLE]
+    F = {t: features(load(t)[1]) for t in
+         ["fsaverage5", "fsaverage5_seed1"] + PEOPLE + R + ["s08r_seed1", "s06r_seed1"]}
+    want = [("fsaverage5", "fsaverage5_seed1", "fsaverage, second start")] \
+        + [(t, t + "_seed1", "person, second start") for t in ("s08r", "s06r")] \
+        + [("fsaverage5", t, "own size vs fsaverage") for t in PEOPLE] \
+        + [("fsaverage5", t, "rescaled vs fsaverage") for t in R] \
+        + [(a, b, "own size, two people") for a, b in itertools.combinations(PEOPLE, 2)] \
+        + [(a, b, "rescaled, two people") for a, b in itertools.combinations(R, 2)] \
+        + [(a, b, "same person, own size vs rescaled") for a, b in zip(PEOPLE, R)]
+    rows = [(k, a, b) + pair(F[a], F[b]) for a, b, k in want]
+    with open(os.path.join(OUT, "compare_rescaled_pairs.csv"), "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["kind", "a", "b", "S", "power", "coherence", "phase"])
+        w.writerows([r[:3] + tuple(f"{v:.4f}" for v in r[3:]) for r in rows])
+    for kind in dict.fromkeys(r[0] for r in rows):
+        rr = [r for r in rows if r[0] == kind]
+        v = np.array([r[3:] for r in rr])
+        print(f"  {kind} ({len(rr)}): " + "; ".join(
+            f"{n} median {np.median(v[:, i]):.3f}, range {v[:, i].min():.3f} to {v[:, i].max():.3f}"
+            for i, n in enumerate(("S", "power", "coherence", "phase"))))
+        if len(rr) <= 10:
+            for r in rr:
+                print(f"    {r[1]:<11s} {r[2]:<17s} " + "  ".join(f"{x:+.3f}" for x in r[3:]))
+
+
 if __name__ == "__main__":
-    main()
+    rescaled() if sys.argv[1:] == ["rescaled"] else main()

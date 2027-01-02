@@ -30,7 +30,7 @@ def results():
         for ln in open(p):
             m = re.search(r"RESULT solve (\S+):.*realised FC ([+-][\d.]+) \+- ([\d.]+)", ln)
             if m:
-                mesh = "fsaverage5" if m[1] == SEED else m[1]
+                mesh = m[1].removesuffix("_seed1")
                 out["solve", m[1], mesh] = float(m[2]), float(m[3])
             m = re.search(r"RESULT play input (\S+) on (\S+): realised FC ([+-][\d.]+) \+- ([\d.]+)", ln)
             if m:
@@ -137,8 +137,45 @@ def regions(T):
     save(fig, "regions.png")
 
 
+def size_shape(P, Q, R):
+    """Own size, rescaled to fsaverage's area, and fsaverage enlarged, side by side."""
+    who = [f"s{i:02d}" for i in range(1, 11)]
+    sim = {r["b"]: float(r["S"]) for r in P + Q if r["a"] == "fsaverage5"}
+    again = [float(r["S"]) for r in Q if r["kind"] == "person, second start"]
+    sw = lambda m: R["play", "fsaverage5", m][0]
+    fig, axs = plt.subplots(1, 2, figsize=(8.6, 4.3), gridspec_kw={"wspace": 0.3})
+    dx = np.linspace(-0.16, 0.16, 10)
+    for k, (ax, f, top, lb) in enumerate((
+            (axs[0], sim.get, sim[SEED], "fsaverage, another random start"),
+            (axs[1], sw, R["solve", "fsaverage5", "fsaverage5"][0], "fsaverage input on fsaverage"))):
+        own, res = (np.array([f(w + s) for w in who]) for s in ("", "r"))
+        for i in range(10):
+            ax.plot([dx[i], 1 + dx[i]], [own[i], res[i]], color="#c9d8ea", lw=1, zorder=1)
+        ax.scatter(dx, own, s=38, color=BLUE, ec="white", lw=0.8, zorder=3,
+                   label="ten people, lines join the same person")
+        ax.scatter(1 + dx, res, s=38, color=BLUE, ec="white", lw=0.8, zorder=3)
+        for t, mk, n in ((SMALL, "^", "smallest"), (LARGE, "s", "largest")):
+            ax.scatter([2], [f(t)], marker=mk, s=50, color=ORANGE, ec="white", lw=0.8, zorder=4,
+                       label=f"fsaverage enlarged to the {n} person's area")
+        ax.axhline(top, color=INK, lw=1.6, zorder=2)
+        ax.text(2.42, top + 0.012, f"{lb}, {top:.2f}", ha="right", va="bottom", fontsize=8.5)
+        if k == 0:
+            ax.scatter([1] * len(again), again, marker="_", s=420, color=AQUA, lw=2.2, zorder=5,
+                       label="two people's rescaled sheets, another random start")
+        ax.set_xticks(range(3), ["people,\nown size", "people, rescaled to\nfsaverage's area",
+                                 "fsaverage,\nenlarged"])
+        ax.set_xlim(-0.42, 2.45); ax.set_ylim(0, 1.05 if k == 0 else 0.85)
+        ax.grid(axis="y", color=GRID, lw=0.6); ax.set_axisbelow(True)
+    axs[0].set_ylabel("S correlation with the fsaverage input")
+    axs[1].set_ylabel("realised FC of the fsaverage input\nplayed on this sheet")
+    fig.legend(*axs[0].get_legend_handles_labels(), frameon=False, loc="upper center",
+               bbox_to_anchor=(0.5, -0.02), ncol=2, fontsize=8.5)
+    save(fig, "size_and_shape.png")
+
+
 if __name__ == "__main__":
     os.makedirs(FIG, exist_ok=True)
     P = table("compare_pairs.csv")
     main_figure(P); matrix(P); regions(table("compare_regions.csv"))
     swap(results())
+    size_shape(P, table("compare_rescaled_pairs.csv"), results())
