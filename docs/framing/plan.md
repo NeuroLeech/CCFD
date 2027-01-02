@@ -54,6 +54,10 @@ else.
   [strand 3](https://github.com/NeuroLeech/CCFD/blob/claude/individual-geometry/docs/framing/sessions/3_results.md).
   Added at the lead's request: the ten meshes rescaled to fsaverage's area and refitted, to see
   how much of the difference is shape and how much is size.
+- **The bridging example becomes a sequence** (2027-01-02, project lead): one target, two
+  targets (near and far), two nearby patches of opposite sign, several targets, then the fitted
+  input, all drawn the same way. Results so far:
+  [strand 4](https://github.com/NeuroLeech/CCFD/blob/claude/bridging-example/docs/framing/sessions/4_results.md).
 - **Toy examples open the presentation.** They are built after the reruns, not from fits. They
   introduce an input-driven medium on a geometry, action at a distance, and input timing
   shaping waves like a phased array.
