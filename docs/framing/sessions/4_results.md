@@ -20,15 +20,15 @@ used as the measure of how easy it is to read.
    making them peak together. The wave is 39% and 36% smaller than when each patch is aimed at
    alone, against 16% and 15% smaller for the same sign.
 3. **The sequence** (`sequence`). A plain sweep explains 94% of the input for one target, 87% for
-   two, 92% for the opposite-sign pair, 83% for six targets, and 42% for the strongest pattern of
-   the fitted input.
+   two, 83% for six, 92% for the opposite-sign pair, and 42% for the strongest pattern of the
+   fitted input.
    - **The hand-built steps do not get steadily harder to read by this measure**, and all four
      stay above 80%. Over 50 random sets of six targets the range is 54% to 96%, which covers
      every hand-built step.
    - **The large drop is between the hand-built inputs and the fitted one.** The fitted pattern
      is no better explained by a sweep than random timing with the same strengths (median 45%).
-   - **A stricter version**, in which the sweep must drive all pieces equally hard, does fall at
-     every step: 94%, 78%, 70%, 68%, 15%.
+   - **A stricter version**, in which the sweep must drive all pieces equally hard, gives 94%,
+     78%, 68%, 70% and 15% in the same order.
 
 # Two targets, near and far
 
@@ -163,12 +163,14 @@ to 1.23 for the same sign.
 
 ## Caption
 
-> **From one job to many.** Each column is one input (top) and what it produces (bottom), drawn
-> as in the previous figures. From left to right the input is asked to do more: reach one distant
-> patch; reach a near and a far patch; make two neighbouring patches move in opposite directions;
-> reach six patches spread over the side of the brain. These four are built by hand. The last is
-> not: it is the strongest single pattern in the input that was fitted to real brain data, on
-> the same 44 pieces. Under each column is how much of the input could be described by a plain
+> **Aim at one place, aim at several, make waves work against each other, then the fitted
+> input.** Each column is one input (top) and what it produces (bottom), drawn as in the previous
+> figures. From left to right: reach one distant patch; reach a near and a far patch; reach six
+> patches spread over the side of the brain; make two neighbouring patches move in opposite
+> directions. These four are built by hand. The last is not: it is the strongest single pattern
+> in the input that was fitted to real brain data, on the same 44 pieces. Its lower panel is
+> nearly blank because the waves of these 44 pieces almost entirely cancel: 5% adds up, against
+> 15% for random timing. Under each column is how much of the input could be described by a plain
 > sweep, in which each piece is delayed in proportion to its distance from one point. A high
 > number means that the input can be summed up in a sentence. Random timing with the fitted
 > pattern's strengths would score about 45%.
@@ -193,15 +195,16 @@ to 1.23 for the same sign.
 
 ## Measurements
 
-All numbers are in the [log](logs/4/demo_sequence.log).
+All numbers are in the [log](logs/4/demo_sequence.log). The 15% that adds up with random timing is
+from the [opposite-sign log](logs/4/demo_opposite.log), at equal strengths.
 
 | step | sweep explains, own strengths (in the figure) | sweep explains, equal strengths | adds up: median over the rest of the view |
 |---|---|---|---|
 | 1. one target | 94% | 94% | 38% |
 | 2. near and far | 87% | 78% | 44% |
-| 3. opposite-sign pair | 92% | 70% | 46% |
-| 4. six targets | 83% | 68% | 42% |
+| 3. six targets | 83% | 68% | 42% |
 | &nbsp;&nbsp;&nbsp;50 random sets of six: median (full range) | 82% (54–96%) | 60% (37–84%) | |
+| 4. opposite-sign pair | 92% | 70% | 46% |
 | 5. fitted input, strongest pattern, 44 pieces | 42% | 15% | 5% |
 | &nbsp;&nbsp;&nbsp;the same pattern, all 100 pieces | 20% | | |
 | &nbsp;&nbsp;&nbsp;whole fitted input, 44 pieces | 29% | | |

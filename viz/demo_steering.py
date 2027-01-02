@@ -19,7 +19,7 @@ tests/test_waves.py), so nothing is approximated beyond the medium itself.
             what it does to the look of the input
   opposite  the same inputs aimed at two patches close together: both peaking at once, or one
             peaking while the other troughs
-  sequence  the input getting more to do: one target, two, an opposite-sign pair, six, and
+  sequence  aiming at one target, at two, at six, at an opposite-sign pair, and then
             the fitted input of the reference solve (the one thing here that is fitted)
   slowfast  every input at equal strength and the same timing: their waves add up at slow
             frequencies and largely cancel at fast ones
@@ -908,7 +908,7 @@ def _random_targets(ctx, m, rng, apart=20.0):
 
 
 def demo_sequence(ctx, a, sets=50, many=6):
-    """One target; two, near and far; the opposite-sign pair; six at once; and the strongest
+    """One target; two, near and far; six at once; the opposite-sign pair; and the strongest
     pattern of the fitted input at the same frequency, on the same pieces."""
     plt = _plt()
     fi, hz = ctx.at(a.hz)
@@ -922,8 +922,8 @@ def demo_sequence(ctx, a, sets=50, many=6):
         return _full(ctx, sel, sum(_aim(ctx, fi, sel, v) for v in vs))
     steps = [("one target", [far], at_once([far])), ("two targets, near and far", [near, far],
               at_once([near, far])),
-             ("two close targets, opposite sign", pair, _pair_drive(ctx, fi, sel, pair, True)[0]),
-             ({6: "six"}.get(many, str(many)) + " targets at once", six, at_once(six))]
+             ({6: "six"}.get(many, str(many)) + " targets at once", six, at_once(six)),
+             ("two close targets, opposite sign", pair, _pair_drive(ctx, fi, sel, pair, True)[0])]
     # the fitted input: its cross-spectrum at this frequency, and its strongest pattern
     b = int(np.argmin(np.abs(ctx.run["idx"] / ctx.run["ref_frames"] / ctx.run["frame_s"] - hz)))
     C = 0.5 * (ctx.run["S"][b] + ctx.run["S"][b].conj().T)
@@ -990,7 +990,7 @@ def demo_sequence(ctx, a, sets=50, many=6):
         ax.set_title("RESULT: how much of the inputs' waves adds up", fontsize=11, color=INK)
         ax.text(0.5, -0.04, f"a plain sweep of delays explains {own[j]:.0%}", transform=ax.transAxes,
                 ha="center", va="top", fontsize=13, color=INK, fontweight="bold")
-        more = {3: f"{sets} random sets of {many} targets: {o_set.min():.0%} to {o_set.max():.0%}",
+        more = {2: f"{sets} random sets of {many} targets: {o_set.min():.0%} to {o_set.max():.0%}",
                 4: f"of this pattern; {mixL:.0%} of the whole fitted input on these pieces\n"
                    f"the pattern carries {ev[-1] / ev.sum():.0%} of the fitted input's power; "
                    f"{ctx.K - n} pieces are not drawn"}.get(j)
@@ -1006,7 +1006,8 @@ def demo_sequence(ctx, a, sets=50, many=6):
              f"explains {np.median(o_rand):.0%} of a random timing at equal strengths, and "
              f"{np.median(o_str):.0%} of a random timing with step 5's uneven strengths (medians of "
              f"100).", ha="center", fontsize=11, color=INK)
-    fig.suptitle("From one job to many: what the input looks like as it is given more to do",
+    fig.suptitle("Aim at one place, aim at several, make waves work against each other, then the "
+                 "fitted input",
                  fontsize=16, color=INK)
     savefig(fig, f"demo_sequence_{hz:.3f}Hz")
     plt.close(fig)

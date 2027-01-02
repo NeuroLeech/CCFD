@@ -3,8 +3,8 @@
                                            sweep own   equal   strength range   adds up at each target; median over the rest of the view
     one target                                 0.938   0.938     1.00 - 1.00   0.97; 0.38
     two targets, near and far                  0.870   0.781     0.05 - 1.18   0.87 0.85; 0.44
-    two close targets, opposite sign           0.915   0.698     0.27 - 2.47   0.55 0.61; 0.46
     six targets at once                        0.830   0.683     0.19 - 1.64   0.87 0.77 0.27 0.50 0.38 0.67; 0.42
+    two close targets, opposite sign           0.915   0.698     0.27 - 2.47   0.55 0.61; 0.46
     the fitted input, strongest pattern        0.419   0.153     0.06 - 3.13   ; 0.05
     the targets:
       vertex 8654, L_PFop_ROI, nearest input 14 mm
