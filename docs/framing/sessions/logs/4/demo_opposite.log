@@ -1,0 +1,19 @@
+  44 inputs, 0.2513 Hz, cycle 3.98 s
+    patch 1: vertex 8654, L_PFop_ROI, nearest input 14.1 mm; overlaps input: False
+    patch 2: vertex 4150, L_PF_ROI, nearest input 14.8 mm; overlaps input: False
+    27.3 mm apart along the cortex; overlap each other: False
+    adding the aims leaves the patches 0.447 of a cycle apart: using the smallest input that gives equal and opposite waves
+  opposite sign made by: the smallest input giving equal and opposite waves
+  wave size at equal total power; 1 = that patch aimed at alone (rest: 1 = mean of the two single aims)
+                                    adds up 1      2   rest   size 1      2   rest   2 peaks after 1  sweep own  equal
+    aimed at patch 1                    0.962  0.379  0.394    1.000  0.384  0.969   0.006 cyc 0.02 s     0.907   0.907
+    aimed at patch 2                    0.405  0.969  0.399    0.417  1.000  1.031   0.085 cyc 0.34 s     0.890   0.890
+    both, SAME sign                     0.824  0.827  0.395    0.835  0.850  0.951   0.024 cyc 0.10 s     0.960   0.888
+    both, OPPOSITE sign                 0.546  0.610  0.464    0.607  0.639  1.083   0.500 cyc 1.99 s     0.915   0.698
+    random timing, mean of 500          0.147  0.151  0.149    0.153  0.156  0.378
+      5th pct                           0.048  0.052  0.106    0.050  0.053  0.263
+      95th pct                          0.283  0.273  0.204    0.293  0.281  0.518
+    strengths, both, SAME sign: 0.09 to 1.23; 4 of 44 below 0.5
+    strengths, both, OPPOSITE sign: 0.27 to 2.47; 9 of 44 below 0.5
+  wrote docs/figures/demos/demo_opposite_0.251Hz.png
+  wrote docs/figures/sessions/4/demo_opposite_0.251Hz.mp4
