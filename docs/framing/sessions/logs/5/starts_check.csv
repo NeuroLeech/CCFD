@@ -1,0 +1,113 @@
+band,id,finding,number,solution,band_fitted,band_start_min,band_start_max,band_verdict,lt0.03Hz_fitted,lt0.03Hz_start_min,lt0.03Hz_start_max,lt0.03Hz_verdict,0.041Hz_fitted,0.041Hz_start_min,0.041Hz_start_max,0.041Hz_verdict,own_start,bins_outside,bins
+slow,categories,slow flow is mostly reinforcing,reinforcing,reference,0.6133,0.0829,0.1724,above,0.5733,0.0822,0.1767,above,0.8533,0.0467,0.3267,above,0.1638,7,7
+slow,categories,slow flow is mostly reinforcing,reinforcing,other start,0.4762,0.0829,0.1724,above,0.4344,0.0822,0.1767,above,0.7267,0.0467,0.3267,above,0.1610,7,7
+slow,categories,few slow patches cancel,cancelling,reference,0.1476,0.2276,0.2924,below,0.1556,0.2244,0.3022,below,0.1000,0.1800,0.3533,below,0.2362,4,7
+slow,categories,few slow patches cancel,cancelling,other start,0.2067,0.2276,0.2924,below,0.2256,0.2244,0.3022,inside,0.0933,0.1800,0.3533,below,0.2762,1,7
+slow,categories,single-source patches are rare,single source,reference,0.1314,0.3971,0.5229,below,0.1489,0.4100,0.5100,below,0.0267,0.2133,0.6000,below,0.4390,6,7
+slow,categories,single-source patches are rare,single source,other start,0.1467,0.3971,0.5229,below,0.1611,0.4100,0.5100,below,0.0600,0.2133,0.6000,below,0.3971,7,7
+slow,D1,little of the contribution opposes the net flow,opposing,reference,0.26327568,0.31371024,0.3336276,below,0.26141435,0.31413412,0.33269075,below,0.27444363,0.30503038,0.35218346,below,0.3253602,6,7
+slow,D1,little of the contribution opposes the net flow,opposing,other start,0.29433423,0.31371024,0.3336276,below,0.29800496,0.31413412,0.33269075,below,0.27231,0.30503038,0.35218346,below,0.32590404,3,7
+slow,D3,contributing pieces are 82-88 mm away,distance,reference,85.00696,84.3517,86.36694,inside,84.50658,83.91967,86.17877,inside,88.00926,84.878494,90.21846,inside,84.4847,2,7
+slow,D3,contributing pieces are 82-88 mm away,distance,other start,84.09771,84.3517,86.36694,below,83.29724,83.91967,86.17877,below,88.90052,84.878494,90.21846,inside,84.3517,1,7
+slow,D4,opposing pieces are further away,against_minus_with,reference,20.036299,31.369694,38.32361,below,20.350199,29.396738,39.63873,below,18.152908,23.33397,43.207428,below,37.707214,7,7
+slow,D4,opposing pieces are further away,against_minus_with,other start,22.274,31.369694,38.32361,below,24.446457,29.396738,39.63873,below,9.239265,23.33397,43.207428,below,38.32361,4,7
+slow,Z1,visual and somatosensory are the largest groups,size visual,reference,0.3052,0.1430,0.1810,above,0.2965,0.1456,0.1801,above,0.3578,0.1107,0.2579,above,0.1788,7,7
+slow,Z1,visual and somatosensory are the largest groups,size visual,other start,0.2793,0.1430,0.1810,above,0.2571,0.1456,0.1801,above,0.4126,0.1107,0.2579,above,0.1795,4,7
+slow,Z1,visual and somatosensory are the largest groups,size somatosensory,reference,0.3297,0.1903,0.2510,above,0.3365,0.2057,0.2607,above,0.2890,0.0939,0.2568,above,0.2380,5,7
+slow,Z1,visual and somatosensory are the largest groups,size somatosensory,other start,0.3281,0.1903,0.2510,above,0.3415,0.2057,0.2607,above,0.2476,0.0939,0.2568,inside,0.2128,4,7
+slow,Z2,amygdalocortical contributes little,size amygdalocortical,reference,0.0679,0.2508,0.3251,below,0.0725,0.2500,0.3233,below,0.0404,0.2154,0.4187,below,0.2508,7,7
+slow,Z2,amygdalocortical contributes little,size amygdalocortical,other start,0.0887,0.2508,0.3251,below,0.0955,0.2500,0.3233,below,0.0482,0.2154,0.4187,below,0.2563,7,7
+slow,Z3,four groups' waves are in step with the rest,overlap near visual,reference,0.35804158,-0.14723934,0.06274368,above,0.4111037,-0.14875846,0.09446546,above,0.03966899,-0.41997454,0.15045482,inside,0.050121162,5,7
+slow,Z3,four groups' waves are in step with the rest,overlap near visual,other start,0.3121478,-0.14723934,0.06274368,above,0.3592937,-0.14875846,0.09446546,above,0.029272264,-0.41997454,0.15045482,inside,0.06274368,4,7
+slow,Z3,four groups' waves are in step with the rest,overlap far visual,reference,0.36501542,-0.069314525,0.12232314,above,0.36926615,-0.09048996,0.116005845,above,0.33951098,-0.050968193,0.18537445,above,0.071789265,7,7
+slow,Z3,four groups' waves are in step with the rest,overlap far visual,other start,0.38197374,-0.069314525,0.12232314,above,0.39011464,-0.09048996,0.116005845,above,0.33312833,-0.050968193,0.18537445,above,0.12232314,7,7
+slow,Z3,four groups' waves are in step with the rest,overlap near somatosensory,reference,0.35577178,-0.10008619,0.12630345,above,0.34477973,-0.11677146,0.13673489,above,0.42172402,-0.09617981,0.10398635,above,0.0011409239,5,7
+slow,Z3,four groups' waves are in step with the rest,overlap near somatosensory,other start,0.3239951,-0.10008619,0.12630345,above,0.29693654,-0.11677146,0.13673489,above,0.48634654,-0.09617981,0.10398635,above,-0.012724063,5,7
+slow,Z3,four groups' waves are in step with the rest,overlap far somatosensory,reference,0.34833893,-0.07700842,0.06550445,above,0.3314835,-0.089058526,0.09636906,above,0.44947165,-0.18362002,0.18048999,above,0.021626195,5,7
+slow,Z3,four groups' waves are in step with the rest,overlap far somatosensory,other start,0.2773457,-0.07700842,0.06550445,above,0.25961956,-0.089058526,0.09636906,above,0.38370258,-0.18362002,0.18048999,above,-0.014788237,5,7
+slow,Z3,four groups' waves are in step with the rest,overlap near S2/insula,reference,0.36446315,-0.12069582,0.12747537,above,0.34850082,-0.1499119,0.12171966,above,0.46023735,-0.07077929,0.16200963,above,0.12747537,4,7
+slow,Z3,four groups' waves are in step with the rest,overlap near S2/insula,other start,0.31067377,-0.12069582,0.12747537,above,0.3046245,-0.1499119,0.12171966,above,0.34696937,-0.07077929,0.16200963,above,0.064840205,5,7
+slow,Z3,four groups' waves are in step with the rest,overlap far S2/insula,reference,0.3719721,-0.09529615,0.09294881,above,0.37636122,-0.11309543,0.101252615,above,0.3456375,-0.15364271,0.111860156,above,0.09294881,5,7
+slow,Z3,four groups' waves are in step with the rest,overlap far S2/insula,other start,0.31265134,-0.09529615,0.09294881,above,0.32112288,-0.11309543,0.101252615,above,0.26182202,-0.15364271,0.111860156,above,0.033262704,5,7
+slow,Z3,four groups' waves are in step with the rest,overlap near retrosplenial,reference,0.228416,-0.12094699,0.036760595,above,0.2674978,-0.13386302,0.053961024,above,-0.006074753,-0.17424715,0.15857343,inside,0.015900703,4,7
+slow,Z3,four groups' waves are in step with the rest,overlap near retrosplenial,other start,0.1337146,-0.12094699,0.036760595,above,0.15620275,-0.13386302,0.053961024,above,-0.0012142933,-0.17424715,0.15857343,inside,-0.006242142,1,7
+slow,Z3,four groups' waves are in step with the rest,overlap far retrosplenial,reference,0.3247645,-0.16386636,0.047629,above,0.31484652,-0.15447424,0.07563824,above,0.38427237,-0.22021897,0.040051874,above,-0.005968468,7,7
+slow,Z3,four groups' waves are in step with the rest,overlap far retrosplenial,other start,0.2179766,-0.16386636,0.047629,above,0.18906082,-0.15447424,0.07563824,above,0.3914712,-0.22021897,0.040051874,above,-0.016041072,4,7
+slow,Z4,"amygdalocortical waves are opposed, near",overlap near amygdalocortical,reference,-0.24249877,-0.078697085,0.042148363,below,-0.2297606,-0.103747696,0.040671986,below,-0.31892776,-0.16966723,0.11685803,below,-0.012325221,4,7
+slow,Z4,"amygdalocortical waves are opposed, near",overlap near amygdalocortical,other start,-0.16640536,-0.078697085,0.042148363,below,-0.11992619,-0.103747696,0.040671986,below,-0.4452804,-0.16966723,0.11685803,below,-0.027753633,2,7
+slow,Z6,visual and somatosensory push with the flow beyond 80 mm,push far visual,reference,0.1371,-0.0152,0.0203,above,0.1335,-0.0112,0.0228,above,0.1588,-0.0390,0.0985,above,0.0074,7,7
+slow,Z6,visual and somatosensory push with the flow beyond 80 mm,push far visual,other start,0.1066,-0.0152,0.0203,above,0.0794,-0.0112,0.0228,above,0.2702,-0.0390,0.0985,above,0.0133,7,7
+slow,Z6,visual and somatosensory push with the flow beyond 80 mm,push far somatosensory,reference,0.1573,-0.0523,-0.0240,above,0.1560,-0.0555,-0.0199,above,0.1656,-0.0698,-0.0016,above,-0.0501,7,7
+slow,Z6,visual and somatosensory push with the flow beyond 80 mm,push far somatosensory,other start,0.1047,-0.0523,-0.0240,above,0.0976,-0.0555,-0.0199,above,0.1473,-0.0698,-0.0016,above,-0.0467,7,7
+slow,Z7,amygdalocortical pieces cancel among themselves,within amygdalocortical,reference,0.45850477,0.82177776,1.0608352,below,0.4913192,0.8246386,1.1068281,below,0.26161817,0.6771951,1.2319365,below,0.82177776,6,7
+slow,Z7,amygdalocortical pieces cancel among themselves,within amygdalocortical,other start,0.49695736,0.82177776,1.0608352,below,0.5285783,0.8246386,1.1068281,below,0.30723184,0.6771951,1.2319365,below,1.0040041,6,7
+slow,G1,flow runs up the gradient,up total,reference,0.3671,0.0872,0.1739,above,0.3662,0.0914,0.1935,above,0.3726,-0.0013,0.1815,above,0.1739,7,7
+slow,G1,flow runs up the gradient,up total,other start,0.3744,0.0872,0.1739,above,0.3757,0.0914,0.1935,above,0.3667,-0.0013,0.1815,above,0.1539,7,7
+slow,G3,"somatosensory pushes up most, visual second",up somatosensory,reference,0.1976,0.1384,0.1822,above,0.2019,0.1394,0.1887,above,0.1717,0.0635,0.1735,inside,0.1756,1,7
+slow,G3,"somatosensory pushes up most, visual second",up somatosensory,other start,0.2153,0.1384,0.1822,above,0.2275,0.1394,0.1887,above,0.1423,0.0635,0.1735,inside,0.1586,2,7
+slow,G3,"somatosensory pushes up most, visual second",up visual,reference,0.0926,0.0442,0.0645,above,0.0889,0.0406,0.0622,above,0.1145,0.0433,0.0951,above,0.0634,4,7
+slow,G3,"somatosensory pushes up most, visual second",up visual,other start,0.0901,0.0442,0.0645,above,0.0830,0.0406,0.0622,above,0.1330,0.0433,0.0951,above,0.0645,4,7
+slow,G4,"visual, somatosensory and S2/insula push up more",up visual,reference,0.0926,0.0442,0.0645,above,0.0889,0.0406,0.0622,above,0.1145,0.0433,0.0951,above,0.0634,4,7
+slow,G4,"visual, somatosensory and S2/insula push up more",up visual,other start,0.0901,0.0442,0.0645,above,0.0830,0.0406,0.0622,above,0.1330,0.0433,0.0951,above,0.0645,4,7
+slow,G4,"visual, somatosensory and S2/insula push up more",up somatosensory,reference,0.1976,0.1384,0.1822,above,0.2019,0.1394,0.1887,above,0.1717,0.0635,0.1735,inside,0.1756,1,7
+slow,G4,"visual, somatosensory and S2/insula push up more",up somatosensory,other start,0.2153,0.1384,0.1822,above,0.2275,0.1394,0.1887,above,0.1423,0.0635,0.1735,inside,0.1586,2,7
+slow,G4,"visual, somatosensory and S2/insula push up more",up S2/insula,reference,0.0621,0.0287,0.0505,above,0.0633,0.0298,0.0509,above,0.0549,0.0194,0.0568,inside,0.0355,3,7
+slow,G4,"visual, somatosensory and S2/insula push up more",up S2/insula,other start,0.0744,0.0287,0.0505,above,0.0783,0.0298,0.0509,above,0.0515,0.0194,0.0568,inside,0.0505,6,7
+slow,G5,amygdalocortical hardly pushes down,up amygdalocortical,reference,-0.0113,-0.1381,-0.0982,above,-0.0136,-0.1350,-0.1000,above,0.0028,-0.1728,-0.0873,above,-0.1046,7,7
+slow,G5,amygdalocortical hardly pushes down,up amygdalocortical,other start,-0.0257,-0.1381,-0.0982,above,-0.0316,-0.1350,-0.1000,above,0.0099,-0.1728,-0.0873,above,-0.1233,6,7
+slow,G6,retrosplenial pushes up,up retrosplenial,reference,0.0257,-0.0033,0.0090,above,0.0253,-0.0032,0.0081,above,0.0281,-0.0094,0.0175,above,0.0070,5,7
+slow,G6,retrosplenial pushes up,up retrosplenial,other start,0.0172,-0.0033,0.0090,above,0.0148,-0.0032,0.0081,above,0.0314,-0.0094,0.0175,above,0.0040,3,7
+slow,G7,upward flow in the third and fourth fifths,up fifth 3,reference,0.4289,-0.1366,0.0924,above,0.4177,-0.1255,0.0945,above,0.4955,-0.2388,0.1475,above,0.0924,7,7
+slow,G7,upward flow in the third and fourth fifths,up fifth 3,other start,0.4405,-0.1366,0.0924,above,0.4328,-0.1255,0.0945,above,0.4867,-0.2388,0.1475,above,0.0379,7,7
+slow,G7,upward flow in the third and fourth fifths,up fifth 4,reference,0.4009,-0.1048,0.0242,above,0.4001,-0.0795,0.0451,above,0.4057,-0.2565,0.0871,above,0.0242,7,7
+slow,G7,upward flow in the third and fourth fifths,up fifth 4,other start,0.3340,-0.1048,0.0242,above,0.3268,-0.0795,0.0451,above,0.3774,-0.2565,0.0871,above,-0.0345,7,7
+fast,categories,fast flow is mostly cancelling,cancelling,reference,0.8522,0.2000,0.2533,above,,,,,,,,,0.2333,6,6
+fast,categories,fast flow is mostly cancelling,cancelling,other start,0.8556,0.2000,0.2533,above,,,,,,,,,0.2289,6,6
+fast,categories,few fast patches reinforce,reinforcing,reference,0.0389,0.0811,0.1400,below,,,,,,,,,0.1078,4,6
+fast,categories,few fast patches reinforce,reinforcing,other start,0.0311,0.0811,0.1400,below,,,,,,,,,0.1144,4,6
+fast,categories,single-source patches are rare,single source,reference,0.0356,0.4411,0.5333,below,,,,,,,,,0.4500,6,6
+fast,categories,single-source patches are rare,single source,other start,0.0311,0.4411,0.5333,below,,,,,,,,,0.4656,6,6
+fast,D2,much of the contribution opposes the net flow,opposing,reference,0.44704822,0.29252544,0.31421435,above,,,,,,,,,0.3091413,6,6
+fast,D2,much of the contribution opposes the net flow,opposing,other start,0.4477555,0.29252544,0.31421435,above,,,,,,,,,0.30514446,6,6
+fast,D3,contributing pieces are 90-95 mm away,distance,reference,91.63636,82.65209,85.32008,above,,,,,,,,,84.498764,6,6
+fast,D3,contributing pieces are 90-95 mm away,distance,other start,92.75332,82.65209,85.32008,above,,,,,,,,,84.16403,6,6
+fast,D4,opposing pieces are further away,against_minus_with,reference,15.0822935,30.562445,36.33238,below,,,,,,,,,30.562445,6,6
+fast,D4,opposing pieces are further away,against_minus_with,other start,13.469012,30.562445,36.33238,below,,,,,,,,,34.381927,6,6
+fast,Z2,amygdalocortical contributes less,size amygdalocortical,reference,0.1393,0.2962,0.3445,below,,,,,,,,,0.3366,6,6
+fast,Z2,amygdalocortical contributes less,size amygdalocortical,other start,0.1445,0.2962,0.3445,below,,,,,,,,,0.3178,6,6
+fast,Z5,seven groups' waves are opposed to the rest,overlap near visual,reference,-0.4082944,-0.03637167,0.058206838,below,,,,,,,,,-0.008329199,6,6
+fast,Z5,seven groups' waves are opposed to the rest,overlap near visual,other start,-0.39385286,-0.03637167,0.058206838,below,,,,,,,,,-0.034442853,6,6
+fast,Z5,seven groups' waves are opposed to the rest,overlap far visual,reference,-0.3713657,-0.028614908,0.010787349,below,,,,,,,,,-0.0065012216,6,6
+fast,Z5,seven groups' waves are opposed to the rest,overlap far visual,other start,-0.33610687,-0.028614908,0.010787349,below,,,,,,,,,0.0076802913,6,6
+fast,Z5,seven groups' waves are opposed to the rest,overlap near auditory,reference,-0.3810917,-0.054038137,0.0125212995,below,,,,,,,,,-0.024200553,6,6
+fast,Z5,seven groups' waves are opposed to the rest,overlap near auditory,other start,-0.3807898,-0.054038137,0.0125212995,below,,,,,,,,,-0.011656415,6,6
+fast,Z5,seven groups' waves are opposed to the rest,overlap far auditory,reference,-0.14892918,-0.04718909,0.00851358,below,,,,,,,,,-0.011797864,5,6
+fast,Z5,seven groups' waves are opposed to the rest,overlap far auditory,other start,-0.15042102,-0.04718909,0.00851358,below,,,,,,,,,-0.012371899,4,6
+fast,Z5,seven groups' waves are opposed to the rest,overlap near somatosensory,reference,-0.25720903,-0.039402667,0.053899806,below,,,,,,,,,0.053899806,5,6
+fast,Z5,seven groups' waves are opposed to the rest,overlap near somatosensory,other start,-0.22484608,-0.039402667,0.053899806,below,,,,,,,,,0.048658494,5,6
+fast,Z5,seven groups' waves are opposed to the rest,overlap far somatosensory,reference,-0.30728176,-0.05118078,0.04432112,below,,,,,,,,,0.0028367324,6,6
+fast,Z5,seven groups' waves are opposed to the rest,overlap far somatosensory,other start,-0.29960456,-0.05118078,0.04432112,below,,,,,,,,,-0.025625803,6,6
+fast,Z5,seven groups' waves are opposed to the rest,overlap near S2/insula,reference,-0.40312827,-0.041329358,0.035824854,below,,,,,,,,,0.024263762,6,6
+fast,Z5,seven groups' waves are opposed to the rest,overlap near S2/insula,other start,-0.41259548,-0.041329358,0.035824854,below,,,,,,,,,0.011522956,6,6
+fast,Z5,seven groups' waves are opposed to the rest,overlap far S2/insula,reference,-0.296412,-0.043133795,0.028489659,below,,,,,,,,,0.025787296,6,6
+fast,Z5,seven groups' waves are opposed to the rest,overlap far S2/insula,other start,-0.30690515,-0.043133795,0.028489659,below,,,,,,,,,0.00761199,6,6
+fast,Z5,seven groups' waves are opposed to the rest,overlap near taste,reference,-0.40563378,-0.037461016,0.050985243,below,,,,,,,,,-0.037461016,6,6
+fast,Z5,seven groups' waves are opposed to the rest,overlap near taste,other start,-0.42447555,-0.037461016,0.050985243,below,,,,,,,,,-0.012961074,6,6
+fast,Z5,seven groups' waves are opposed to the rest,overlap far taste,reference,-0.28192934,-0.026090292,0.052527335,below,,,,,,,,,-0.013697664,6,6
+fast,Z5,seven groups' waves are opposed to the rest,overlap far taste,other start,-0.30833593,-0.026090292,0.052527335,below,,,,,,,,,0.009183866,6,6
+fast,Z5,seven groups' waves are opposed to the rest,overlap near retrosplenial,reference,-0.4596281,-0.022856614,0.020969504,below,,,,,,,,,-0.013133737,6,6
+fast,Z5,seven groups' waves are opposed to the rest,overlap near retrosplenial,other start,-0.44575357,-0.022856614,0.020969504,below,,,,,,,,,-0.022856614,6,6
+fast,Z5,seven groups' waves are opposed to the rest,overlap far retrosplenial,reference,-0.24310665,-0.070786916,0.030505056,below,,,,,,,,,-0.027536385,5,6
+fast,Z5,seven groups' waves are opposed to the rest,overlap far retrosplenial,other start,-0.22884564,-0.070786916,0.030505056,below,,,,,,,,,-0.012706828,5,6
+fast,Z5,seven groups' waves are opposed to the rest,overlap near amygdalocortical,reference,-0.41391838,-0.055548027,0.048814405,below,,,,,,,,,0.048814405,6,6
+fast,Z5,seven groups' waves are opposed to the rest,overlap near amygdalocortical,other start,-0.430241,-0.055548027,0.048814405,below,,,,,,,,,-0.055548027,6,6
+fast,Z5,seven groups' waves are opposed to the rest,overlap far amygdalocortical,reference,-0.25023183,-0.015745627,0.05896567,below,,,,,,,,,0.05896567,6,6
+fast,Z5,seven groups' waves are opposed to the rest,overlap far amygdalocortical,other start,-0.2312563,-0.015745627,0.05896567,below,,,,,,,,,-0.010132477,6,6
+fast,G2,flow runs up the gradient,up total,reference,0.1932,0.0859,0.1466,above,,,,,,,,,0.1466,2,6
+fast,G2,flow runs up the gradient,up total,other start,0.1856,0.0859,0.1466,above,,,,,,,,,0.1357,2,6
+fast,G3,"somatosensory pushes up most, visual second",up somatosensory,reference,0.1933,0.1407,0.1594,above,,,,,,,,,0.1594,2,6
+fast,G3,"somatosensory pushes up most, visual second",up somatosensory,other start,0.1835,0.1407,0.1594,above,,,,,,,,,0.1581,2,6
+fast,G3,"somatosensory pushes up most, visual second",up visual,reference,0.0677,0.0312,0.0434,above,,,,,,,,,0.0405,4,6
+fast,G3,"somatosensory pushes up most, visual second",up visual,other start,0.0643,0.0312,0.0434,above,,,,,,,,,0.0377,4,6
+fast,G6,retrosplenial pushes down,up retrosplenial,reference,-0.0438,-0.0090,-0.0017,below,,,,,,,,,-0.0047,6,6
+fast,G6,retrosplenial pushes down,up retrosplenial,other start,-0.0428,-0.0090,-0.0017,below,,,,,,,,,-0.0057,5,6

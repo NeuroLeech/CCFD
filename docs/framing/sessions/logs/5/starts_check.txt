@@ -1,0 +1,182 @@
+12 unfitted starts (seeds [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]). Values are means over the bins of a band; for 'below 0.03 Hz' over its 6 bins, and '0.041 Hz' is the one slow bin above it. bins: in how many bins the fitted value is outside the starts' range
+
+SLOW
+categories  slow flow is mostly reinforcing
+    reinforcing                      reference   band: +0.613 vs +0.083..+0.172 above; below 0.03 Hz: +0.573 vs +0.082..+0.177 above; 0.041 Hz: +0.853 vs +0.047..+0.327 above; own start +0.164; bins 7/7; controls +0.126..+0.215
+    reinforcing                      other start band: +0.476 vs +0.083..+0.172 above; below 0.03 Hz: +0.434 vs +0.082..+0.177 above; 0.041 Hz: +0.727 vs +0.047..+0.327 above; own start +0.161; bins 7/7
+categories  few slow patches cancel
+    cancelling                       reference   band: +0.148 vs +0.228..+0.292 below; below 0.03 Hz: +0.156 vs +0.224..+0.302 below; 0.041 Hz: +0.100 vs +0.180..+0.353 below; own start +0.236; bins 4/7; controls +0.204..+0.270
+    cancelling                       other start band: +0.207 vs +0.228..+0.292 below; below 0.03 Hz: +0.226 vs +0.224..+0.302 INSIDE; 0.041 Hz: +0.093 vs +0.180..+0.353 below; own start +0.276; bins 1/7
+categories  single-source patches are rare
+    single source                    reference   band: +0.131 vs +0.397..+0.523 below; below 0.03 Hz: +0.149 vs +0.410..+0.510 below; 0.041 Hz: +0.027 vs +0.213..+0.600 below; own start +0.439; bins 6/7; controls +0.372..+0.469
+    single source                    other start band: +0.147 vs +0.397..+0.523 below; below 0.03 Hz: +0.161 vs +0.410..+0.510 below; 0.041 Hz: +0.060 vs +0.213..+0.600 below; own start +0.397; bins 7/7
+D1  little of the contribution opposes the net flow
+    opposing                         reference   band: +0.263 vs +0.314..+0.334 below; below 0.03 Hz: +0.261 vs +0.314..+0.333 below; 0.041 Hz: +0.274 vs +0.305..+0.352 below; own start +0.325; bins 6/7; controls +0.312..+0.335
+    opposing                         other start band: +0.294 vs +0.314..+0.334 below; below 0.03 Hz: +0.298 vs +0.314..+0.333 below; 0.041 Hz: +0.272 vs +0.305..+0.352 below; own start +0.326; bins 3/7
+D3  contributing pieces are 82-88 mm away
+    distance                         reference   band: +85.007 vs +84.352..+86.367 INSIDE; below 0.03 Hz: +84.507 vs +83.920..+86.179 INSIDE; 0.041 Hz: +88.009 vs +84.878..+90.218 INSIDE; own start +84.485; bins 2/7; controls +85.163..+86.309
+    distance                         other start band: +84.098 vs +84.352..+86.367 below; below 0.03 Hz: +83.297 vs +83.920..+86.179 below; 0.041 Hz: +88.901 vs +84.878..+90.218 INSIDE; own start +84.352; bins 1/7
+D4  opposing pieces are further away
+    against_minus_with               reference   band: +20.036 vs +31.370..+38.324 below (other side); below 0.03 Hz: +20.350 vs +29.397..+39.639 below (other side); 0.041 Hz: +18.153 vs +23.334..+43.207 below (other side); own start +37.707; bins 7/7; controls +32.188..+36.346
+    against_minus_with               other start band: +22.274 vs +31.370..+38.324 below (other side); below 0.03 Hz: +24.446 vs +29.397..+39.639 below (other side); 0.041 Hz: +9.239 vs +23.334..+43.207 below (other side); own start +38.324; bins 4/7
+Z1  visual and somatosensory are the largest groups
+    size visual                      reference   band: +0.305 vs +0.143..+0.181 above; below 0.03 Hz: +0.296 vs +0.146..+0.180 above; 0.041 Hz: +0.358 vs +0.111..+0.258 above; own start +0.179; bins 7/7; controls +0.154..+0.191
+    size visual                      other start band: +0.279 vs +0.143..+0.181 above; below 0.03 Hz: +0.257 vs +0.146..+0.180 above; 0.041 Hz: +0.413 vs +0.111..+0.258 above; own start +0.179; bins 4/7
+    size somatosensory               reference   band: +0.330 vs +0.190..+0.251 above; below 0.03 Hz: +0.336 vs +0.206..+0.261 above; 0.041 Hz: +0.289 vs +0.094..+0.257 above; own start +0.238; bins 5/7; controls +0.208..+0.230
+    size somatosensory               other start band: +0.328 vs +0.190..+0.251 above; below 0.03 Hz: +0.341 vs +0.206..+0.261 above; 0.041 Hz: +0.248 vs +0.094..+0.257 INSIDE; own start +0.213; bins 4/7
+Z2  amygdalocortical contributes little
+    size amygdalocortical            reference   band: +0.068 vs +0.251..+0.325 below; below 0.03 Hz: +0.072 vs +0.250..+0.323 below; 0.041 Hz: +0.040 vs +0.215..+0.419 below; own start +0.251; bins 7/7; controls +0.283..+0.328
+    size amygdalocortical            other start band: +0.089 vs +0.251..+0.325 below; below 0.03 Hz: +0.095 vs +0.250..+0.323 below; 0.041 Hz: +0.048 vs +0.215..+0.419 below; own start +0.256; bins 7/7
+Z3  four groups' waves are in step with the rest
+    overlap near visual              reference   band: +0.358 vs -0.147..+0.063 above; below 0.03 Hz: +0.411 vs -0.149..+0.094 above; 0.041 Hz: +0.040 vs -0.420..+0.150 INSIDE; own start +0.050; bins 5/7; controls -0.051..+0.086
+    overlap near visual              other start band: +0.312 vs -0.147..+0.063 above; below 0.03 Hz: +0.359 vs -0.149..+0.094 above; 0.041 Hz: +0.029 vs -0.420..+0.150 INSIDE; own start +0.063; bins 4/7
+    overlap far visual               reference   band: +0.365 vs -0.069..+0.122 above; below 0.03 Hz: +0.369 vs -0.090..+0.116 above; 0.041 Hz: +0.340 vs -0.051..+0.185 above; own start +0.072; bins 7/7; controls -0.040..+0.092
+    overlap far visual               other start band: +0.382 vs -0.069..+0.122 above; below 0.03 Hz: +0.390 vs -0.090..+0.116 above; 0.041 Hz: +0.333 vs -0.051..+0.185 above; own start +0.122; bins 7/7
+    overlap near somatosensory       reference   band: +0.356 vs -0.100..+0.126 above; below 0.03 Hz: +0.345 vs -0.117..+0.137 above; 0.041 Hz: +0.422 vs -0.096..+0.104 above; own start +0.001; bins 5/7; controls -0.021..+0.073
+    overlap near somatosensory       other start band: +0.324 vs -0.100..+0.126 above; below 0.03 Hz: +0.297 vs -0.117..+0.137 above; 0.041 Hz: +0.486 vs -0.096..+0.104 above; own start -0.013; bins 5/7
+    overlap far somatosensory        reference   band: +0.348 vs -0.077..+0.066 above; below 0.03 Hz: +0.331 vs -0.089..+0.096 above; 0.041 Hz: +0.449 vs -0.184..+0.180 above; own start +0.022; bins 5/7; controls -0.020..+0.078
+    overlap far somatosensory        other start band: +0.277 vs -0.077..+0.066 above; below 0.03 Hz: +0.260 vs -0.089..+0.096 above; 0.041 Hz: +0.384 vs -0.184..+0.180 above; own start -0.015; bins 5/7
+    overlap near S2/insula           reference   band: +0.364 vs -0.121..+0.127 above; below 0.03 Hz: +0.349 vs -0.150..+0.122 above; 0.041 Hz: +0.460 vs -0.071..+0.162 above; own start +0.127; bins 4/7; controls -0.047..+0.021
+    overlap near S2/insula           other start band: +0.311 vs -0.121..+0.127 above; below 0.03 Hz: +0.305 vs -0.150..+0.122 above; 0.041 Hz: +0.347 vs -0.071..+0.162 above; own start +0.065; bins 5/7
+    overlap far S2/insula            reference   band: +0.372 vs -0.095..+0.093 above; below 0.03 Hz: +0.376 vs -0.113..+0.101 above; 0.041 Hz: +0.346 vs -0.154..+0.112 above; own start +0.093; bins 5/7; controls -0.072..+0.053
+    overlap far S2/insula            other start band: +0.313 vs -0.095..+0.093 above; below 0.03 Hz: +0.321 vs -0.113..+0.101 above; 0.041 Hz: +0.262 vs -0.154..+0.112 above; own start +0.033; bins 5/7
+    overlap near retrosplenial       reference   band: +0.228 vs -0.121..+0.037 above; below 0.03 Hz: +0.267 vs -0.134..+0.054 above; 0.041 Hz: -0.006 vs -0.174..+0.159 INSIDE; own start +0.016; bins 4/7; controls -0.069..+0.057
+    overlap near retrosplenial       other start band: +0.134 vs -0.121..+0.037 above; below 0.03 Hz: +0.156 vs -0.134..+0.054 above; 0.041 Hz: -0.001 vs -0.174..+0.159 INSIDE; own start -0.006; bins 1/7
+    overlap far retrosplenial        reference   band: +0.325 vs -0.164..+0.048 above; below 0.03 Hz: +0.315 vs -0.154..+0.076 above; 0.041 Hz: +0.384 vs -0.220..+0.040 above; own start -0.006; bins 7/7; controls -0.064..+0.006
+    overlap far retrosplenial        other start band: +0.218 vs -0.164..+0.048 above; below 0.03 Hz: +0.189 vs -0.154..+0.076 above; 0.041 Hz: +0.391 vs -0.220..+0.040 above; own start -0.016; bins 4/7
+Z4  amygdalocortical waves are opposed, near
+    overlap near amygdalocortical    reference   band: -0.242 vs -0.079..+0.042 below; below 0.03 Hz: -0.230 vs -0.104..+0.041 below; 0.041 Hz: -0.319 vs -0.170..+0.117 below; own start -0.012; bins 4/7; controls -0.034..+0.053
+    overlap near amygdalocortical    other start band: -0.166 vs -0.079..+0.042 below; below 0.03 Hz: -0.120 vs -0.104..+0.041 below; 0.041 Hz: -0.445 vs -0.170..+0.117 below; own start -0.028; bins 2/7
+Z6  visual and somatosensory push with the flow beyond 80 mm
+    push far visual                  reference   band: +0.137 vs -0.015..+0.020 above; below 0.03 Hz: +0.133 vs -0.011..+0.023 above; 0.041 Hz: +0.159 vs -0.039..+0.098 above; own start +0.007; bins 7/7; controls -0.024..+0.018
+    push far visual                  other start band: +0.107 vs -0.015..+0.020 above; below 0.03 Hz: +0.079 vs -0.011..+0.023 above; 0.041 Hz: +0.270 vs -0.039..+0.098 above; own start +0.013; bins 7/7
+    push far somatosensory           reference   band: +0.157 vs -0.052..-0.024 above; below 0.03 Hz: +0.156 vs -0.055..-0.020 above; 0.041 Hz: +0.166 vs -0.070..-0.002 above; own start -0.050; bins 7/7; controls -0.058..-0.031
+    push far somatosensory           other start band: +0.105 vs -0.052..-0.024 above; below 0.03 Hz: +0.098 vs -0.055..-0.020 above; 0.041 Hz: +0.147 vs -0.070..-0.002 above; own start -0.047; bins 7/7
+Z7  amygdalocortical pieces cancel among themselves
+    within amygdalocortical          reference   band: +0.459 vs +0.822..+1.061 below; below 0.03 Hz: +0.491 vs +0.825..+1.107 below; 0.041 Hz: +0.262 vs +0.677..+1.232 below; own start +0.822; bins 6/7; controls +1.032..+1.183
+    within amygdalocortical          other start band: +0.497 vs +0.822..+1.061 below; below 0.03 Hz: +0.529 vs +0.825..+1.107 below; 0.041 Hz: +0.307 vs +0.677..+1.232 below; own start +1.004; bins 6/7
+G1  flow runs up the gradient
+    up total                         reference   band: +0.367 vs +0.087..+0.174 above; below 0.03 Hz: +0.366 vs +0.091..+0.194 above; 0.041 Hz: +0.373 vs -0.001..+0.182 above; own start +0.174; bins 7/7; controls +0.094..+0.139
+    up total                         other start band: +0.374 vs +0.087..+0.174 above; below 0.03 Hz: +0.376 vs +0.091..+0.194 above; 0.041 Hz: +0.367 vs -0.001..+0.182 above; own start +0.154; bins 7/7
+G3  somatosensory pushes up most, visual second
+    up somatosensory                 reference   band: +0.198 vs +0.138..+0.182 above; below 0.03 Hz: +0.202 vs +0.139..+0.189 above; 0.041 Hz: +0.172 vs +0.064..+0.173 INSIDE; own start +0.176; bins 1/7; controls +0.137..+0.170
+    up somatosensory                 other start band: +0.215 vs +0.138..+0.182 above; below 0.03 Hz: +0.228 vs +0.139..+0.189 above; 0.041 Hz: +0.142 vs +0.064..+0.173 INSIDE; own start +0.159; bins 2/7
+    up visual                        reference   band: +0.093 vs +0.044..+0.065 above; below 0.03 Hz: +0.089 vs +0.041..+0.062 above; 0.041 Hz: +0.115 vs +0.043..+0.095 above; own start +0.063; bins 4/7; controls +0.044..+0.059
+    up visual                        other start band: +0.090 vs +0.044..+0.065 above; below 0.03 Hz: +0.083 vs +0.041..+0.062 above; 0.041 Hz: +0.133 vs +0.043..+0.095 above; own start +0.065; bins 4/7
+G4  visual, somatosensory and S2/insula push up more
+    up visual                        reference   band: +0.093 vs +0.044..+0.065 above; below 0.03 Hz: +0.089 vs +0.041..+0.062 above; 0.041 Hz: +0.115 vs +0.043..+0.095 above; own start +0.063; bins 4/7; controls +0.044..+0.059
+    up visual                        other start band: +0.090 vs +0.044..+0.065 above; below 0.03 Hz: +0.083 vs +0.041..+0.062 above; 0.041 Hz: +0.133 vs +0.043..+0.095 above; own start +0.065; bins 4/7
+    up somatosensory                 reference   band: +0.198 vs +0.138..+0.182 above; below 0.03 Hz: +0.202 vs +0.139..+0.189 above; 0.041 Hz: +0.172 vs +0.064..+0.173 INSIDE; own start +0.176; bins 1/7; controls +0.137..+0.170
+    up somatosensory                 other start band: +0.215 vs +0.138..+0.182 above; below 0.03 Hz: +0.228 vs +0.139..+0.189 above; 0.041 Hz: +0.142 vs +0.064..+0.173 INSIDE; own start +0.159; bins 2/7
+    up S2/insula                     reference   band: +0.062 vs +0.029..+0.050 above; below 0.03 Hz: +0.063 vs +0.030..+0.051 above; 0.041 Hz: +0.055 vs +0.019..+0.057 INSIDE; own start +0.036; bins 3/7; controls +0.025..+0.041
+    up S2/insula                     other start band: +0.074 vs +0.029..+0.050 above; below 0.03 Hz: +0.078 vs +0.030..+0.051 above; 0.041 Hz: +0.051 vs +0.019..+0.057 INSIDE; own start +0.050; bins 6/7
+G5  amygdalocortical hardly pushes down
+    up amygdalocortical              reference   band: -0.011 vs -0.138..-0.098 above; below 0.03 Hz: -0.014 vs -0.135..-0.100 above; 0.041 Hz: +0.003 vs -0.173..-0.087 above; own start -0.105; bins 7/7; controls -0.131..-0.113
+    up amygdalocortical              other start band: -0.026 vs -0.138..-0.098 above; below 0.03 Hz: -0.032 vs -0.135..-0.100 above; 0.041 Hz: +0.010 vs -0.173..-0.087 above; own start -0.123; bins 6/7
+G6  retrosplenial pushes up
+    up retrosplenial                 reference   band: +0.026 vs -0.003..+0.009 above; below 0.03 Hz: +0.025 vs -0.003..+0.008 above; 0.041 Hz: +0.028 vs -0.009..+0.018 above; own start +0.007; bins 5/7; controls -0.002..+0.003
+    up retrosplenial                 other start band: +0.017 vs -0.003..+0.009 above; below 0.03 Hz: +0.015 vs -0.003..+0.008 above; 0.041 Hz: +0.031 vs -0.009..+0.018 above; own start +0.004; bins 3/7
+G7  upward flow in the third and fourth fifths
+    up fifth 3                       reference   band: +0.429 vs -0.137..+0.092 above; below 0.03 Hz: +0.418 vs -0.126..+0.095 above; 0.041 Hz: +0.496 vs -0.239..+0.148 above; own start +0.092; bins 7/7; controls -0.096..+0.016
+    up fifth 3                       other start band: +0.440 vs -0.137..+0.092 above; below 0.03 Hz: +0.433 vs -0.126..+0.095 above; 0.041 Hz: +0.487 vs -0.239..+0.148 above; own start +0.038; bins 7/7
+    up fifth 4                       reference   band: +0.401 vs -0.105..+0.024 above; below 0.03 Hz: +0.400 vs -0.079..+0.045 above; 0.041 Hz: +0.406 vs -0.256..+0.087 above; own start +0.024; bins 7/7; controls -0.092..+0.009
+    up fifth 4                       other start band: +0.334 vs -0.105..+0.024 above; below 0.03 Hz: +0.327 vs -0.079..+0.045 above; 0.041 Hz: +0.377 vs -0.256..+0.087 above; own start -0.035; bins 7/7
+
+FAST
+categories  fast flow is mostly cancelling
+    cancelling                       reference   band: +0.852 vs +0.200..+0.253 above; own start +0.233; bins 6/6; controls +0.283..+0.379
+    cancelling                       other start band: +0.856 vs +0.200..+0.253 above; own start +0.229; bins 6/6
+categories  few fast patches reinforce
+    reinforcing                      reference   band: +0.039 vs +0.081..+0.140 below; own start +0.108; bins 4/6; controls +0.264..+0.359
+    reinforcing                      other start band: +0.031 vs +0.081..+0.140 below; own start +0.114; bins 4/6
+categories  single-source patches are rare
+    single source                    reference   band: +0.036 vs +0.441..+0.533 below; own start +0.450; bins 6/6; controls +0.120..+0.217
+    single source                    other start band: +0.031 vs +0.441..+0.533 below; own start +0.466; bins 6/6
+D2  much of the contribution opposes the net flow
+    opposing                         reference   band: +0.447 vs +0.293..+0.314 above; own start +0.309; bins 6/6; controls +0.377..+0.389
+    opposing                         other start band: +0.448 vs +0.293..+0.314 above; own start +0.305; bins 6/6
+D3  contributing pieces are 90-95 mm away
+    distance                         reference   band: +91.636 vs +82.652..+85.320 above; own start +84.499; bins 6/6; controls +90.427..+94.216
+    distance                         other start band: +92.753 vs +82.652..+85.320 above; own start +84.164; bins 6/6
+D4  opposing pieces are further away
+    against_minus_with               reference   band: +15.082 vs +30.562..+36.332 below (other side); own start +30.562; bins 6/6; controls +11.519..+14.233
+    against_minus_with               other start band: +13.469 vs +30.562..+36.332 below (other side); own start +34.382; bins 6/6
+Z2  amygdalocortical contributes less
+    size amygdalocortical            reference   band: +0.139 vs +0.296..+0.344 below; own start +0.337; bins 6/6; controls +0.213..+0.293
+    size amygdalocortical            other start band: +0.145 vs +0.296..+0.344 below; own start +0.318; bins 6/6
+Z5  seven groups' waves are opposed to the rest
+    overlap near visual              reference   band: -0.408 vs -0.036..+0.058 below; own start -0.008; bins 6/6; controls -0.119..+0.041
+    overlap near visual              other start band: -0.394 vs -0.036..+0.058 below; own start -0.034; bins 6/6
+    overlap far visual               reference   band: -0.371 vs -0.029..+0.011 below; own start -0.007; bins 6/6; controls -0.021..+0.073
+    overlap far visual               other start band: -0.336 vs -0.029..+0.011 below; own start +0.008; bins 6/6
+    overlap near auditory            reference   band: -0.381 vs -0.054..+0.013 below; own start -0.024; bins 6/6; controls -0.107..+0.160
+    overlap near auditory            other start band: -0.381 vs -0.054..+0.013 below; own start -0.012; bins 6/6
+    overlap far auditory             reference   band: -0.149 vs -0.047..+0.009 below; own start -0.012; bins 5/6; controls -0.075..+0.098
+    overlap far auditory             other start band: -0.150 vs -0.047..+0.009 below; own start -0.012; bins 4/6
+    overlap near somatosensory       reference   band: -0.257 vs -0.039..+0.054 below; own start +0.054; bins 5/6; controls -0.091..+0.100
+    overlap near somatosensory       other start band: -0.225 vs -0.039..+0.054 below; own start +0.049; bins 5/6
+    overlap far somatosensory        reference   band: -0.307 vs -0.051..+0.044 below; own start +0.003; bins 6/6; controls -0.135..+0.098
+    overlap far somatosensory        other start band: -0.300 vs -0.051..+0.044 below; own start -0.026; bins 6/6
+    overlap near S2/insula           reference   band: -0.403 vs -0.041..+0.036 below; own start +0.024; bins 6/6; controls -0.113..+0.090
+    overlap near S2/insula           other start band: -0.413 vs -0.041..+0.036 below; own start +0.012; bins 6/6
+    overlap far S2/insula            reference   band: -0.296 vs -0.043..+0.028 below; own start +0.026; bins 6/6; controls -0.114..+0.095
+    overlap far S2/insula            other start band: -0.307 vs -0.043..+0.028 below; own start +0.008; bins 6/6
+    overlap near taste               reference   band: -0.406 vs -0.037..+0.051 below; own start -0.037; bins 6/6; controls -0.188..+0.111
+    overlap near taste               other start band: -0.424 vs -0.037..+0.051 below; own start -0.013; bins 6/6
+    overlap far taste                reference   band: -0.282 vs -0.026..+0.053 below; own start -0.014; bins 6/6; controls -0.105..+0.122
+    overlap far taste                other start band: -0.308 vs -0.026..+0.053 below; own start +0.009; bins 6/6
+    overlap near retrosplenial       reference   band: -0.460 vs -0.023..+0.021 below; own start -0.013; bins 6/6; controls -0.135..+0.078
+    overlap near retrosplenial       other start band: -0.446 vs -0.023..+0.021 below; own start -0.023; bins 6/6
+    overlap far retrosplenial        reference   band: -0.243 vs -0.071..+0.031 below; own start -0.028; bins 5/6; controls -0.118..+0.041
+    overlap far retrosplenial        other start band: -0.229 vs -0.071..+0.031 below; own start -0.013; bins 5/6
+    overlap near amygdalocortical    reference   band: -0.414 vs -0.056..+0.049 below; own start +0.049; bins 6/6; controls -0.049..+0.044
+    overlap near amygdalocortical    other start band: -0.430 vs -0.056..+0.049 below; own start -0.056; bins 6/6
+    overlap far amygdalocortical     reference   band: -0.250 vs -0.016..+0.059 below; own start +0.059; bins 6/6; controls -0.064..+0.047
+    overlap far amygdalocortical     other start band: -0.231 vs -0.016..+0.059 below; own start -0.010; bins 6/6
+G2  flow runs up the gradient
+    up total                         reference   band: +0.193 vs +0.086..+0.147 above; own start +0.147; bins 2/6; controls +0.068..+0.125
+    up total                         other start band: +0.186 vs +0.086..+0.147 above; own start +0.136; bins 2/6
+G3  somatosensory pushes up most, visual second
+    up somatosensory                 reference   band: +0.193 vs +0.141..+0.159 above; own start +0.159; bins 2/6; controls +0.084..+0.155
+    up somatosensory                 other start band: +0.184 vs +0.141..+0.159 above; own start +0.158; bins 2/6
+    up visual                        reference   band: +0.068 vs +0.031..+0.043 above; own start +0.041; bins 4/6; controls +0.021..+0.042
+    up visual                        other start band: +0.064 vs +0.031..+0.043 above; own start +0.038; bins 4/6
+G6  retrosplenial pushes down
+    up retrosplenial                 reference   band: -0.044 vs -0.009..-0.002 below; own start -0.005; bins 6/6; controls -0.024..+0.003
+    up retrosplenial                 other start band: -0.043 vs -0.009..-0.002 below; own start -0.006; bins 5/6
+
+The stage 4 tests run on each start as if it were a fitted input, against six controls made from that start:
+  D1: passes on 1 of 12 starts (seeds [7])
+  D2: passes on 0 of 12 starts
+  D3: passes on 12 of 12 starts (seeds [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])
+  D4: passes on 12 of 12 starts (seeds [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])
+  Z1: passes on 0 of 12 starts
+  Z2: passes on 0 of 12 starts
+  Z3: passes on 0 of 12 starts
+  Z4: passes on 3 of 12 starts (seeds [2, 3, 6])
+  Z5: passes on 0 of 12 starts
+  Z6: passes on 0 of 12 starts
+  Z7: passes on 3 of 12 starts (seeds [0, 1, 5])
+  G1: passes on 4 of 12 starts (seeds [0, 1, 7, 10])
+  G2: passes on 2 of 12 starts (seeds [0, 1])
+  G3: passes on 10 of 12 starts (seeds [0, 1, 3, 4, 5, 6, 8, 9, 10, 11])
+  G4: passes on 0 of 12 starts
+  G5: passes on 0 of 12 starts
+  G6: passes on 0 of 12 starts
+  G7: passes on 2 of 12 starts (seeds [0, 7])
+
+Share of patches by frequency: reference, other start, [range of the starts], (range of the reference's controls)
+  0.0045  reinforcing: 27%, 26% [1%-23%] (6%-25%)   cancelling: 24%, 30% [14%-40%] (9%-27%)   single source: 32%, 21% [30%-57%] (30%-61%)
+  0.0076  reinforcing: 59%, 59% [0%-25%] (3%-32%)   cancelling: 14%, 19% [11%-59%] (13%-31%)   single source: 13%, 7% [26%-56%] (23%-57%)
+  0.0106  reinforcing: 60%, 42% [1%-25%] (4%-24%)   cancelling: 16%, 19% [19%-33%] (17%-40%)   single source: 11%, 16% [37%-55%] (24%-54%)
+  0.0151  reinforcing: 63%, 35% [6%-19%] (5%-40%)   cancelling: 10%, 26% [19%-41%] (12%-41%)   single source: 15%, 23% [33%-53%] (20%-44%)
+  0.0212  reinforcing: 79%, 42% [1%-30%] (5%-36%)   cancelling: 10%, 20% [13%-35%] (14%-25%)   single source: 5%, 18% [38%-57%] (34%-58%)
+  0.0288  reinforcing: 56%, 57% [3%-39%] (9%-48%)   cancelling: 19%, 21% [14%-42%] (7%-31%)   single source: 14%, 11% [37%-56%] (27%-53%)
+  0.0409  reinforcing: 85%, 73% [5%-33%] (10%-29%)   cancelling: 10%, 9% [18%-35%] (26%-34%)   single source: 3%, 6% [21%-60%] (31%-44%)
+  0.0590  reinforcing: 44%, 43% [3%-24%] (9%-72%)   cancelling: 31%, 28% [10%-37%] (8%-50%)   single source: 7%, 6% [33%-63%] (10%-27%)
+  0.0848  reinforcing: 13%, 7% [5%-23%] (23%-61%)   cancelling: 69%, 77% [11%-34%] (22%-44%)   single source: 7%, 5% [35%-60%] (6%-33%)
+  0.1226  reinforcing: 3%, 5% [2%-23%] (6%-41%)   cancelling: 89%, 82% [14%-33%] (32%-62%)   single source: 3%, 5% [35%-63%] (11%-22%)
+  0.1756  reinforcing: 1%, 1% [4%-16%] (19%-47%)   cancelling: 93%, 93% [17%-29%] (19%-36%)   single source: 1%, 3% [39%-57%] (9%-32%)
+  0.2513  reinforcing: 3%, 3% [4%-15%] (26%-48%)   cancelling: 89%, 91% [18%-30%] (21%-47%)   single source: 2%, 1% [40%-55%] (9%-18%)
+  0.3452  reinforcing: 1%, 1% [5%-14%] (25%-50%)   cancelling: 95%, 97% [16%-33%] (13%-33%)   single source: 2%, 1% [35%-53%] (12%-25%)
+  0.4936  reinforcing: 2%, 2% [5%-9%] (25%-36%)   cancelling: 75%, 73% [21%-28%] (24%-37%)   single source: 5%, 5% [34%-53%] (13%-22%)
