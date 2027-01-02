@@ -1,2 +1,13 @@
   [s08r] lengths multiplied by 0.9363
   medium on s08r: 16 steps/frame of 0.2583 mm (smallest edge 0.759 mm), wave speed 25.63 mm/s, decay 8.333 s, edge absorption at the rim 7.465 s, inertial period 7675 s
+  smoothing: FWHM 8.0 frames, kernel length 29
+  transfer (135, 2000, 100) [387s]
+      nfev     30  rho +0.76354511  |grad|*|L| 1.8610e-01
+      nfev     60  rho +0.78564475  |grad|*|L| 1.8644e-01
+      nfev     90  rho +0.79442045  |grad|*|L| 1.4345e-01
+      nfev    120  rho +0.79861326  |grad|*|L| 9.7975e-02
+      nfev    150  rho +0.80129777  |grad|*|L| 9.5453e-02
+    factored solve: rank 20, corr = +0.801341, 151 evaluations (STOP: TOTAL NO. OF F,G EVALUATIONS EXCEEDS LIMIT)
+  solved, fit 0.8013 on the 2000 solve vertices [595s]
+  smoothing: FWHM 8.0 frames, kernel length 29
+  RESULT solve s08r: fit 0.8013, realised FC +0.7533 +- 0.0035 (4 draws), effective rank 21.1 [750s]

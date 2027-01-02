@@ -1,0 +1,13 @@
+  [s06r] lengths multiplied by 0.8102
+  medium on s06r: 17 steps/frame of 0.2431 mm (smallest edge 0.715 mm), wave speed 25.63 mm/s, decay 8.333 s, edge absorption at the rim 7.465 s, inertial period 7675 s
+  smoothing: FWHM 8.0 frames, kernel length 29
+  transfer (135, 2000, 100) [38s]
+      nfev     30  rho +0.77002871  |grad|*|L| 1.4506e-01
+      nfev     60  rho +0.79088787  |grad|*|L| 1.4496e-01
+      nfev     90  rho +0.80006044  |grad|*|L| 1.9902e-01
+      nfev    120  rho +0.80434415  |grad|*|L| 1.1802e-01
+      nfev    150  rho +0.80712766  |grad|*|L| 1.3132e-01
+    factored solve: rank 20, corr = +0.807163, 151 evaluations (STOP: TOTAL NO. OF F,G EVALUATIONS EXCEEDS LIMIT)
+  solved, fit 0.8072 on the 2000 solve vertices [253s]
+  smoothing: FWHM 8.0 frames, kernel length 29
+  RESULT solve s06r_seed1: fit 0.8072, realised FC +0.7602 +- 0.0030 (4 draws), effective rank 19.8 [428s]
