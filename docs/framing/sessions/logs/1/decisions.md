@@ -36,3 +36,12 @@ other two and before any fresh draw:
   between draws.
 - **Winner**: the one of those two with the higher mean over the fresh draws, whatever its difference
   from uniform turns out to be.
+
+Comparing the fitted inputs (added 2 January 2027, before any of it was run):
+
+- **Frequency bands**: the five bands for which the project already has band-limited FC, with the
+  lowest extended down to the lowest solved frequency, plus everything above 0.775 Hz, the fMRI
+  sampling limit.
+- **Regions**: the geometry strand's measure (a region's rows of S), so the two can be read together.
+- **Swap**: the 16 fresh draws (seeds 5000-5015), since the inputs in their own media are already
+  scored on them. The geometry strand used the pipeline's four draws (seeds 1000-1003).

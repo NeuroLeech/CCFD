@@ -1,0 +1,9 @@
+group,group,pieces,S_uniform_gm_c1,S_uniform_gm_c2,S_gm_c1_gm_c2,share_uniform,share_gm_c1,share_gm_c2
+V1 (visual),V1 (visual),17,0.5413,0.7341,0.7306,0.1350,0.1567,0.1551
+A1 (auditory),A1 (auditory),1,0.5566,0.7766,0.6790,0.0107,0.0196,0.0123
+S1 (touch),S1 (touch),29,0.5031,0.7193,0.6820,0.4065,0.3821,0.4001
+"S2, insula","S2, insula",17,0.4223,0.6356,0.6380,0.1452,0.1520,0.1444
+taste,taste,4,0.4940,0.6884,0.6823,0.0689,0.0528,0.0551
+olfactory,olfactory,1,0.4545,0.6180,0.6977,0.0084,0.0064,0.0070
+retrosplenial,retrosplenial,9,0.4186,0.6533,0.6127,0.0819,0.1006,0.0927
+amygdalocortical,amygdalocortical,22,0.4284,0.6509,0.6022,0.1435,0.1297,0.1334
