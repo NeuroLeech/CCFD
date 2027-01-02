@@ -2,22 +2,35 @@
 
 Branch `claude/bridging-example`, 31 December 2026. Brief: [4_bridging_example.md](4_bridging_example.md).
 
+Extended on 2 January 2027 with the opposite-sign pair and the sequence.
+
 ## Summary
 
-There is a fifth hand-built demonstration, `python viz/demo_steering.py both`. It aims the same
-44 inputs at a patch near them, at a patch far from them, and at both at once. Nothing is fitted.
+There are three new options in `viz/demo_steering.py`. All use the same 44 input pieces at
+0.25 Hz. Nothing new is fitted. A "plain sweep" is an input in which each piece's delay grows in
+proportion to its distance from one point; how much of an input the best such sweep explains is
+used as the measure of how easy it is to read.
 
-- **One input can do both jobs.** Aimed at both, 87% of the inputs' waves adds up at the near
-  target and 85% at the far one. Aimed at one target alone, the figures are 96% (near) and 97%
-  (far). With random timing they are 15% at either.
-- **The cost.** Against being aimed at alone, the share that adds up falls by 9% (near) and 13%
-  (far). At the same total input power, the wave is 11% smaller at the near target and 21%
-  smaller at the far one.
-- **The combined input is only slightly harder to read, by the measure used here.** A plain
-  sweep of delays (defined below) explains 87% of the combined input, against 91% and 94% of the
-  two single ones, and 20% of a random one. The brief hoped the combined input would look
-  clearly less interpretable. In this example it does not: in the picture it still looks like a
-  smooth sweep, with a few inputs turned down.
+1. **Two targets, near and far** (`both`). One input can do both jobs: 87% of the waves adds up
+   at the near target and 85% at the far one, against 96% and 97% when each is aimed at alone,
+   and 15% with random timing. At the same total power the wave is 11% smaller at the near target
+   and 21% smaller at the far one.
+2. **Two patches 27 mm apart with opposite sign** (`opposite`). The inputs can make one patch
+   peak while the other troughs: the two are 0.50 of a cycle (2.0 s) apart. It costs more than
+   making them peak together. The wave is 39% and 36% smaller than when each patch is aimed at
+   alone, against 16% and 15% smaller for the same sign.
+3. **The sequence** (`sequence`). A plain sweep explains 94% of the input for one target, 87% for
+   two, 92% for the opposite-sign pair, 83% for six targets, and 42% for the strongest pattern of
+   the fitted input.
+   - **The hand-built steps do not get steadily harder to read by this measure**, and all four
+     stay above 80%. Over 50 random sets of six targets the range is 54% to 96%, which covers
+     every hand-built step.
+   - **The large drop is between the hand-built inputs and the fitted one.** The fitted pattern
+     is no better explained by a sweep than random timing with the same strengths (median 45%).
+   - **A stricter version**, in which the sweep must drive all pieces equally hard, does fall at
+     every step: 94%, 78%, 70%, 68%, 15%.
+
+# Two targets, near and far
 
 ![Two jobs at once](../../figures/demos/demo_both_0.251Hz.png)
 
@@ -95,7 +108,116 @@ a cycle, the share that adds up ranges from 55% to 87% at the near target and fr
 the far one, and the plain sweep explains 77% to 89%. So the cost quoted above is close to the
 lowest available, and it depends on this choice.
 
+# Two patches close together, same and opposite sign
+
+![Two patches close together](../../figures/demos/demo_opposite_0.251Hz.png)
+
+Clip, one 4-second cycle, 0.28 MB:
+[demo_opposite_0.251Hz.mp4](../../figures/sessions/4/demo_opposite_0.251Hz.mp4).
+
+## Caption
+
+> **Two neighbouring patches, moving together or against each other.** The brain, the inputs and
+> the colours are as in the previous figure. Circles 1 and 2 mark two patches of cortex less than
+> 3 cm apart. In the first two columns the input is timed so that all the waves reach one patch
+> together. In the third, both patches rise and fall at the same moment. In the fourth, patch 1
+> is at its highest when patch 2 is at its lowest. The total input power is the same in every
+> column. *Bars:* above, how much of the waves adds up at each patch; below, how big the wave is
+> there, compared with aiming at that patch alone. In the clip, red is above rest and blue below:
+> in the last column the two circles always have opposite colours.
+
+## What was done
+
+**Patches.** Patch 1 is the near target above (area PFop). Patch 2 (area PF) is equally far from
+the inputs, about 15 mm, and 27 mm from patch 1. Neither circle overlaps the other or an input.
+This rule and those of the next section were committed before the waves were computed
+([rules](logs/4/rules_fixed_beforehand.md)).
+
+**Same sign** is the two single aims added together. **Opposite sign** was first tried as the
+same sum with the second aim half a cycle later. That left the patches 0.447 of a cycle apart,
+just outside the 0.45 to 0.55 accepted beforehand, so the figure uses the smallest input that
+gives equal and opposite waves at the two patch centres. The simple sum is in the table for
+comparison and gives similar numbers.
+
+## Measurements
+
+"Patch 2 after patch 1" is how much later the wave averaged over patch 2 peaks; half a cycle is
+exactly opposite. Other columns are as before. All numbers are in the
+[log](logs/4/demo_opposite.log).
+
+| input | adds up: 1 | adds up: 2 | adds up: rest | wave size: 1 | wave size: 2 | patch 2 after patch 1 | sweep explains, own strengths | sweep explains, equal strengths |
+|---|---|---|---|---|---|---|---|---|
+| aimed at patch 1 | 96% | 38% | 39% | 1.00 | 0.38 | 0.01 cycle (0.02 s) | 91% | 91% |
+| aimed at patch 2 | 40% | 97% | 40% | 0.42 | 1.00 | 0.09 cycle (0.34 s) | 89% | 89% |
+| both, same sign | 82% | 83% | 40% | 0.84 | 0.85 | 0.02 cycle (0.10 s) | 96% | 89% |
+| both, opposite sign | 55% | 61% | 46% | 0.61 | 0.64 | 0.50 cycle (1.99 s) | 92% | 70% |
+| *opposite, simple sum (not drawn)* | 61% | 58% | 44% | 0.60 | 0.54 | 0.45 cycle (1.78 s) | 90% | 75% |
+| random timing, mean of 500 | 15% | 15% | 15% | 0.15 | 0.16 | | | |
+
+In the opposite-sign input the strengths run from 0.27 to 2.47 (1 = a single aim), against 0.09
+to 1.23 for the same sign.
+
+# The sequence
+
+![The sequence](../../figures/demos/demo_sequence_0.251Hz.png)
+
+## Caption
+
+> **From one job to many.** Each column is one input (top) and what it produces (bottom), drawn
+> as in the previous figures. From left to right the input is asked to do more: reach one distant
+> patch; reach a near and a far patch; make two neighbouring patches move in opposite directions;
+> reach six patches spread over the side of the brain. These four are built by hand. The last is
+> not: it is the strongest single pattern in the input that was fitted to real brain data, on
+> the same 44 pieces. Under each column is how much of the input could be described by a plain
+> sweep, in which each piece is delayed in proportion to its distance from one point. A high
+> number means that the input can be summed up in a sentence. Random timing with the fitted
+> pattern's strengths would score about 45%.
+
+## What was done
+
+- **One target** is target 1 of the "far" demonstration. Aimed at the near target instead, the
+  sweep number is 91%.
+- **Six targets:** the near and far targets, then four more, each time the place furthest from
+  those already chosen, at least 14 mm from any input. The six single aims are added, all peaking
+  at the same moment. The share that adds up differs widely between them: 87% (near), 77% (far),
+  27%, 50%, 38% and 67%.
+- **Random sets:** 50 sets of six targets from the same candidate places, at least 20 mm apart.
+- **The fitted input** at this frequency (0.2513 Hz, one of the solved frequencies) is a mixture
+  of patterns. The strongest carries 72% of its power; the next carries 19%. The picture shows
+  that pattern on the 44 lateral pieces only. They hold 50% of the pattern's power; the other 56
+  pieces are left out. The result map is therefore what these 44 pieces would produce on their
+  own, not the fit's own wave.
+- **The sweep number for a mixture** is the share of its total power explained by the best single
+  sweep with each piece's own average strength. For a single pattern it is the same number as
+  before.
+
+## Measurements
+
+All numbers are in the [log](logs/4/demo_sequence.log).
+
+| step | sweep explains, own strengths (in the figure) | sweep explains, equal strengths | adds up: median over the rest of the view |
+|---|---|---|---|
+| 1. one target | 94% | 94% | 38% |
+| 2. near and far | 87% | 78% | 44% |
+| 3. opposite-sign pair | 92% | 70% | 46% |
+| 4. six targets | 83% | 68% | 42% |
+| &nbsp;&nbsp;&nbsp;50 random sets of six: median (full range) | 82% (54–96%) | 60% (37–84%) | |
+| 5. fitted input, strongest pattern, 44 pieces | 42% | 15% | 5% |
+| &nbsp;&nbsp;&nbsp;the same pattern, all 100 pieces | 20% | | |
+| &nbsp;&nbsp;&nbsp;whole fitted input, 44 pieces | 29% | | |
+| &nbsp;&nbsp;&nbsp;whole fitted input, all 100 pieces | 15% | | |
+| random timing, equal strengths: median (5th–95th percentile) | 20% (15–27%) | | |
+| random timing, the fitted pattern's strengths: median (5th–95th percentile) | 45% (35–54%) | | |
+
+The own-strengths number runs higher when a few pieces carry most of the power, because there
+are then fewer timings to explain. The fitted pattern is uneven in this way (strengths 0.06 to
+3.13), so its 42% should be read against the 45%, not the 20%.
+
+# Defaults, code and checks
+
 ## Defaults taken
+
+For the near-and-far example; those of the extension are in the sections above.
 
 - **Far target:** the "far" demonstration's target 1, so that readers have already met it.
 - **Near target:** the spot 15 ± 1 mm from the nearest input, behind the strip, closest to the
@@ -108,16 +230,17 @@ lowest available, and it depends on this choice.
 
 ## Code and checks
 
-- `viz/demo_steering.py` has the new option `both`, with `--near-dist` for the near target's
+- `viz/demo_steering.py` has the new options `both`, `opposite` and `sequence`, with `--near-dist` for the near target's
   distance. The first run takes about 18 minutes, nearly all of it computing the waves, which
   are then cached.
 - The four existing options were re-run and give their published numbers
   ([log](logs/4/existing_demos_check.log)). Three images are pixel-identical to the committed
   ones. The "far" image differs only in its title line: the committed copy carries an older
   title than the code. It was left as it is.
-- The figure was checked by eye, and the clip at three moments in the cycle.
+- After the extension, `both` was re-run: the numbers and the image are identical to those
+  already committed. `opposite` and `sequence` take under a minute each once the waves are cached.
+- The figures were checked by eye, and the clips at several moments in the cycle.
 
 ## Ideas, not done
 
-- Choose targets, or more than two of them, whose single aims need more conflicting timings.
 - Combine the aims by timing alone, at equal strengths.

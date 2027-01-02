@@ -817,6 +817,13 @@ def demo_opposite(ctx, a):
         print(f"    strengths, {t}: {st.min():.2f} to {st.max():.2f}; {int((st < 0.5).sum())} of "
               f"{n} below 0.5")
 
+    z = _full(ctx, sel, _aim(ctx, fi, sel, pair[0]) - _aim(ctx, fi, sel, pair[1]))
+    m, o, lg = measure(z) / np.r_[1, 1, 1, b[:, 0]], _best_sweep(ctx, sel, z[sel][:, None]), \
+        _lag(ctx, fi, z, pair)
+    print(f"    not drawn: opposite sign by simply adding the aims: adds up {m[0]:.3f} {m[1]:.3f}, "
+          f"rest {m[2]:.3f}; size {m[3]:.3f} {m[4]:.3f}; 2 peaks {lg:.3f} cyc ({lg * T:.2f} s) "
+          f"after 1; sweep own {o[0][0]:.3f} equal {o[1][0]:.3f}")
+
     mds = [ctx.field(fi, z) for z in zs]
     fig = plt.figure(figsize=(26, 8.4), facecolor="white")
     gs = fig.add_gridspec(2, 4, left=0.01, right=0.77, top=0.87, bottom=0.09, hspace=0.16,
@@ -868,10 +875,9 @@ def demo_opposite(ctx, a):
         for md, t in zip(mds, ttls):
             sc_in = np.percentile(np.abs(md["q"])[np.isin(ctx.lab, sel)], 95)
             cells.append(("input, " + t, md, "input", sc_in, [], Ps))
-        ref = np.percentile(np.abs(mds[0]["h"])[ctx.vis], 97)
+        sc = np.percentile(np.abs(mds[0]["h"])[ctx.vis], 97)       # one scale for all four
         for md, t in zip(mds, ttls):
-            sc = np.percentile(np.abs(md["h"])[ctx.vis], 97)
-            cells.append((f"wave, {t}\n(colours stretched {ref / sc:.1f}x)", md, "wave", sc, [], Ps))
+            cells.append((f"wave, {t}", md, "wave", sc, [], Ps))
         animate(ctx, cells, hz, os.path.join(ROOT, "docs", "figures", "sessions", "4",
                                              f"demo_opposite_{hz:.3f}Hz"),
                 "Two patches close together, same and opposite sign", ncol=4, names=names)
@@ -917,7 +923,7 @@ def demo_sequence(ctx, a, sets=50, many=6):
     steps = [("one target", [far], at_once([far])), ("two targets, near and far", [near, far],
               at_once([near, far])),
              ("two close targets, opposite sign", pair, _pair_drive(ctx, fi, sel, pair, True)[0]),
-             (f"{many} targets at once", six, at_once(six))]
+             ({6: "six"}.get(many, str(many)) + " targets at once", six, at_once(six))]
     # the fitted input: its cross-spectrum at this frequency, and its strongest pattern
     b = int(np.argmin(np.abs(ctx.run["idx"] / ctx.run["ref_frames"] / ctx.run["frame_s"] - hz)))
     C = 0.5 * (ctx.run["S"][b] + ctx.run["S"][b].conj().T)
@@ -993,11 +999,13 @@ def demo_sequence(ctx, a, sets=50, many=6):
                     color=INK)
     wheel(fig, [0.935, 0.62, 0.05, 0.17], T)
     _add_up_key(fig, [0.94, 0.19, 0.006, 0.28])
-    fig.text(0.465, 0.02,
+    fig.text(0.465, 0.005,
              f"The same {n} input pieces on the lateral surface in every column, at the same total "
              f"power, {hz:.2f} Hz ({T:.1f} s cycle). Colour = when each is driven, faded = driven less. "
-             f"Steps 1 to 4 are built by hand; step 5 is fitted to data. Random timing: a plain sweep "
-             f"explains {o_rand.mean():.0%}.", ha="center", fontsize=11, color=INK)
+             f"Steps 1 to 4 are built by hand; step 5 is fitted to data.\nFor comparison, a plain sweep "
+             f"explains {np.median(o_rand):.0%} of a random timing at equal strengths, and "
+             f"{np.median(o_str):.0%} of a random timing with step 5's uneven strengths (medians of "
+             f"100).", ha="center", fontsize=11, color=INK)
     fig.suptitle("From one job to many: what the input looks like as it is given more to do",
                  fontsize=16, color=INK)
     savefig(fig, f"demo_sequence_{hz:.3f}Hz")

@@ -15,5 +15,6 @@
       95th pct                          0.283  0.273  0.204    0.293  0.281  0.518
     strengths, both, SAME sign: 0.09 to 1.23; 4 of 44 below 0.5
     strengths, both, OPPOSITE sign: 0.27 to 2.47; 9 of 44 below 0.5
+    not drawn: opposite sign by simply adding the aims: adds up 0.612 0.579, rest 0.439; size 0.597 0.535; 2 peaks 0.447 cyc (1.78 s) after 1; sweep own 0.900 equal 0.754
   wrote docs/figures/demos/demo_opposite_0.251Hz.png
   wrote docs/figures/sessions/4/demo_opposite_0.251Hz.mp4
