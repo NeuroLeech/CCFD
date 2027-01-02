@@ -110,12 +110,19 @@ def resample(name, surf="inflated", root=ROOT):
 
 
 def load(name, verbose=True):
-    """fsaverage5; s01-s10; or fsaverage5x<s> for fsaverage scaled in length by s."""
+    """fsaverage5; s01-s10; s01r-s10r for the same people scaled uniformly in length so that the
+    sheet's area equals fsaverage's; or fsaverage5x<s> for fsaverage scaled in length by s."""
     if name == "fsaverage5":
         return mc.load_cortex(name, verbose=False)
     V, F = load_fsaverage("fsaverage5", "infl_left")
     if name.startswith("fsaverage5x"):
         return build_cortex(name, V * float(name[len("fsaverage5x"):]), F, verbose)
+    if name.endswith("r"):
+        own, ref = load(name[:-1], verbose=False), mc.load_cortex("fsaverage5", verbose=False)
+        k = float(np.sqrt(ref.tri_area.sum() / own.tri_area.sum()))
+        if verbose:
+            print(f"  [{name}] lengths multiplied by {k:.4f}")
+        return build_cortex(name, resample(name[:-1]) * k, F, verbose)
     return build_cortex(name, resample(name), F, verbose)
 
 
