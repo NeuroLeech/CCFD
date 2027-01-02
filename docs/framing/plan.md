@@ -29,8 +29,12 @@ else.
 ## Decisions taken
 
 - **The uniform medium is the reference** (2026-11-25). Heterogeneity is a designed
-  manipulation on the medium axis, not a fitted nuisance. *Updated 2026-12-31: still the
-  reference while strand 1 searches for the best graded medium.*
+  manipulation on the medium axis, not a fitted nuisance. *Confirmed 2027-01-02 by the project
+  lead after the search in
+  [strand 1](https://github.com/NeuroLeech/CCFD/blob/claude/graded-medium-search/docs/framing/sessions/1_results.md):
+  the best graded medium scores 0.763 against 0.756, and two quite different gradings tie. The
+  graded media are kept as examples of different media that fit about equally well. Added at the
+  lead's request: a comparison of their fitted inputs.*
 - **The target is the unfiltered FC** (`results/fc/nobp/`, settled in October). The usual
   0.01–0.08 Hz bandpass is a convention for suppressing non-neural noise, not evidence that
   the signal lives there; what fMRI measures is roughly scale-invariant across the range
