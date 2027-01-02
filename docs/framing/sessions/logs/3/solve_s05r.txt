@@ -1,1 +1,2 @@
   [s05r] lengths multiplied by 0.9009
+  medium on s05r: 17 steps/frame of 0.2431 mm (smallest edge 0.734 mm), wave speed 25.63 mm/s, decay 8.333 s, edge absorption at the rim 7.465 s, inertial period 7675 s
