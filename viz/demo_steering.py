@@ -17,11 +17,16 @@ tests/test_waves.py), so nothing is approximated beyond the medium itself.
   both      the same lateral inputs aimed at a patch near them, at one far from them, and at
             both at once (the two aims added together): what doing two jobs costs each, and
             what it does to the look of the input
+  opposite  the same inputs aimed at two patches close together: both peaking at once, or one
+            peaking while the other troughs
+  sequence  the input getting more to do: one target, two, an opposite-sign pair, six, and
+            the fitted input of the reference solve (the one thing here that is fitted)
   slowfast  every input at equal strength and the same timing: their waves add up at slow
             frequencies and largely cancel at fast ones
 
 Each writes a still to docs/figures/demos/ and, unless --no-anim, a one-cycle animation of
-the field itself (no filtering) to results/videos/ (`both`: to docs/figures/sessions/4/).
+the field itself (no filtering) to results/videos/ (`both` and
+`opposite`: to docs/figures/sessions/4/).
 
   python viz/demo_steering.py two
   python viz/demo_steering.py near --hz 0.25
@@ -126,8 +131,9 @@ def frame_axes(ctx, ax, pieces=(), patches=(), territory=True, window=None):
 def name_patches(ctx, ax, patches, names):
     for P, nm in zip(patches, names):
         p0 = P["centre"] @ ctx.R2
-        ax.text(p0[0], p0[1] - 12, nm, ha="center", va="top", fontsize=10, color=INK,
-                fontweight="bold")
+        inside = len(nm) == 1                    # a number fits in the circle
+        ax.text(p0[0], p0[1] - (0 if inside else 12), nm, ha="center",
+                va="center" if inside else "top", fontsize=10, color=INK, fontweight="bold")
 
 
 def draw_timing(ctx, ax, md, om, pieces, window=None):
@@ -677,6 +683,327 @@ def demo_both(ctx, a):
                 "Two jobs at once: near, far, and both", ncol=3, names=names)
 
 
+# ---- shared by `opposite` and `sequence`
+def _lateral(ctx):
+    return list(np.flatnonzero(ctx.facing > 0.5))
+
+
+def _aim(ctx, fi, sel, v):
+    """Each piece at strength 1, delayed by its own travel time to vertex v: (sel,)."""
+    return np.exp(-1j * np.angle(ctx.H[fi][v, sel]))
+
+
+def _full(ctx, sel, z):
+    """A drive of the `sel` pieces, turned to the total power of all of them at strength 1."""
+    out = np.zeros(ctx.K, complex)
+    out[sel] = z * np.sqrt(len(sel) / (np.abs(z) ** 2).sum())
+    return out
+
+
+def _adds_up(ctx, fi, z):
+    """Per vertex: |sum of the waves| over the sum of their sizes."""
+    return np.abs(ctx.H[fi] @ z) / np.maximum(np.abs(ctx.H[fi]) @ np.abs(z), 1e-30)
+
+
+def _sweep_of_mix(ctx, sel, C, shortest=25.0):
+    """`_best_sweep` for an input that is a mixture of patterns, given as its cross-spectrum C
+    over `sel`: the share of its power that the best single sweep explains, the sweep having
+    each piece's own mean strength. For a single pattern it equals `_best_sweep`'s first."""
+    from scipy.sparse.csgraph import dijkstra
+    V = ctx.S.V
+    at = [int(np.flatnonzero(ctx.lab == k)[np.argmin(
+        np.linalg.norm(V[ctx.lab == k] - ctx.cen[k], axis=1))]) for k in sel]
+    d = dijkstra(ctx.S.graph(), indices=at).T
+    ev, U = np.linalg.eigh(C)
+    ok = ev > 1e-12 * ev[-1]
+    L = U[:, ok] * np.sqrt(ev[ok])
+    sz = np.sqrt(np.real(np.diag(C)))
+    return max(float((np.abs((np.exp(-1j * k * d) * sz) @ L) ** 2).sum(1).max())
+               for k in np.linspace(-2 * np.pi / shortest, 2 * np.pi / shortest, 101)
+               ) / float((sz ** 2).sum()) ** 2
+
+
+def _pick_pair(ctx, a):
+    """The near target, and the spot equally far from the inputs that is closest to 27.5 mm
+    from it along the cortex."""
+    from scipy.sparse.csgraph import dijkstra
+    v1 = _pick_near(ctx, _lateral(ctx), a.near_dist)
+    d = dijkstra(ctx.S.graph(), indices=[v1])[0]
+    ok = (np.abs(ctx.dterr - a.near_dist) <= 1.0) & ((ctx.nrm @ ctx.eye) > 0.6)
+    return [v1, int(np.argmin(np.where(ok, np.abs(d - 27.5), np.inf)))]
+
+
+def _pair_drive(ctx, fi, sel, pair, opposite):
+    """The two single aims added, the second turned over for opposite sign. If that leaves the
+    two patches' waves outside 0.45-0.55 of a cycle apart, the smallest input that gives equal
+    and opposite waves at the two patch centres. -> (drive, how it was made, the two drives
+    and lags tried)."""
+    sg = -1.0 if opposite else 1.0
+    z = _full(ctx, sel, _aim(ctx, fi, sel, pair[0]) + sg * _aim(ctx, fi, sel, pair[1]))
+    if not opposite or 0.45 <= _lag(ctx, fi, z, pair) <= 0.55:
+        return z, "the two aims added"
+    print(f"    adding the aims leaves the patches {_lag(ctx, fi, z, pair):.3f} of a cycle apart: "
+          "using the smallest input that gives equal and opposite waves")
+    return (_full(ctx, sel, np.linalg.pinv(ctx.H[fi][np.ix_(pair, sel)]) @ np.array([1, -1])),
+            "the smallest input giving equal and opposite waves")
+
+
+def _lag(ctx, fi, z, pair):
+    """How much later the wave peaks at patch 2 than at patch 1, in cycles (0-1), from the
+    area-weighted mean wave over each patch."""
+    m = []
+    for v in pair:
+        pv = ctx.patch(v)["pv"]
+        m.append((ctx.H[fi][pv] @ z * ctx.area[pv]).sum())
+    return float((np.angle(m[0]) - np.angle(m[1])) / (2 * np.pi) % 1.0)
+
+
+def _add_up_key(fig, rect):
+    import matplotlib.pyplot as plt
+    from matplotlib.colors import LinearSegmentedColormap
+    sm = plt.cm.ScalarMappable(cmap=LinearSegmentedColormap.from_list("amp", AMP))
+    sm.set_clim(0, 1)
+    cb = fig.colorbar(sm, cax=fig.add_axes(rect))
+    cb.set_label("1 = every input's wave arrives\nin step; 0 = they cancel", fontsize=9)
+
+
+def demo_opposite(ctx, a):
+    """The lateral inputs aimed at two patches close together: each alone, both peaking at the
+    same moment, and one peaking while the other troughs, all at the same total power."""
+    plt = _plt()
+    fi, hz = ctx.at(a.hz)
+    om, T = 2 * np.pi * hz, 1.0 / hz
+    sel, n = _lateral(ctx), len(_lateral(ctx))
+    pair = _pick_pair(ctx, a)
+    Ps, names = [ctx.patch(v) for v in pair], ["1", "2"]
+    print(f"  {n} inputs, {hz:.4f} Hz, cycle {T:.2f} s")
+    for v, P, nm in zip(pair, Ps, names):
+        print(f"    patch {nm}: vertex {v}, {ctx.c.names[ctx.c.lab[v]]}, nearest input "
+              f"{ctx.dterr[v]:.1f} mm; overlaps input: {bool((ctx.lab[P['pv']] >= 0).any())}")
+    print(f"    {Ps[0]['dist'][pair[1]]:.1f} mm apart along the cortex; overlap each other: "
+          f"{bool(np.isin(Ps[0]['pv'], Ps[1]['pv']).any())}")
+    ttls = ["aimed at patch 1", "aimed at patch 2", "both, SAME sign", "both, OPPOSITE sign"]
+    zs = [_full(ctx, sel, _aim(ctx, fi, sel, v)) for v in pair]
+    zs += [_pair_drive(ctx, fi, sel, pair, False)[0]]
+    z, how = _pair_drive(ctx, fi, sel, pair, True)
+    zs.append(z)
+    rng = np.random.default_rng(1)
+    zr = [_full(ctx, sel, np.exp(2j * np.pi * rng.random(n))) for _ in range(500)]
+    rest = ctx.vis & ~np.isin(np.arange(ctx.c.nV), np.r_[Ps[0]["pv"], Ps[1]["pv"]])
+
+    def measure(z):
+        g, h = _adds_up(ctx, fi, z), np.abs(ctx.H[fi] @ z)
+        return np.array([g[P["pv"]].mean() for P in Ps] + [np.median(g[rest])]
+                        + [h[P["pv"]].mean() for P in Ps] + [np.median(h[rest])])
+    M = np.array([measure(z) for z in zs]).T
+    R = np.array([measure(z) for z in zr]).T
+    b = np.array([M[3, 0], M[4, 1], M[5, :2].mean()])[:, None]
+    M[3:] /= b; R[3:] /= b
+    own, equal, _, lam = _best_sweep(ctx, sel, np.array(zs).T[sel])
+    print(f"  opposite sign made by: {how}")
+    print("  wave size at equal total power; 1 = that patch aimed at alone (rest: 1 = mean of the "
+          "two single aims)")
+    print(f"    {'':31s}{'adds up 1':>10s}{'2':>7s}{'rest':>7s}{'size 1':>9s}{'2':>7s}{'rest':>7s}"
+          f"{'2 peaks after 1':>18s}{'sweep own':>11s}{'equal':>7s}")
+    for t, z, m, o, e in zip(ttls, zs, M.T, own, equal):
+        lg = _lag(ctx, fi, z, pair)
+        print(f"    {t:31s}{m[0]:10.3f}{m[1]:7.3f}{m[2]:7.3f}{m[3]:9.3f}{m[4]:7.3f}{m[5]:7.3f}"
+              f"{lg:8.3f} cyc{lg * T:5.2f} s{o:10.3f}{e:8.3f}")
+    for t, m in (("random timing, mean of 500", R.mean(1)), ("  5th pct", np.percentile(R, 5, 1)),
+                 ("  95th pct", np.percentile(R, 95, 1))):
+        print(f"    {t:31s}{m[0]:10.3f}{m[1]:7.3f}{m[2]:7.3f}{m[3]:9.3f}{m[4]:7.3f}{m[5]:7.3f}")
+    for t, z in zip(ttls[2:], zs[2:]):
+        st = np.abs(z[sel])
+        print(f"    strengths, {t}: {st.min():.2f} to {st.max():.2f}; {int((st < 0.5).sum())} of "
+              f"{n} below 0.5")
+
+    mds = [ctx.field(fi, z) for z in zs]
+    fig = plt.figure(figsize=(26, 8.4), facecolor="white")
+    gs = fig.add_gridspec(2, 4, left=0.01, right=0.77, top=0.87, bottom=0.09, hspace=0.16,
+                          wspace=0.03)
+    for j, md in enumerate(mds):
+        ax = fig.add_subplot(gs[0, j]); draw_timing(ctx, ax, md, om, sel)
+        frame_axes(ctx, ax, [], Ps, territory=False); name_patches(ctx, ax, Ps, names)
+        ax.set_title(f"INPUT, {ttls[j]}\na plain sweep of delays explains {own[j]:.0%} of it",
+                     fontsize=11, color=INK)
+        ax = fig.add_subplot(gs[1, j]); draw_frac(ctx, ax, fi, md, [], Ps)
+        name_patches(ctx, ax, Ps, names)
+        ax.set_title("RESULT: how much of the inputs' waves adds up", fontsize=11, color=INK)
+    wheel(fig, [0.785, 0.60, 0.06, 0.17], T)
+    _add_up_key(fig, [0.79, 0.13, 0.007, 0.3])
+    ys = np.arange(5)[::-1]
+    for row, (y0, ttl) in enumerate(((0.55, "how much of the waves adds up"),
+                                     (0.12, "size of the wave, same total power\n(100% = that patch "
+                                            "aimed at alone)"))):
+        ax = fig.add_axes([0.90, y0, 0.09, 0.27])
+        vals = np.c_[M, R.mean(1)][3 * row:3 * row + 2]
+        for k, (nm, col, dy) in enumerate((("patch 1", AMP[5], 0.18), ("patch 2", AMP[2], -0.18))):
+            ax.barh(ys + dy, vals[k], height=0.33, color=col, label=nm)
+            for y, v in zip(ys, vals[k]):
+                ax.text(v + 0.02, y + dy, f"{v:.0%}", va="center", fontsize=8.5, color=INK)
+        ax.set_yticks(ys, ["patch 1", "patch 2", "same sign", "opposite", "random"], fontsize=9.5,
+                      color=INK)
+        ax.set_xlim(0, 1.2); ax.set_xticks([0, 0.5, 1], ["0", "50%", "100%"], fontsize=9)
+        ax.tick_params(length=0)
+        ax.set_title(ttl, fontsize=10, color=INK, pad=24 if row == 0 else 8)
+        if row == 0:
+            ax.legend(frameon=False, fontsize=9, ncol=2, loc="lower center",
+                      bbox_to_anchor=(0.45, 0.97), handlelength=1, columnspacing=1)
+        for s in ("top", "right", "left"):
+            ax.spines[s].set_visible(False)
+    lg = _lag(ctx, fi, zs[3], pair)
+    fig.text(0.39, 0.015,
+             f"The same {n} input pieces in every column, at the same total power. Colour = when each "
+             f"is driven, faded = driven less. The two patches are {Ps[0]['dist'][pair[1]]:.0f} mm "
+             f"apart, each about 15 mm from the nearest input.\nSame sign: both patches peak at the "
+             f"same moment. Opposite sign: patch 2 peaks {lg:.2f} of a cycle after patch 1. Random "
+             f"timing: mean of 500 draws. {hz:.2f} Hz ({T:.1f} s cycle).", ha="center", fontsize=10,
+             color=INK)
+    fig.suptitle("Two patches close together: the same inputs make them peak at the same moment, or "
+                 "one peak while the other troughs", fontsize=14, color=INK)
+    savefig(fig, f"demo_opposite_{hz:.3f}Hz")
+    plt.close(fig)
+    if not a.no_anim:
+        cells = []
+        for md, t in zip(mds, ttls):
+            sc_in = np.percentile(np.abs(md["q"])[np.isin(ctx.lab, sel)], 95)
+            cells.append(("input, " + t, md, "input", sc_in, [], Ps))
+        ref = np.percentile(np.abs(mds[0]["h"])[ctx.vis], 97)
+        for md, t in zip(mds, ttls):
+            sc = np.percentile(np.abs(md["h"])[ctx.vis], 97)
+            cells.append((f"wave, {t}\n(colours stretched {ref / sc:.1f}x)", md, "wave", sc, [], Ps))
+        animate(ctx, cells, hz, os.path.join(ROOT, "docs", "figures", "sessions", "4",
+                                             f"demo_opposite_{hz:.3f}Hz"),
+                "Two patches close together, same and opposite sign", ncol=4, names=names)
+
+
+def _candidates(ctx):
+    return np.flatnonzero((ctx.dterr >= 14.0) & ((ctx.nrm @ ctx.eye) > 0.6))
+
+
+def _spread_targets(ctx, first, m):
+    """`first`, then each time the candidate furthest along the cortex from all so far."""
+    T, cand = [int(v) for v in first], _candidates(ctx)
+    d = ctx.S.distance_from(T)
+    while len(T) < m:
+        T.append(int(cand[np.argmax(d[cand])]))
+        d = np.minimum(d, ctx.S.distance_from([T[-1]]))
+    return T
+
+
+def _random_targets(ctx, m, rng, apart=20.0):
+    while True:
+        left, T = _candidates(ctx), []
+        while len(T) < m and len(left):
+            T.append(int(rng.choice(left)))
+            left = left[ctx.S.distance_from([T[-1]])[left] >= apart]
+        if len(T) == m:
+            return T
+
+
+def demo_sequence(ctx, a, sets=50, many=6):
+    """One target; two, near and far; the opposite-sign pair; six at once; and the strongest
+    pattern of the fitted input at the same frequency, on the same pieces."""
+    plt = _plt()
+    fi, hz = ctx.at(a.hz)
+    om, T = 2 * np.pi * hz, 1.0 / hz
+    sel, n = _lateral(ctx), len(_lateral(ctx))
+    near, far = _pick_near(ctx, sel, a.near_dist), _pick_targets(ctx, a.min_dist)[0]
+    pair = _pick_pair(ctx, a)
+    six = _spread_targets(ctx, [near, far], many)
+
+    def at_once(vs):
+        return _full(ctx, sel, sum(_aim(ctx, fi, sel, v) for v in vs))
+    steps = [("one target", [far], at_once([far])), ("two targets, near and far", [near, far],
+              at_once([near, far])),
+             ("two close targets, opposite sign", pair, _pair_drive(ctx, fi, sel, pair, True)[0]),
+             (f"{many} targets at once", six, at_once(six))]
+    # the fitted input: its cross-spectrum at this frequency, and its strongest pattern
+    b = int(np.argmin(np.abs(ctx.run["idx"] / ctx.run["ref_frames"] / ctx.run["frame_s"] - hz)))
+    C = 0.5 * (ctx.run["S"][b] + ctx.run["S"][b].conj().T)
+    ev, U = np.linalg.eigh(C)
+    lead, CL = U[:, -1], C[np.ix_(sel, sel)]
+    evL = np.linalg.eigvalsh(CL)
+    on = float((np.abs(lead[sel]) ** 2).sum())
+    zf = _full(ctx, sel, lead[sel])
+    zf = zf * np.exp(-1j * np.angle((ctx.H[fi] @ zf)[np.argmax(np.abs(ctx.H[fi] @ zf) * ctx.vis)]))
+    steps.append(("the fitted input, strongest pattern", [], zf))
+    X = np.array([z[sel] for _, _, z in steps]).T
+    rng = np.random.default_rng(2)
+    rsets = [_random_targets(ctx, many, rng) for _ in range(sets)]
+    Xr = np.array([at_once(vs)[sel] for vs in rsets]).T
+    Xn = np.exp(2j * np.pi * rng.random((n, 100)))
+    own, equal, _, lam = _best_sweep(ctx, sel, np.c_[X, Xr, Xn, Xn * np.abs(X[:, -1:])])
+    k = len(steps)
+    o_set, e_set, o_rand = own[k:k + sets], equal[k:k + sets], own[k + sets:k + sets + 100]
+    o_str = own[k + sets + 100:]
+    mixL, mixA = _sweep_of_mix(ctx, sel, CL), _sweep_of_mix(ctx, list(range(ctx.K)), C)
+    leadA = _best_sweep(ctx, list(range(ctx.K)), lead[:, None])[0][0]
+    chk = _sweep_of_mix(ctx, sel, np.outer(X[:, -1], X[:, -1].conj()))
+    assert abs(chk - own[k - 1]) < 1e-6, "the mixture score must equal the pattern score"
+    print(f"  {n} inputs, {hz:.4f} Hz, cycle {T:.2f} s")
+    print(f"    {'':38s}{'sweep own':>10s}{'equal':>8s}{'  strength range':>17s}   adds up at each target"
+          "; median over the rest of the view")
+    for j, (t, vs, z) in enumerate(steps):
+        g = _adds_up(ctx, fi, z)
+        at = [ctx.patch(v)["pv"] for v in vs]
+        rest = ctx.vis & ~np.isin(np.arange(ctx.c.nV), np.concatenate(at) if at else [])
+        st = np.abs(z[sel])
+        print(f"    {t:38s}{own[j]:10.3f}{equal[j]:8.3f}{st.min():9.2f} -{st.max():5.2f}   "
+              + " ".join(f"{g[p].mean():.2f}" for p in at) + f"; {np.median(g[rest]):.2f}")
+    print("    the targets:")
+    for v in six:
+        print(f"      vertex {v}, {ctx.c.names[ctx.c.lab[v]]}, nearest input {ctx.dterr[v]:.0f} mm")
+    q = lambda x: (f"median {np.median(x):.3f}, 5-95% {np.percentile(x, 5):.3f}-"
+                   f"{np.percentile(x, 95):.3f}, full range {x.min():.3f}-{x.max():.3f}")
+    print(f"    {sets} random sets of {many} targets, own:   {q(o_set)}")
+    print(f"    {sets} random sets of {many} targets, equal: {q(e_set)}")
+    print(f"    random timing, 100 draws, own: {q(o_rand)}")
+    print(f"    the same with the fitted pattern's own strengths: {q(o_str)}")
+    print(f"  the fitted input at solved bin {b} ({hz:.4f} Hz)")
+    print(f"    strongest pattern carries {ev[-1] / ev.sum():.3f} of its power over all {ctx.K} pieces; "
+          f"next four {', '.join(f'{v / ev.sum():.3f}' for v in ev[-2:-6:-1])}")
+    print(f"    the {n} lateral pieces hold {on:.3f} of that pattern's power, and "
+          f"{np.trace(CL).real / ev.sum():.3f} of the whole fitted input's")
+    print(f"    sweep explains: strongest pattern on the {n} pieces {own[k - 1]:.3f}, on all {ctx.K} "
+          f"{leadA:.3f}; whole fitted input on the {n} pieces {mixL:.3f}, on all {ctx.K} {mixA:.3f}")
+    print(f"    the most any single pattern could explain of the whole: {evL[-1] / evL.sum():.3f} on "
+          f"the {n} pieces, {ev[-1] / ev.sum():.3f} on all {ctx.K}")
+
+    fig = plt.figure(figsize=(31, 9.2), facecolor="white")
+    gs = fig.add_gridspec(2, 5, left=0.005, right=0.925, top=0.88, bottom=0.18, hspace=0.12,
+                          wspace=0.03)
+    for j, (t, vs, z) in enumerate(steps):
+        md, Ps = ctx.field(fi, z), [ctx.patch(v) for v in vs]
+        nm = {1: [""], 2: ["near", "far"] if vs != pair else ["1", "2"]}.get(len(vs), [""] * len(vs))
+        ax = fig.add_subplot(gs[0, j]); draw_timing(ctx, ax, md, om, sel)
+        frame_axes(ctx, ax, [], Ps, territory=False); name_patches(ctx, ax, Ps, nm)
+        ax.set_title(f"{j + 1}. {t}\nINPUT", fontsize=13, color=INK)
+        ax = fig.add_subplot(gs[1, j]); draw_frac(ctx, ax, fi, md, [], Ps)
+        name_patches(ctx, ax, Ps, nm)
+        ax.set_title("RESULT: how much of the inputs' waves adds up", fontsize=11, color=INK)
+        ax.text(0.5, -0.04, f"a plain sweep of delays explains {own[j]:.0%}", transform=ax.transAxes,
+                ha="center", va="top", fontsize=13, color=INK, fontweight="bold")
+        more = {3: f"{sets} random sets of {many} targets: {o_set.min():.0%} to {o_set.max():.0%}",
+                4: f"of this pattern; {mixL:.0%} of the whole fitted input on these pieces\n"
+                   f"the pattern carries {ev[-1] / ev.sum():.0%} of the fitted input's power; "
+                   f"{ctx.K - n} pieces are not drawn"}.get(j)
+        if more:
+            ax.text(0.5, -0.12, more, transform=ax.transAxes, ha="center", va="top", fontsize=12,
+                    color=INK)
+    wheel(fig, [0.935, 0.62, 0.05, 0.17], T)
+    _add_up_key(fig, [0.94, 0.19, 0.006, 0.28])
+    fig.text(0.465, 0.02,
+             f"The same {n} input pieces on the lateral surface in every column, at the same total "
+             f"power, {hz:.2f} Hz ({T:.1f} s cycle). Colour = when each is driven, faded = driven less. "
+             f"Steps 1 to 4 are built by hand; step 5 is fitted to data. Random timing: a plain sweep "
+             f"explains {o_rand.mean():.0%}.", ha="center", fontsize=11, color=INK)
+    fig.suptitle("From one job to many: what the input looks like as it is given more to do",
+                 fontsize=16, color=INK)
+    savefig(fig, f"demo_sequence_{hz:.3f}Hz")
+    plt.close(fig)
+
+
 def demo_slowfast(ctx, a):
     """Every input piece at strength 1 and the same timing (all in step), at a slow and a
     fast frequency. Map: the wave's size over the sum of every piece's own wave size there
@@ -709,7 +1036,8 @@ def demo_slowfast(ctx, a):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("demo", choices=("two", "near", "far", "both", "slowfast"))
+    ap.add_argument("demo", choices=("two", "near", "far", "both", "opposite", "sequence",
+                                     "slowfast"))
     ap.add_argument("--tag", default="nobp_sm6_s3_box")
     ap.add_argument("--hz", type=float, default=0.25)
     ap.add_argument("--a", default="3b_hand_0", help="two: input A")
@@ -719,14 +1047,14 @@ def main():
     ap.add_argument("--min-dist", type=float, default=40.0, dest="min_dist",
                     help="far, both: far targets at least this far (mm) from any input")
     ap.add_argument("--near-dist", type=float, default=15.0, dest="near_dist",
-                    help="both: the near target's distance (mm) from the nearest input")
+                    help="both, opposite, sequence: the near target's distance (mm) from the nearest input")
     ap.add_argument("--slow", type=float, default=0.02)
     ap.add_argument("--fast", type=float, default=0.25)
     ap.add_argument("--no-anim", action="store_true", dest="no_anim")
     a = ap.parse_args()
     ctx = Ctx(a.tag)
-    dict(two=demo_two, near=demo_near, far=demo_far, both=demo_both,
-         slowfast=demo_slowfast)[a.demo](ctx, a)
+    dict(two=demo_two, near=demo_near, far=demo_far, both=demo_both, opposite=demo_opposite,
+         sequence=demo_sequence, slowfast=demo_slowfast)[a.demo](ctx, a)
 
 
 if __name__ == "__main__":
