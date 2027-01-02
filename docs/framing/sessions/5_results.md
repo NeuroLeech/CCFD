@@ -4,6 +4,11 @@
 
 ## Summary
 
+**Checked against the solver's random start (2 January).** Below 0.03 Hz the fitted input is still close to the random
+input the solver began from (S correlation 0.93–0.97), so every finding was compared with twelve unfitted starts. Most slow
+findings lie outside their range on both factored solutions. Three do not count as evidence about the fit, and are corrected below:
+the slow distances, opposing pieces being further away, and the order of the groups pushing up the gradient.
+
 All four stages were run. The reference solve and the two other solutions of the same medium were rebuilt and
 match the recorded scores, and the flow splits match the ones already in git (r = 1.000000).
 "Slow" means 0.0045–0.041 Hz and "fast" 0.085–0.49 Hz. The controls are three random and three timing-only
@@ -11,22 +16,117 @@ inputs, and "beyond the controls" means outside the range of all six.
 
 - **Distance.** A patch's contributing input pieces are on average 82–95 mm away, at every frequency. About a
   fifth to a quarter of the contribution comes from within 40 mm and about half from beyond 80 mm. The controls
-  give nearly the same distances on the reference and other-start solutions. What changes with frequency is how
+  give nearly the same distances on the reference and other-start solutions, and when slow so do the unfitted starts, so the
+  slow distances say nothing about the fit. What changes with frequency is how
   much of the contribution opposes the patch's net flow: 23–31% when slow, 43–47% when fast (controls 25–37% and
-  35–42%).
+  35–42%). Both are outside the range of the starts (31–33% when slow, 29–31% when fast).
 - **Zones, slow.** The visual (V1) and somatosensory (S1) groups make up 31% and 33% of the contributions and
   still push with the net flow at patches over 80 mm away. Under the controls their push at that distance is
   about zero or slightly against. The amygdalocortical group has 21% of the input power but 7% of the
-  contributions (controls 28–33%). These sizes and far pushes hold on all three solutions.
+  contributions (controls 28–33%). These sizes and far pushes hold on all three solutions
+  and are outside the range of the starts.
 - **Zones, fast.** On the reference, every group's waves arrive partly opposed to the rest, near and far.
   The other start does the same. The other solver does so more weakly, and not for the olfactory group.
 - **Up and down the gradient.** Slow flow runs up the principal gradient: +0.37 of the size of the flow, against
-  +0.09 to +0.14 under the controls. This holds on all three solutions (+0.37, +0.37, +0.33). Somatosensory
-  contributes +0.20 of it and visual +0.09. The amygdalocortical group pushes down the gradient under the
+  +0.09 to +0.14 under the controls. This holds on all three solutions (+0.37, +0.37, +0.33) and is
+  outside the range of the starts (+0.09 to +0.17). Somatosensory contributes +0.20 of it and visual +0.09; that order is
+  already in the starts, but the amounts are larger under the fit. The amygdalocortical group pushes down the gradient under the
   controls (about −0.12) and hardly at all under the fit (−0.01). Fast flow also runs up (+0.19), but on the
   reference that is no more than the same inputs give with no coordination between them (+0.20).
 - **Across solutions.** Of 18 observations fixed on the reference before the others were split, 10 hold on all
   three solutions and 8 on two. Seven of those 8 fail only on the other solver.
+  D3, D4 and G3 in that table are the three that are not evidence about the fit.
+
+## Check: were the slow findings already in the solver's random start?
+
+*Added 2 January 2027.* Strand 1 found that at the slowest frequencies the fitted input is still close to the random
+input the solver begins from. This section tests the findings against that start. Nothing was solved for it.
+
+**How close the fitted input is to its start.** S correlation at each frequency analysed. Two unrelated starts
+correlate 0.17.
+
+| Hz | reference with its own start | other start with its own start | other solver with its start |
+|---|---|---|---|
+| 0.0045 | 0.96 | 0.97 | 0.57 |
+| 0.0076 | 0.96 | 0.97 | 0.56 |
+| 0.0106 | 0.96 | 0.96 | 0.54 |
+| 0.0151 | 0.95 | 0.97 | 0.50 |
+| 0.0212 | 0.94 | 0.95 | 0.44 |
+| 0.0288 | 0.93 | 0.94 | 0.37 |
+| 0.0409 | 0.61 | 0.63 | 0.23 |
+| 0.0590 | 0.15 | 0.15 | 0.19 |
+| 0.0848 | 0.07 | 0.07 | 0.21 |
+| 0.1226 | 0.16 | 0.15 | 0.23 |
+| 0.1756 | 0.12 | 0.12 | 0.23 |
+| 0.2513 | 0.06 | 0.07 | 0.20 |
+| 0.3452 | 0.06 | 0.09 | 0.21 |
+| 0.4936 | 0.08 | 0.10 | 0.24 |
+
+In six of the seven slow bins (up to 0.029 Hz) both factored solutions correlate 0.93–0.97 with their own starts. At
+0.041 Hz it is about 0.6, and from 0.059 Hz up it is no higher than between unrelated starts. The 0.95 agreement between
+the two solutions therefore does not describe the slow bins, where the reference correlates only 0.15–0.18 with the other
+solution's start.
+
+**The test.** Twelve starts (seeds 0 to 11; 0 and 1 are the two solutions' own) were each used as the input, with no
+fitting, and put through the same analyses. A finding is *outside* when the fitted value, averaged over the slow bins, lies
+beyond all twelve starts on the side the finding claims. It is called *weak* when that is true in only one or two of the
+seven bins taken singly.
+
+| | slow finding | reference | other start | range of the 12 starts | bins outside, of 7 (reference, other start) | verdict |
+|---|---|---|---|---|---|---|
+| – | reinforcing patches | 61% | 48% | 8% to 17% | 7, 7 | outside |
+| – | cancelling patches | 15% | 21% | 23% to 29% | 4, 1 | outside; weak on the other start |
+| – | single-source patches | 13% | 15% | 40% to 52% | 6, 7 | outside |
+| D1 | contribution opposing the net flow | 26% | 29% | 31% to 33% | 6, 3 | outside |
+| D3 | mean distance, mm | 85.0 | 84.1 | 84.4 to 86.4 | 2, 1 | **inside (reference): not evidence about the fit** |
+| D4 | opposing pieces further away by, mm | 20 | 22 | 31 to 38 | 7, 4 | **already in the starts: not evidence about the fit.** The fit makes the gap smaller |
+| Z1 | size: visual; somatosensory | 31%; 33% | 28%; 33% | 14% to 18%; 19% to 25% | 7, 4; 5, 4 | outside |
+| Z2 | size: amygdalocortical | 7% | 9% | 25% to 33% | 7, 7 | outside |
+| Z3 | overlap, near: visual; somatosensory; S2/insula; retrosplenial | +0.36; +0.36; +0.36; +0.23 | +0.31; +0.32; +0.31; +0.13 | −0.15 to +0.06; −0.10 to +0.13; −0.12 to +0.13; −0.12 to +0.04 | 5, 4; 5, 5; 4, 5; 4, 1 | outside; retrosplenial weak on the other start |
+| Z3 | overlap, far: the same four | +0.37; +0.35; +0.37; +0.32 | +0.38; +0.28; +0.31; +0.22 | −0.07 to +0.12; −0.08 to +0.07; −0.10 to +0.09; −0.16 to +0.05 | 7, 7; 5, 5; 5, 5; 7, 4 | outside |
+| Z4 | overlap, near: amygdalocortical | −0.24 | −0.17 | −0.08 to +0.04 | 4, 2 | outside; weak on the other start |
+| Z6 | push beyond 80 mm: visual; somatosensory | +0.14; +0.16 | +0.11; +0.10 | −0.02 to +0.02; −0.05 to −0.02 | 7, 7; 7, 7 | outside |
+| Z7 | amygdalocortical power over incoherent | 0.46 | 0.50 | 0.82 to 1.06 | 6, 6 | outside |
+| G1 | flow up the gradient, total | +0.37 | +0.37 | +0.09 to +0.17 | 7, 7 | outside |
+| G3 | order: somatosensory first, visual second | yes | yes | yes on 12 of 12 ([log](logs/5/starts_order.txt)) | – | **already in the starts: not evidence about the fit** |
+| G4 | flow up: visual; somatosensory; S2/insula | +0.093; +0.198; +0.062 | +0.090; +0.215; +0.074 | +0.044 to +0.065; +0.138 to +0.182; +0.029 to +0.051 | 4, 4; 1, 2; 3, 6 | outside; somatosensory weak on both |
+| G5 | flow up: amygdalocortical | −0.011 | −0.026 | −0.138 to −0.098 | 7, 6 | outside |
+| G6 | flow up: retrosplenial | +0.026 | +0.017 | −0.003 to +0.009 | 5, 3 | outside |
+| G7 | flow up, third; fourth fifth | +0.43; +0.40 | +0.44; +0.33 | −0.14 to +0.09; −0.10 to +0.02 | 7, 7; 7, 7 | outside |
+
+![The fitted input, the starts and the controls](../../figures/sessions/5/starts_check_slow.png)
+
+- **Most slow findings are outside the starts on both solutions.** So they were produced by the fitting, even though the
+  fitting changed S by little at these frequencies. They do not rest on the 0.041 Hz bin alone: averaged over the six bins
+  below 0.03 Hz, all the values marked *outside* stay outside, except cancelling patches on the other start (23%, starts
+  22–30%).
+- **Three are not evidence about the fit.** D3 is inside the range on the reference, and 0.3 mm below it on the other start.
+  For D4 and G3, the stated pattern is already there before any fitting.
+- **The pass marks in stage 4 are weaker than this test.** They ask only whether a value is beyond six controls. Run on the
+  unfitted starts, D3 and D4 pass on 12 of 12, G3 on 10, G1 on 4, Z4 and Z7 on 3, G2 and G7 on 2, D1 on 1, and the others on
+  none.
+
+**Fast findings**, reference and other start:
+
+- **Cancelling patches:** 85% and 86%, starts 20% to 25%. Outside.
+- **Reinforcing patches:** 4% and 3%, starts 8% to 14%. Outside.
+- **Single-source patches:** 4% and 3%, starts 44% to 53%. Outside.
+- **D2, contribution opposing the net flow:** 45% and 45%, starts 29% to 31%. Outside.
+- **D3, mean distance (mm):** 92 and 93, starts 83 to 85. Outside, but no different from the controls (90 to 94).
+- **D4, opposing pieces further away by (mm):** 15 and 13, starts 31 to 36. Already in the starts, and smaller under the fit: **not evidence about the fit**.
+- **Z2, amygdalocortical size:** 14% and 14%, starts 30% to 34%. Outside.
+- **Z5, waves opposed to the rest:** all 14 values are outside on both solutions (the weakest is −0.15; the starts reach −0.07).
+- **G2, flow up the gradient:** +0.19 and +0.19, starts +0.09 to +0.15. Outside on the average, but in only 2 of 6 bins on either solution.
+- **G3, somatosensory first and visual second:** the order is already in the starts (10 of 12): **not evidence about the fit**. The sizes are outside: somatosensory +0.193 (starts +0.141 to +0.159), in 2 of 6 bins; visual +0.068 (starts +0.031 to +0.043), in 4 of 6.
+- **G6, retrosplenial pushes down:** −0.044 and −0.043, starts −0.009 to −0.002. Outside.
+
+**The other solver** (projected gradient) starts from equal, independent inputs: S is the identity matrix at every
+frequency. Its slow input does not stay there. The correlation falls from 0.57 at 0.0045 Hz to 0.24 at 0.041 Hz, and 61–91%
+of the squared size of S is in coherence between pieces, of which the start has none. It was not among the twelve starts
+tested, which are the factored solver's.
+
+Logs: [starts_corr.txt](logs/5/starts_corr.txt), [starts_check.txt](logs/5/starts_check.txt) and
+[starts_check.csv](logs/5/starts_check.csv). Code: `analysis/input_starts.py` (`corr`, `transfer`, `split`, `check`).
 
 ## Terms and choices
 
@@ -106,7 +206,7 @@ inputs, are in [stage1_categories.txt](logs/5/stage1_categories.txt).
   beyond 80 mm.
 - The mean distance stays within 2 mm of the controls' range at every frequency. Independent inputs give 63–75 mm.
 - Pieces that push against the net flow are 10–25 mm further away than those that push with it. The controls show
-  the same (24 mm on average).
+  the same (24 mm on average), and so do the unfitted starts (31–38 mm when slow), so this is not evidence about the fit.
 - By category, slow patches: single source 78 mm, reinforcing 87 mm, cancelling 85 mm. Fast patches: cancelling
   90 mm. Few fast patches are in the other categories.
 
@@ -244,7 +344,7 @@ parcels and fifths in [gradient_nobp_sm6_s3_box.csv](logs/5/gradient_nobp_sm6_s3
 ## Stage 4. The same on three solutions
 
 The *other start* is the same solver from another random start (realised FC +0.754; its input correlates 0.95 with the
-reference input). The *other solver* is projected gradient (realised FC +0.727; correlation 0.25). Each is compared with
+reference input over all frequencies, but not in the slowest bins; see the check). The *other solver* is projected gradient (realised FC +0.727; correlation 0.25). Each is compared with
 its own six controls. The observations and their pass marks were written into the code and committed before the other two
 were split.
 
@@ -252,8 +352,8 @@ were split.
 |---|---|---|---|---|---|
 | D1 | slow: less of the contribution opposes the net flow than under every control, in most bins | 6 of 7 bins | **no**, 3 of 7 | 7 of 7 | 2 |
 | D2 | fast: more of it opposes, in most bins | 6 of 6 bins | 6 of 6 | 4 of 6 | 3 |
-| D3 | contributing pieces are as far away as under the controls (within 5 mm) | 2 mm outside | 3 mm | **no**, 13 mm | 2 |
-| D4 | opposing pieces are further away than those pushing with the flow, in every bin | by 10–25 mm | 9–29 mm | 9–47 mm | 3 |
+| D3 † | contributing pieces are as far away as under the controls (within 5 mm) | 2 mm outside | 3 mm | **no**, 13 mm | 2 |
+| D4 † | opposing pieces are further away than those pushing with the flow, in every bin | by 10–25 mm | 9–29 mm | 9–47 mm | 3 |
 | Z1 | slow: visual and somatosensory are the two largest groups, beyond the controls | 31%, 33% | 28%, 33% | 43%, 27% | 3 |
 | Z2 | amygdalocortical is smaller than under every control, slow and fast | 7%, 14% | 9%, 14% | 8%, 15% | 3 |
 | Z3 | slow: visual, somatosensory, S2/insula and retrosplenial waves are in step with the rest, near and far, beyond the controls | yes | yes | **no**: visual near is +0.16 (controls to +0.18); the other 7 of 8 values pass | 2 |
@@ -263,11 +363,13 @@ were split.
 | Z7 | slow: amygdalocortical pieces cancel among themselves | 0.45× | 0.45× | **no**, 1.29× | 2 |
 | G1 | slow flow runs up the gradient, beyond the controls | +0.37 | +0.37 | +0.33 | 3 |
 | G2 | fast flow runs up the gradient, beyond the controls (band average) | +0.19 | +0.19 | +0.18 | 3 |
-| G3 | somatosensory pushes up most and visual second, slow and fast | yes | yes | **no**: when fast, S2/insula (+0.041) just passes visual (+0.039) | 2 |
+| G3 † | somatosensory pushes up most and visual second, slow and fast | yes | yes | **no**: when fast, S2/insula (+0.041) just passes visual (+0.039) | 2 |
 | G4 | slow: visual, somatosensory and S2/insula each push up more than under the controls | yes | yes | **no**: somatosensory is within its controls | 2 |
 | G5 | slow: the amygdalocortical downward push is less than half the controls' | −0.01 | −0.03 | −0.03 | 3 |
 | G6 | retrosplenial pushes up when slow and down when fast, beyond the controls | yes | yes | **no**: same signs, but fast is within its controls | 2 |
 | G7 | slow: the third and fourth fifths of the gradient are above the controls | yes | yes | yes | 3 |
+
+† Not evidence about the fit: already so in the solver's unfitted random starts (see the check after the summary).
 
 None holds on the reference alone. G2 needs care: independent inputs give +0.20, +0.19 and +0.09 on the three solutions,
 so fast flow exceeds that baseline only on the other solver. Full numbers: [compare.txt](logs/5/compare.txt).
@@ -312,6 +414,7 @@ python analysis/input_zones.py compare --tags A,B,C # stage 4; the first tag is 
 For a medium with another decay time, add `--tau` (in seconds) to `split`. The first split in a medium computes its
 transfer fields (about 18 minutes); later ones take under a minute. New code is
 `analysis/input_zones.py` and `analysis/input_zones_figs.py`. No existing file was changed.
+The January check is in `analysis/input_starts.py` and `analysis/input_starts_check.py`.
 
 ## Ideas, not done
 

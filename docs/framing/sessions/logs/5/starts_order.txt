@@ -1,0 +1,1 @@
+somatosensory first, visual second, starts passing of 12: {'slow': 12, 'fast': 10}
