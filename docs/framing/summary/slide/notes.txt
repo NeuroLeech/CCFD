@@ -1,0 +1,16 @@
+One sentence version: the cortex in the model is fixed, and we search for the input that makes it produce the FC we measure.
+
+An analogy that helps: record each instrument of an orchestra alone in a concert hall. Then work out how loudly, and when, each one should play so that the sound across the whole hall matches a measurement. You never change the hall.
+
+1. Record each input alone. There are 100 small input regions, covering the cortex that the main ascending pathways reach. We drive one of them briefly and record the wave it sends across the cortex. The picture is a real one from the model.
+
+2. Mix them. Waves in this model add up, so once we have the 100 recordings we never need to run the model again to know what any input would do. The unknowns are how strong each input is and how its timing relates to the others, at every frequency. The six curves are taken from the fitted input.
+
+3. Compare the FC. For any mix we can work out the FC directly and compare it with the real FC of 100 people. Then we adjust the strengths and delays to bring the two closer, and repeat. All three matrices are real: where the fitting started (random), where it ended, and the data.
+
+4. Check by running it. We generate an input with the fitted strengths and timing and run it through the model from scratch. The score we quote, 0.76, always comes from this step.
+
+Likely questions
+- Does the input repeat exactly? No. It varies randomly from moment to moment. What is fitted is its pattern: how strong each input is at each frequency, and how closely, and with what delay, each pair goes together.
+- Why not fit the cortex too? Because different cortices fit about equally well, each with its own input. That is one of the results.
+- What if waves do not simply add? Then step 2 no longer works and every trial means running the model. We have done that, and the model still fits.
