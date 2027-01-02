@@ -1,0 +1,4 @@
+  [s09r] lengths multiplied by 0.8419
+  medium on s09r: 18 steps/frame of 0.2296 mm (smallest edge 0.680 mm), wave speed 25.63 mm/s, decay 8.333 s, edge absorption at the rim 7.465 s, inertial period 7675 s
+  smoothing: FWHM 8.0 frames, kernel length 29
+  RESULT play input fsaverage5 on s09r: realised FC +0.4488 +- 0.0234 (4 draws), effective rank 24.3

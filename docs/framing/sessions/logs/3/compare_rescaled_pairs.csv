@@ -1,0 +1,124 @@
+kind,a,b,S,power,coherence,phase
+"fsaverage, second start",fsaverage5,fsaverage5_seed1,0.9529,0.9741,0.7950,0.9824
+"person, second start",s08r,s08r_seed1,0.9520,0.9781,0.7751,0.9806
+"person, second start",s06r,s06r_seed1,0.9534,0.9746,0.7908,0.9839
+own size vs fsaverage,fsaverage5,s01,0.3747,0.6663,0.6791,0.5349
+own size vs fsaverage,fsaverage5,s02,0.4377,0.7047,0.6942,0.5982
+own size vs fsaverage,fsaverage5,s03,0.3247,0.6502,0.6402,0.4706
+own size vs fsaverage,fsaverage5,s04,0.4420,0.7406,0.6903,0.5898
+own size vs fsaverage,fsaverage5,s05,0.4129,0.6692,0.6881,0.5881
+own size vs fsaverage,fsaverage5,s06,0.2789,0.6134,0.6258,0.4184
+own size vs fsaverage,fsaverage5,s07,0.3216,0.6617,0.6558,0.4609
+own size vs fsaverage,fsaverage5,s08,0.4909,0.7237,0.7029,0.6508
+own size vs fsaverage,fsaverage5,s09,0.2951,0.6411,0.6310,0.4278
+own size vs fsaverage,fsaverage5,s10,0.4323,0.7184,0.7027,0.5923
+rescaled vs fsaverage,fsaverage5,s01r,0.6768,0.8457,0.7723,0.8051
+rescaled vs fsaverage,fsaverage5,s02r,0.5847,0.7552,0.7602,0.7476
+rescaled vs fsaverage,fsaverage5,s03r,0.5988,0.7887,0.7424,0.7523
+rescaled vs fsaverage,fsaverage5,s04r,0.6055,0.8284,0.7507,0.7374
+rescaled vs fsaverage,fsaverage5,s05r,0.6105,0.7694,0.7695,0.7869
+rescaled vs fsaverage,fsaverage5,s06r,0.6178,0.7902,0.7543,0.7640
+rescaled vs fsaverage,fsaverage5,s07r,0.5608,0.7508,0.7507,0.7199
+rescaled vs fsaverage,fsaverage5,s08r,0.5660,0.7553,0.7363,0.7184
+rescaled vs fsaverage,fsaverage5,s09r,0.5435,0.7587,0.7292,0.6863
+rescaled vs fsaverage,fsaverage5,s10r,0.6193,0.7858,0.7847,0.7718
+"own size, two people",s01,s02,0.5661,0.7652,0.7307,0.7292
+"own size, two people",s01,s03,0.6307,0.8071,0.7412,0.7692
+"own size, two people",s01,s04,0.5493,0.7946,0.7135,0.6965
+"own size, two people",s01,s05,0.6120,0.7831,0.7452,0.7773
+"own size, two people",s01,s06,0.4857,0.7392,0.6994,0.6478
+"own size, two people",s01,s07,0.5855,0.7755,0.7369,0.7427
+"own size, two people",s01,s08,0.4972,0.7460,0.6970,0.6516
+"own size, two people",s01,s09,0.5773,0.7936,0.7372,0.7247
+"own size, two people",s01,s10,0.6297,0.7956,0.7643,0.7733
+"own size, two people",s02,s03,0.4765,0.7246,0.6830,0.6595
+"own size, two people",s02,s04,0.5645,0.7825,0.7217,0.7321
+"own size, two people",s02,s05,0.5570,0.7459,0.7336,0.7527
+"own size, two people",s02,s06,0.3962,0.6878,0.6839,0.5748
+"own size, two people",s02,s07,0.4860,0.7097,0.7061,0.6760
+"own size, two people",s02,s08,0.5112,0.7451,0.6984,0.6749
+"own size, two people",s02,s09,0.4766,0.7464,0.7039,0.6411
+"own size, two people",s02,s10,0.6205,0.8164,0.7431,0.7632
+"own size, two people",s03,s04,0.5567,0.7825,0.7168,0.7078
+"own size, two people",s03,s05,0.5604,0.7850,0.7244,0.7117
+"own size, two people",s03,s06,0.5086,0.7637,0.6987,0.6745
+"own size, two people",s03,s07,0.6167,0.7722,0.7416,0.7778
+"own size, two people",s03,s08,0.4173,0.6794,0.6684,0.5701
+"own size, two people",s03,s09,0.5918,0.8062,0.7357,0.7385
+"own size, two people",s03,s10,0.5717,0.7675,0.7347,0.7355
+"own size, two people",s04,s05,0.6563,0.8282,0.7823,0.8033
+"own size, two people",s04,s06,0.3437,0.6721,0.6772,0.5030
+"own size, two people",s04,s07,0.5493,0.7897,0.7246,0.7073
+"own size, two people",s04,s08,0.5814,0.8016,0.7381,0.7277
+"own size, two people",s04,s09,0.4859,0.7672,0.7238,0.6315
+"own size, two people",s04,s10,0.7038,0.8461,0.7853,0.8394
+"own size, two people",s05,s06,0.3902,0.6731,0.6909,0.5562
+"own size, two people",s05,s07,0.5483,0.7613,0.7415,0.7014
+"own size, two people",s05,s08,0.5851,0.7747,0.7366,0.7435
+"own size, two people",s05,s09,0.5376,0.7794,0.7451,0.6847
+"own size, two people",s05,s10,0.6617,0.7876,0.7866,0.8357
+"own size, two people",s06,s07,0.5260,0.7475,0.7174,0.6968
+"own size, two people",s06,s08,0.3147,0.6357,0.6427,0.4576
+"own size, two people",s06,s09,0.5554,0.7819,0.7237,0.7120
+"own size, two people",s06,s10,0.3918,0.6691,0.6897,0.5682
+"own size, two people",s07,s08,0.4306,0.7018,0.6922,0.5916
+"own size, two people",s07,s09,0.6553,0.8404,0.7659,0.7887
+"own size, two people",s07,s10,0.5579,0.7521,0.7391,0.7358
+"own size, two people",s08,s09,0.3929,0.6959,0.6733,0.5459
+"own size, two people",s08,s10,0.5964,0.7770,0.7315,0.7574
+"own size, two people",s09,s10,0.5485,0.7690,0.7345,0.7103
+"rescaled, two people",s01r,s02r,0.5960,0.7832,0.7524,0.7423
+"rescaled, two people",s01r,s03r,0.6166,0.7949,0.7528,0.7623
+"rescaled, two people",s01r,s04r,0.5650,0.8170,0.7246,0.7091
+"rescaled, two people",s01r,s05r,0.6294,0.7999,0.7543,0.7973
+"rescaled, two people",s01r,s06r,0.6315,0.8188,0.7620,0.7634
+"rescaled, two people",s01r,s07r,0.5861,0.7916,0.7507,0.7385
+"rescaled, two people",s01r,s08r,0.6283,0.8094,0.7515,0.7730
+"rescaled, two people",s01r,s09r,0.5837,0.7916,0.7569,0.7325
+"rescaled, two people",s01r,s10r,0.6618,0.8263,0.7842,0.7858
+"rescaled, two people",s02r,s03r,0.5552,0.7735,0.7145,0.7214
+"rescaled, two people",s02r,s04r,0.5629,0.7880,0.7342,0.7270
+"rescaled, two people",s02r,s05r,0.5461,0.7332,0.7430,0.7557
+"rescaled, two people",s02r,s06r,0.5870,0.7975,0.7439,0.7557
+"rescaled, two people",s02r,s07r,0.5078,0.7371,0.7333,0.6911
+"rescaled, two people",s02r,s08r,0.5222,0.7314,0.7260,0.7008
+"rescaled, two people",s02r,s09r,0.5179,0.7581,0.7362,0.6813
+"rescaled, two people",s02r,s10r,0.6155,0.8051,0.7569,0.7663
+"rescaled, two people",s03r,s04r,0.6405,0.8257,0.7515,0.7937
+"rescaled, two people",s03r,s05r,0.5737,0.7644,0.7484,0.7742
+"rescaled, two people",s03r,s06r,0.6051,0.8157,0.7393,0.7538
+"rescaled, two people",s03r,s07r,0.6056,0.7744,0.7597,0.7707
+"rescaled, two people",s03r,s08r,0.5648,0.7509,0.7414,0.7268
+"rescaled, two people",s03r,s09r,0.5806,0.8024,0.7488,0.7293
+"rescaled, two people",s03r,s10r,0.6732,0.8368,0.7762,0.8086
+"rescaled, two people",s04r,s05r,0.6415,0.8252,0.7880,0.7956
+"rescaled, two people",s04r,s06r,0.5897,0.8446,0.7459,0.7205
+"rescaled, two people",s04r,s07r,0.6378,0.8439,0.7580,0.7720
+"rescaled, two people",s04r,s08r,0.6209,0.8420,0.7633,0.7516
+"rescaled, two people",s04r,s09r,0.6338,0.8553,0.7751,0.7527
+"rescaled, two people",s04r,s10r,0.6852,0.8302,0.7908,0.8340
+"rescaled, two people",s05r,s06r,0.6125,0.7865,0.7547,0.7794
+"rescaled, two people",s05r,s07r,0.5759,0.7685,0.7613,0.7442
+"rescaled, two people",s05r,s08r,0.6684,0.8007,0.7815,0.8216
+"rescaled, two people",s05r,s09r,0.5972,0.7931,0.7783,0.7543
+"rescaled, two people",s05r,s10r,0.6420,0.7599,0.7934,0.8425
+"rescaled, two people",s06r,s07r,0.6529,0.8408,0.7724,0.7907
+"rescaled, two people",s06r,s08r,0.6222,0.8048,0.7536,0.7584
+"rescaled, two people",s06r,s09r,0.6050,0.8184,0.7573,0.7482
+"rescaled, two people",s06r,s10r,0.6691,0.8302,0.7808,0.8176
+"rescaled, two people",s07r,s08r,0.6433,0.8015,0.7735,0.7895
+"rescaled, two people",s07r,s09r,0.6561,0.8328,0.7862,0.7894
+"rescaled, two people",s07r,s10r,0.6127,0.7802,0.7743,0.7847
+"rescaled, two people",s08r,s09r,0.6327,0.8171,0.7717,0.7735
+"rescaled, two people",s08r,s10r,0.6316,0.7867,0.7618,0.7996
+"rescaled, two people",s09r,s10r,0.6474,0.8280,0.7812,0.8026
+"same person, own size vs rescaled",s01,s01r,0.4250,0.7065,0.7287,0.5889
+"same person, own size vs rescaled",s02,s02r,0.4284,0.7210,0.7429,0.6149
+"same person, own size vs rescaled",s03,s03r,0.3463,0.6544,0.7012,0.5105
+"same person, own size vs rescaled",s04,s04r,0.5005,0.7624,0.7676,0.6637
+"same person, own size vs rescaled",s05,s05r,0.4295,0.6473,0.7692,0.6385
+"same person, own size vs rescaled",s06,s06r,0.2829,0.6091,0.6576,0.4323
+"same person, own size vs rescaled",s07,s07r,0.3712,0.6593,0.7119,0.5450
+"same person, own size vs rescaled",s08,s08r,0.6767,0.8525,0.8376,0.8104
+"same person, own size vs rescaled",s09,s09r,0.3398,0.6346,0.6885,0.5031
+"same person, own size vs rescaled",s10,s10r,0.4819,0.7147,0.7716,0.6818

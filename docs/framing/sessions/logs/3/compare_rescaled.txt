@@ -1,0 +1,40 @@
+  fsaverage, second start (1): S median 0.953, range 0.953 to 0.953; power median 0.974, range 0.974 to 0.974; coherence median 0.795, range 0.795 to 0.795; phase median 0.982, range 0.982 to 0.982
+    fsaverage5  fsaverage5_seed1  +0.953  +0.974  +0.795  +0.982
+  person, second start (2): S median 0.953, range 0.952 to 0.953; power median 0.976, range 0.975 to 0.978; coherence median 0.783, range 0.775 to 0.791; phase median 0.982, range 0.981 to 0.984
+    s08r        s08r_seed1        +0.952  +0.978  +0.775  +0.981
+    s06r        s06r_seed1        +0.953  +0.975  +0.791  +0.984
+  own size vs fsaverage (10): S median 0.394, range 0.279 to 0.491; power median 0.668, range 0.613 to 0.741; coherence median 0.684, range 0.626 to 0.703; phase median 0.561, range 0.418 to 0.651
+    fsaverage5  s01               +0.375  +0.666  +0.679  +0.535
+    fsaverage5  s02               +0.438  +0.705  +0.694  +0.598
+    fsaverage5  s03               +0.325  +0.650  +0.640  +0.471
+    fsaverage5  s04               +0.442  +0.741  +0.690  +0.590
+    fsaverage5  s05               +0.413  +0.669  +0.688  +0.588
+    fsaverage5  s06               +0.279  +0.613  +0.626  +0.418
+    fsaverage5  s07               +0.322  +0.662  +0.656  +0.461
+    fsaverage5  s08               +0.491  +0.724  +0.703  +0.651
+    fsaverage5  s09               +0.295  +0.641  +0.631  +0.428
+    fsaverage5  s10               +0.432  +0.718  +0.703  +0.592
+  rescaled vs fsaverage (10): S median 0.602, range 0.543 to 0.677; power median 0.778, range 0.751 to 0.846; coherence median 0.753, range 0.729 to 0.785; phase median 0.750, range 0.686 to 0.805
+    fsaverage5  s01r              +0.677  +0.846  +0.772  +0.805
+    fsaverage5  s02r              +0.585  +0.755  +0.760  +0.748
+    fsaverage5  s03r              +0.599  +0.789  +0.742  +0.752
+    fsaverage5  s04r              +0.606  +0.828  +0.751  +0.737
+    fsaverage5  s05r              +0.611  +0.769  +0.769  +0.787
+    fsaverage5  s06r              +0.618  +0.790  +0.754  +0.764
+    fsaverage5  s07r              +0.561  +0.751  +0.751  +0.720
+    fsaverage5  s08r              +0.566  +0.755  +0.736  +0.718
+    fsaverage5  s09r              +0.543  +0.759  +0.729  +0.686
+    fsaverage5  s10r              +0.619  +0.786  +0.785  +0.772
+  own size, two people (45): S median 0.555, range 0.315 to 0.704; power median 0.769, range 0.636 to 0.846; coherence median 0.725, range 0.643 to 0.787; phase median 0.710, range 0.458 to 0.839
+  rescaled, two people (45): S median 0.616, range 0.508 to 0.685; power median 0.802, range 0.731 to 0.855; coherence median 0.757, range 0.715 to 0.793; phase median 0.763, range 0.681 to 0.843
+  same person, own size vs rescaled (10): S median 0.427, range 0.283 to 0.677; power median 0.683, range 0.609 to 0.852; coherence median 0.736, range 0.658 to 0.838; phase median 0.602, range 0.432 to 0.810
+    s01         s01r              +0.425  +0.706  +0.729  +0.589
+    s02         s02r              +0.428  +0.721  +0.743  +0.615
+    s03         s03r              +0.346  +0.654  +0.701  +0.510
+    s04         s04r              +0.501  +0.762  +0.768  +0.664
+    s05         s05r              +0.429  +0.647  +0.769  +0.638
+    s06         s06r              +0.283  +0.609  +0.658  +0.432
+    s07         s07r              +0.371  +0.659  +0.712  +0.545
+    s08         s08r              +0.677  +0.852  +0.838  +0.810
+    s09         s09r              +0.340  +0.635  +0.688  +0.503
+    s10         s10r              +0.482  +0.715  +0.772  +0.682

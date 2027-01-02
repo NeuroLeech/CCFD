@@ -1,0 +1,4 @@
+  [s04r] lengths multiplied by 0.9031
+  medium on s04r: 14 steps/frame of 0.2952 mm (smallest edge 0.859 mm), wave speed 25.63 mm/s, decay 8.333 s, edge absorption at the rim 7.465 s, inertial period 7675 s
+  smoothing: FWHM 8.0 frames, kernel length 29
+  RESULT play input fsaverage5 on s04r: realised FC +0.5208 +- 0.0116 (4 draws), effective rank 23.9
