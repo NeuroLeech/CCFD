@@ -21,6 +21,11 @@ Brief: [1_graded_medium.md](1_graded_medium.md). Choices made along the way, wit
   that draw the two media have the same score (0.759). The first three FC gradients match the real
   ones at |r| of 0.89 or more after alignment in both. The fourth does not match (0.28), and is
   below the timing-only control. Simulated FC is about twice as spread out as real FC.
+- **The three media need different inputs** (added later, stage 3). The correlation between fitted
+  inputs is 0.48 for uniform and gm_c1, 0.69 for uniform and gm_c2, and 0.67 for gm_c1 and gm_c2.
+  Refitting the uniform medium from another random start gives 0.95.
+- **An input scores lower in a medium it was not fitted in.** All three score 0.756 to 0.763 in
+  their own medium and 0.455 to 0.671 in the other two.
 
 The winner's weights, full command and scores are in
 [graded_medium_winner.json](graded_medium_winner.json).
@@ -236,12 +241,120 @@ Winner:
 Uniform:
 ![Distance, uniform](../../figures/sessions/1/nobp_sm6_s3_box_distance.png)
 
+## Stage 3: the fitted inputs compared
+
+This stage was added after the project lead had seen stages 1 and 2. They kept the uniform medium
+as the reference for the main results, with the graded media as examples of other media that fit
+about equally well, and asked how the fitted inputs differ.
+
+![Input similarity and swap scores](../../figures/sessions/1/inputs_similarity_and_swap.png)
+
+*Top left: similarity of each pair of inputs over all frequencies. Top right: each input played in
+each medium; most error bars are smaller than the markers. Bottom: similarity to the uniform
+medium's input by region. Colours mean pairs of inputs in the left and bottom panels, and single
+inputs in the top right panel.*
+
+### How alike the inputs are
+
+Each fitted input is described by its cross-spectrum S: for every frequency, the power of each of
+the 100 input pieces and how each pair of pieces is related. The measures are those of
+`../logs/a5/a5_compare.py`. S, power and coherence are correlations. Phase agreement is the mean
+cosine of the phase difference, weighted by the strength of S. For all four, 1 means the same.
+
+| over all frequencies | S | power | coherence | phase |
+|---|---|---|---|---|
+| uniform and gm_c1 | 0.48 | 0.68 | 0.73 | 0.66 |
+| uniform and gm_c2 | 0.69 | 0.84 | 0.83 | 0.82 |
+| gm_c1 and gm_c2 | 0.67 | 0.80 | 0.79 | 0.81 |
+| *for scale: uniform, second random start* | 0.95 | 0.97 | 0.80 | 0.98 |
+
+Also for scale, from earlier work against the uniform input: grading speed by one map gave S of
+0.24 to 0.52, and grading damping by one map gave 0.99 to 1.00
+([a6_compare.txt](../logs/a6/a6_compare.txt)). In the geometry strand, ten people's cortical sheets
+gave 0.28 to 0.49 against the fsaverage input (`3_results.md`, branch `claude/individual-geometry`).
+
+S by frequency band:
+
+| band (Hz) | uniform and gm_c1 | uniform and gm_c2 | gm_c1 and gm_c2 |
+|---|---|---|---|
+| *below 0.01* | *0.98* | *0.99* | *0.99* |
+| *0.01 to 0.03* | *0.98* | *0.99* | *0.98* |
+| 0.03 to 0.08 | 0.80 | 0.92 | 0.82 |
+| 0.08 to 0.2 | 0.68 | 0.89 | 0.81 |
+| 0.2 to 0.775 | 0.44 | 0.66 | 0.65 |
+| *above 0.775* | *1.00* | *1.00* | *1.00* |
+
+**The bands in italics say nothing about the media.** There each fitted input is still almost the
+random start that the solver began from (S correlation with it 0.94 or more), and all three solves
+used the same start. This leaves the overall S unchanged, but raises the overall power and
+coherence. Between 0.03 and 0.775 Hz alone, power is 0.65, 0.82 and 0.78 and coherence is 0.57,
+0.74 and 0.67, in the column order above. The second uniform solve had a different start, which
+lowers its overall coherence, so 0.80 is not a fair scale for coherence here.
+
+Power, coherence and phase by band: [inputs_pairs.csv](logs/1/inputs_pairs.csv). Log, including the
+check against the random start: [inputs_compare.txt](logs/1/inputs_compare.txt).
+
+### Which input regions change most
+
+A region's part of S is its own power and its relation to all 100 pieces. The table correlates that
+part between inputs, for the eight pathway groups, least similar to the uniform input first
+(average of its two columns). The last three columns are the group's share of total input power.
+
+| group | pieces | uniform and gm_c1 | uniform and gm_c2 | gm_c1 and gm_c2 | power share, uniform | gm_c1 | gm_c2 |
+|---|---|---|---|---|---|---|---|
+| S2, insula | 17 | 0.42 | 0.64 | 0.64 | 14.5% | 15.2% | 14.4% |
+| olfactory | 1 | 0.45 | 0.62 | 0.70 | 0.8% | 0.6% | 0.7% |
+| retrosplenial | 9 | 0.42 | 0.65 | 0.61 | 8.2% | 10.1% | 9.3% |
+| amygdalocortical | 22 | 0.43 | 0.65 | 0.60 | 14.4% | 13.0% | 13.3% |
+| taste | 4 | 0.49 | 0.69 | 0.68 | 6.9% | 5.3% | 5.5% |
+| S1 (touch) | 29 | 0.50 | 0.72 | 0.68 | 40.7% | 38.2% | 40.0% |
+| V1 (visual) | 17 | 0.54 | 0.73 | 0.73 | 13.5% | 15.7% | 15.5% |
+| A1 (auditory) | 1 | 0.56 | 0.78 | 0.68 | 1.1% | 2.0% | 1.2% |
+
+Every group changes, and the spread between groups is smaller than the difference between the two
+graded media. Among the 27 parcels (similarity to the uniform input for gm_c1, then gm_c2):
+
+- **Least similar:** presubiculum (PreS: 0.29, 0.53), OP4 (0.31, 0.54), posterior insula
+  (PI: 0.38, 0.50), s32 (0.33, 0.55), area 25 (0.41, 0.49).
+- **Most similar:** A1 (0.56, 0.78), somatosensory area 2 (0.55, 0.75), V1 (0.54, 0.73), ventral
+  temporal pole (TGv: 0.55, 0.72).
+- **Largest shifts in power share, uniform to gm_c1 and gm_c2:** V1 (13.5% to 15.7% and 15.5%),
+  retrosplenial cortex (RSC: 4.3% to 6.2% and 5.1%), OP1 (3.6% to 5.6% and 3.9%), anterior ventral
+  insula (AVI: 5.4% to 3.7% and 4.0%).
+
+OP4, s32, area 25 and A1 have one input piece each and PI and TGv two, so their values rest on
+little data. All parcels: [inputs_parcels.csv](logs/1/inputs_parcels.csv); groups:
+[inputs_groups.csv](logs/1/inputs_groups.csv).
+
+### Each input played in each medium
+
+Each input was played in each medium without refitting and scored on the 16 fresh draws of stage 1.
+Values are mean ± standard deviation over draws.
+
+| | in uniform | in gm_c1 | in gm_c2 |
+|---|---|---|---|
+| input fitted in uniform | **0.756 ± 0.005** | 0.455 ± 0.014 | 0.639 ± 0.009 |
+| input fitted in gm_c1 | 0.541 ± 0.011 | **0.762 ± 0.004** | 0.671 ± 0.010 |
+| input fitted in gm_c2 | 0.666 ± 0.004 | 0.651 ± 0.008 | **0.763 ± 0.004** |
+
+The pair with the least similar inputs, uniform and gm_c1, also has the lowest swap scores.
+
+In the geometry strand's swap, the fsaverage input scored 0.29 to 0.47 on ten people's sheets, and
+their inputs scored 0.42 to 0.56 on fsaverage. That strand used the pipeline's four draws, not
+these 16.
+
+Table: [inputs_swap.csv](logs/1/inputs_swap.csv); every draw:
+[inputs_swap.txt](logs/1/inputs_swap.txt). The bold cells are the stage 1 scores; replaying the
+first draw of each gave the same value.
+
 ## Reproducing this
 
 - The reference solve was rebuilt first and gave the expected numbers: fit 0.8087, score
   0.7568 ± 0.0014, effective rank 18.6 ([log](logs/1/build_nobp_sm6_s3_box.log)).
 - New code: `fit/graded_search.py` (cheap score and search), `fit/fresh_draws.py` (fresh draws),
   `viz/real_vs_sim.py` (figures). No existing code was changed, so the repository's tests were not run.
+- Stage 3: `python3 fit/graded_inputs.py compare`, `python3 fit/graded_inputs.py swap` (about an
+  hour), then `python3 viz/plot_graded_inputs.py`. It needs the three solves in `results/`.
 - The cheap score uses a faster version of the wave simulation, which leaves out rotation. Its
   responses differ from the full simulation's by 0.06% to 0.21% in the six channels checked
   ([check](logs/1/check_impulses.txt)).

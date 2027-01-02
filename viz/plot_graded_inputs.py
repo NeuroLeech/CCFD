@@ -56,7 +56,7 @@ for j, (t, col, mk) in enumerate(zip(media, (BLUE, ORANGE, AQUA), "os^")):
                label=f"input fitted in {t}", zorder=3)
 a.set_xticks(range(3), [f"{m}\nmedium" for m in media]); a.set_xlim(-.5, 2.5); a.set_ylim(0, .85)
 a.set_ylabel("realised FC against the target\n(Spearman; 16 draws, bar = 1 s.d.)")
-finish(a, "Each input played in each medium", 3, -0.2)
+finish(a, "Each input played in each medium", 2, -0.2)
 
 a = fig.add_subplot(gs[1, :])
 R = table("inputs_parcels.csv")
@@ -69,17 +69,17 @@ for r in R:
     spans[-1][2] = x; pos.append(x); prev = r["group"]; x += 1
 for p, q, lb, col, mk in PAIRS[:2]:
     a.scatter(pos, [float(r[f"S_{p}_{q}"]) for r in R], s=40, color=col, marker=mk, ec="white", lw=.8, zorder=3, label=lb)
-    G = {g["groups"[:-1]]: float(g[f"S_{p}_{q}"]) for g in table("inputs_groups.csv")}
+    G = {g["group"]: float(g[f"S_{p}_{q}"]) for g in table("inputs_groups.csv")}
     for i, (g, lo, hi) in enumerate(spans):
         a.plot([lo - .4, hi + .4], [G[g]] * 2, color=col, lw=1.6, alpha=.55, zorder=2,
-               label=("group as a whole" if p == "uniform" and q == "gm_c1" and i == 0 else None))
+               label=("lines: the group as a whole" if p == "uniform" and q == "gm_c1" and i == 0 else None))
 NICE = {"V1 (visual)": "V1", "A1 (auditory)": "A1", "S1 (touch)": "S1", "S2, insula": "S2, insula"}
 for i, (g, lo, hi) in enumerate(spans):
-    a.text((lo + hi) / 2, 1.0 + (.06 if lo == hi and i % 2 else 0), NICE.get(g, g), ha="center", fontsize=8.5, color=INK2)
+    a.text((lo + hi) / 2, 1.02 + (.06 if lo == hi and i % 2 else 0), NICE.get(g, g), ha="center", fontsize=8.5, color=INK2)
 a.set_xticks(pos, [f"{r['parcel']} ({r['pieces']})" for r in R], rotation=60, ha="right", rotation_mode="anchor")
 a.set_ylim(0, 1.0); a.set_xlim(-.8, max(pos) + .8)
 a.set_ylabel("similarity of the region's part of S\nto the uniform medium's input")
 finish(a, "Similarity by input region (input pieces in brackets)", 3, -0.27)
-a.title.set_position((0, 1)); a.set_title(a.get_title(loc="left"), loc="left", fontsize=10, pad=26)
+a.title.set_position((0, 1)); a.set_title(a.get_title(loc="left"), loc="left", fontsize=10, pad=30)
 fig.savefig(os.path.join(ROOT, "docs/figures/sessions/1/inputs_similarity_and_swap.png"), dpi=200, facecolor="white",
             bbox_inches="tight")
