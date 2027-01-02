@@ -33,8 +33,9 @@ else.
   lead after the search in
   [strand 1](https://github.com/NeuroLeech/CCFD/blob/claude/graded-medium-search/docs/framing/sessions/1_results.md):
   the best graded medium scores 0.763 against 0.756, and two quite different gradings tie. The
-  graded media are kept as examples of different media that fit about equally well. Added at the
-  lead's request: a comparison of their fitted inputs.*
+  graded media are kept as examples of different media that fit about equally well. Compared at
+  the lead's request, their fitted inputs differ (S correlation 0.48 to 0.69) and lose score when
+  swapped between media (0.46 to 0.67).*
 - **The target is the unfiltered FC** (`results/fc/nobp/`, settled in October). The usual
   0.01–0.08 Hz bandpass is a convention for suppressing non-neural noise, not evidence that
   the signal lives there; what fMRI measures is roughly scale-invariant across the range
@@ -59,8 +60,10 @@ else.
   Added at the lead's request: the ten meshes rescaled to fsaverage's area and refitted, to see
   how much of the difference is shape and how much is size.
 - **The bridging example becomes a sequence** (2027-01-02, project lead): one target, two
-  targets (near and far), two nearby patches of opposite sign, several targets, then the fitted
-  input, all drawn the same way. Results so far:
+  targets (near and far), six targets, two nearby patches of opposite sign, then the fitted
+  input, all drawn the same way. The opposite-sign pair comes just before the fitted input
+  because it shows waves working against each other, and at this frequency most of the fitted
+  input's waves cancel. Results:
   [strand 4](https://github.com/NeuroLeech/CCFD/blob/claude/bridging-example/docs/framing/sessions/4_results.md).
 - **Toy examples open the presentation.** They are built after the reruns, not from fits. They
   introduce an input-driven medium on a geometry, action at a distance, and input timing
