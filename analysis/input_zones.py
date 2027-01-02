@@ -63,8 +63,11 @@ def block_sums(C, G):
 def cmd_split(a):
     from mesh_cache import load_cortex
     c = load_cortex("fsaverage5", verbose=False)
-    run = waves.load_run(c, a.tag)
-    S = waves.Surface(c)
+    split_run(c, waves.Surface(c), waves.load_run(c, a.tag), a.tag, a.tau)
+
+
+def split_run(c, S, run, tag, tau):
+    """All the splits of one input (run["S"]) and its controls -> results/input_zones_<tag>.npz"""
     K = len(run["tags"])
     D, _, _ = geometry(c, S, run["labels"], K)
     g1 = np.load(os.path.join(ROOT, "data", "cache", f"cortical_maps_{c.mesh}.npz"))["grad1"]
@@ -75,7 +78,7 @@ def cmd_split(a):
     from ascending_basis import FIRST_GROUPS
     plist = [p for g in PATH for p in FIRST_GROUPS[g]]
     missing = [p for p in plist if p not in parc]
-    print(f"  {a.tag}: {K} pieces; parcels that are no piece's majority: {missing or 'none'}; "
+    print(f"  {tag}: {K} pieces; parcels that are no piece's majority: {missing or 'none'}; "
           f"piece purity min {purity.min():.2f}, median {np.median(purity):.2f}")
     plist = [p for p in plist if p in parc]
     Gp = np.array([[x == g for x in path] for g in PATH], float)
@@ -124,9 +127,9 @@ def cmd_split(a):
     lab = np.asarray(run["labels"])
     names = [str(v).removeprefix("L_").removesuffix("_ROI") for v in c.names]
     vx = np.array([P["vertex"] for P in patches])
-    f = os.path.join(RESULTS, f"input_zones_{a.tag}.npz")
+    f = os.path.join(RESULTS, f"input_zones_{tag}.npz")
     np.savez_compressed(
-        f, drives=np.array(DRIVES), hz=hz, tau=float(a.tau), parcels=np.array(plist),
+        f, drives=np.array(DRIVES), hz=hz, tau=float(tau), parcels=np.array(plist),
         paths=np.array(PATH), Gp=Gp, Gq=Gq, vertex=vx, D=D[:, vx].astype(np.float32),
         grad=np.array([g1[P["pv"]].mean() for P in patches]),
         name=np.array([names[int(c.lab[v])] for v in vx]),
@@ -134,7 +137,7 @@ def cmd_split(a):
         power_in=np.stack([np.real(np.einsum("fkk->fk", Ss[d])) for d in DRIVES]), **o)
     print(f"  wrote {f}")
     # the rebuilt solve against the per-patch splits kept in git
-    ref = os.path.join(RESULTS, f"interplay_combine_all_{a.tag}.npz")
+    ref = os.path.join(RESULTS, f"interplay_combine_all_{tag}.npz")
     if os.path.exists(ref):
         rows = np.load(ref, allow_pickle=True)["rows"]
         up0 = np.array([[r["up"] for r in rr] for rr in rows])
