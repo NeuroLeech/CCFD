@@ -161,7 +161,7 @@ def size_shape(P, Q, R):
         ax.text(2.42, top + 0.012, f"{lb}, {top:.2f}", ha="right", va="bottom", fontsize=8.5)
         if k == 0:
             ax.scatter([1] * len(again), again, marker="_", s=420, color=AQUA, lw=2.2, zorder=5,
-                       label="two people's rescaled sheets, another random start")
+                       label="two rescaled sheets, each refitted from another start")
         ax.set_xticks(range(3), ["people,\nown size", "people, rescaled to\nfsaverage's area",
                                  "fsaverage,\nenlarged"])
         ax.set_xlim(-0.42, 2.45); ax.set_ylim(0, 1.05 if k == 0 else 0.85)
