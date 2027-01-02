@@ -43,9 +43,12 @@ else.
   strand 1, 2026-12-31*). Maximising fit is not the
   point; small differences in score are not results. After A6, the next step is a careful
   look at the phased-array results (how input timing shapes the waves).
-- **The nonlinear medium was parked** (2026-12-01) and *is picked up again in strand 2
-  (2026-12-31)*. Where it stands:
-  [nonlinear_history.md](nonlinear_history.md), November section.
+- **The nonlinear result has one job: to show that nonlinear dynamics can be included and the
+  model still fits** (2027-01-02, project lead). It is not used to claim that a nonlinear
+  medium needs a different input, and no further nonlinear runs are needed for it. Results:
+  [strand 2](https://github.com/NeuroLeech/CCFD/blob/claude/nonlinear-fit/docs/framing/sessions/2_results.md).
+  Earlier history: [nonlinear_history.md](nonlinear_history.md). (Parked 2026-12-01, picked up
+  again 2026-12-31.)
 - **Toy examples open the presentation.** They are built after the reruns, not from fits. They
   introduce an input-driven medium on a geometry, action at a distance, and input timing
   shaping waves like a phased array.
